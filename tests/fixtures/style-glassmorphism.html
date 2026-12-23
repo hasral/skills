@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Built only from skills/ui-style/references/glassmorphism.md. The audit must find
+     nothing, in light and in dark (class="dark" on <html>). Text contrast on glass is listed as
+     not measured by the audit; the style file gives the worst-case values. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Billing · Glassmorphism</title>
+  <style>
+    :root {
+      --backdrop: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 50%, #a5f3fc 100%);
+      --glass: rgb(255 255 255 / 0.72); --glass-strong: rgb(255 255 255 / 0.86); --glass-edge: rgb(255 255 255 / 0.65);
+      --blur: 16px; --glass-filter: blur(var(--blur)) saturate(1.4); --shadow: 0 8px 32px rgb(15 23 42 / 0.12);
+      --foreground: #0f172a; --muted-foreground: #475569; --input-border: #64748b;
+      --primary: #4f46e5; --primary-foreground: #ffffff; --ring: #4338ca; --destructive: #b91c1c;
+      --radius: 16px; --radius-control: calc(var(--radius) * 0.625);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .dark {
+      --backdrop: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #164e63 100%);
+      --glass: rgb(15 23 42 / 0.6); --glass-strong: rgb(15 23 42 / 0.78); --glass-edge: rgb(255 255 255 / 0.12);
+      --shadow: 0 8px 32px rgb(0 0 0 / 0.35);
+      --foreground: #f1f5f9; --muted-foreground: #cbd5e1; --input-border: #94a3b8;
+      --primary: #a5b4fc; --primary-foreground: #0f172a; --ring: #a5b4fc; --destructive: #fca5a5;
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root { --glass: rgb(255 255 255 / 0.92); --glass-strong: rgb(255 255 255 / 0.96); }
+      .dark { --glass: rgb(15 23 42 / 0.9); --glass-strong: rgb(15 23 42 / 0.94); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      :root { --glass: rgb(255 255 255 / 0.92); --glass-strong: rgb(255 255 255 / 0.96); }
+      .dark { --glass: rgb(15 23 42 / 0.9); --glass-strong: rgb(15 23 42 / 0.94); }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; background: var(--backdrop); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    a { color: inherit; }
+    .glass { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); border-radius: var(--radius); }
+    .glass-strong { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); border-radius: var(--radius); }
+    header { position: sticky; top: 12px; z-index: 1; margin: 12px 24px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; }
+    .brand { font-weight: 600; }
+    nav { display: flex; gap: 4px; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; color: var(--muted-foreground); }
+    nav a[aria-current="page"] { background: var(--glass-strong); color: var(--foreground); font-weight: 500; border: 1px solid var(--glass-edge); }
+    main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 64px; display: grid; gap: 24px; }
+    main > * { min-width: 0; }
+    h1 { font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; margin: 0; }
+    h2 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 0 0 16px; }
+    .lead { color: var(--muted-foreground); margin: 6px 0 0; }
+    .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font: 500 15px/1 var(--font-sans); cursor: pointer; transition: opacity 150ms ease-out; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); border: 0; }
+    .btn-secondary { background: var(--glass-strong); color: var(--foreground); border: 1px solid var(--input-border); }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .stat { padding: 20px; }
+    .stat-label { font-size: 14px; color: var(--muted-foreground); margin: 0; }
+    .stat-value { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+    .panel { padding: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { text-align: start; font-weight: 500; color: var(--muted-foreground); padding: 10px 12px; border-bottom: 1px solid var(--glass-edge); }
+    td { padding: 12px; border-bottom: 1px solid var(--glass-edge); height: 48px; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--glass-edge); font-size: 13px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #15803d; }
+    .dot-due { background: var(--destructive); }
+    .dark .dot { background: #4ade80; }
+    .dark .dot-due { background: var(--destructive); }
+    form { display: grid; gap: 16px; max-width: 480px; }
+    label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    input, select { width: 100%; height: 40px; padding: 0 12px; background: var(--glass-strong); color: var(--foreground); border: 1px solid var(--input-border); border-radius: var(--radius-control); font: inherit; }
+    textarea { background: var(--glass-strong); border: 1px solid var(--input-border); border-radius: var(--radius-control); width: 100%; min-height: 96px; padding: 10px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; font: inherit; color: var(--foreground); }
+    select { appearance: none; -webkit-appearance: none; padding-inline-end: 36px; }
+    .select { position: relative; }
+    .select::after {
+      content: ""; position: absolute; inset-inline-end: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%);
+      background: var(--muted-foreground); pointer-events: none;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+    }
+    .hint { font-size: 14px; color: var(--muted-foreground); margin: 6px 0 0; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; }
+    @media (max-width: 600px) {
+      .actions .btn { flex: 1 1 0; }
+      :root { --blur: 12px; }
+      header { margin: 8px 12px 0; padding: 8px 12px; }
+      main { padding: 24px 12px 48px; gap: 16px; }
+      h1 { font-size: 26px; }
+      .stats { grid-template-columns: 1fr; gap: 12px; }
+      .title-row, .panel { padding: 16px; }
+      th, td { padding: 10px 8px; }
+      .secondary { display: none; }
+    }
+    .panel form { max-width: none; }   /* STY-01: a form fills its card */
+  </style>
+</head>
+<body>
+  <header class="glass">
+    <span class="brand">Maya Hart Studio</span>
+    <nav aria-label="Main">
+      <a href="#">Overview</a>
+      <a href="style-glassmorphism.html" aria-current="page">Billing</a>
+      <a href="#">Team</a>
+    </nav>
+  </header>
+  <main>
+    <section class="glass title-row">
+      <div>
+        <h1>Billing</h1>
+        <p class="lead">Your plan, invoices and payment details.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Upgrade plan</button>
+    </section>
+
+    <section class="stats" aria-label="This month">
+      <div class="glass stat"><p class="stat-label">Plan</p><p class="stat-value">Team</p></div>
+      <div class="glass stat"><p class="stat-label">Seats used</p><p class="stat-value">12 of 20</p></div>
+      <div class="glass stat"><p class="stat-label">Next invoice</p><p class="stat-value">$240.00</p></div>
+    </section>
+
+    <section class="glass-strong panel">
+      <h2>Invoices</h2>
+      <table>
+        <thead><tr><th>Invoice</th><th class="secondary">Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>INV-1042</td><td class="secondary">Dec 1, 2026</td><td class="num">$240.00</td><td><span class="badge"><span class="dot" aria-hidden="true"></span>Paid</span></td></tr>
+          <tr><td>INV-1031</td><td class="secondary">Nov 1, 2026</td><td class="num">$240.00</td><td><span class="badge"><span class="dot" aria-hidden="true"></span>Paid</span></td></tr>
+          <tr><td>INV-1020</td><td class="secondary">Oct 1, 2026</td><td class="num">$180.00</td><td><span class="badge"><span class="dot dot-due" aria-hidden="true"></span>Due</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="glass-strong panel">
+      <h2>Billing details</h2>
+      <form>
+        <div>
+          <label for="email">Billing email</label>
+          <input id="email" type="email" autocomplete="email" value="billing@mayahart.example" aria-describedby="email-hint" />
+          <p class="hint" id="email-hint">Invoices are sent here.</p>
+        </div>
+        <div>
+          <label for="country">Country</label>
+          <div class="select"><select id="country"><option>Indonesia</option><option>Singapore</option><option>Australia</option></select></div>
+        </div>
+        <div>
+          <label for="note">Note on invoices</label>
+          <textarea id="note" rows="3">Purchase order 4471</textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="button">Save changes</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

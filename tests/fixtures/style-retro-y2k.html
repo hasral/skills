@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- Built only from skills/ui-style/references/retro-y2k.md. The audit must find nothing,
+     in light and in dark (class="dark" on <html>). Generated from one shared body. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Billing · Retro / Y2K</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    main { max-width: 1000px; margin: 0 auto; display: grid; }
+    main > * { min-width: 0; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; text-decoration: none; }
+    h1, h2, p { margin: 0; }
+    .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stat-value { font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: start; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; }
+    form { display: grid; gap: 16px; max-width: 520px; }
+    label { display: block; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; font: inherit; color: var(--foreground); }
+    textarea { min-height: 96px; padding: 10px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
+    select { appearance: none; -webkit-appearance: none; }
+    .select { position: relative; }
+    .select::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .secondary { display: none; }
+      .actions { flex-wrap: wrap; } .actions .btn { flex: 1 1 auto; }
+    }
+
+    :root { --desktop: #008080; --window: #e9e9ef; --field: #ffffff; --foreground: #111111; --muted-foreground: #3f3f46; --bevel-light: #ffffff; --bevel-dark: #6e6e7a;
+      --titlebar: linear-gradient(90deg, #1e3cb4, #6a3cc8); --titlebar-foreground: #ffffff; --accent: #c2006e; --accent-foreground: #ffffff;
+      --link: #1e3cb4; --ring: #111111; --radius: 0px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+    .dark { --desktop: #14142b; --window: #2a2a40; --field: #1b1b2e; --foreground: #f0f0f8; --muted-foreground: #c2c2d6; --bevel-light: #8a8aa8; --bevel-dark: #0b0b18;
+      --titlebar: linear-gradient(90deg, #b0127c, #5b21b6); --accent: #b8f25a; --accent-foreground: #111111; --link: #9bb8ff; --ring: #f0f0f8; }
+    body { background: var(--desktop); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
+    :focus-visible { outline: 1px dotted var(--ring); outline-offset: -6px; box-shadow: 0 0 0 2px var(--ring); }
+    .raised { }
+    header.site, .card, .panel, .panel-head { background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    header.site { margin: 16px; padding: 10px 12px; }
+    .brand { font: 700 15px/1 var(--font-mono); }
+    nav a { color: var(--foreground); font: 600 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); background: var(--window); }
+    nav a[aria-current="page"] { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); background: var(--field); }
+    main { padding: 8px 16px 40px; gap: 20px; }
+    .panel-head { padding: 20px; }
+    .kicker { font: 600 12px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
+    h1 { font: 700 32px/1.1 var(--font-mono); margin-top: 6px; }
+    .lead, .hint { color: var(--muted-foreground); }
+    .lead { margin-top: 6px; }
+    .hint { font-size: 14px; margin-top: 6px; }
+    .panel { padding: 0; }
+    .panel h2 { background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 10px 12px; }
+    .panel-body, .panel .table-box { margin: 14px; }
+    .table-box { background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
+    .btn { height: 40px; border-radius: var(--radius); font: 700 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    .btn:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); padding-top: 2px; }
+    .btn-primary { background: var(--accent); color: var(--accent-foreground); }
+    .btn-secondary { background: var(--window); color: var(--foreground); }
+    .stats { gap: 16px; }
+    .card { padding: 16px; }
+    .stat-label { font: 600 12px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
+    .stat-value { font: 700 26px/1.2 var(--font-mono); margin-top: 8px; }
+    th { font: 700 13px/1 var(--font-mono); padding: 8px 10px; background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    td { padding: 10px; height: 44px; border-bottom: 1px solid var(--bevel-light); }
+    .dark td { border-bottom-color: #3a3a55; }
+    .badge { display: inline-block; padding: 2px 6px; font: 700 12px/1.3 var(--font-mono); text-transform: uppercase; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
+    .badge.due { background: var(--accent); color: var(--accent-foreground); }
+    label { font: 700 13px/1.2 var(--font-mono); }
+    input, select { height: 40px; padding: 0 10px; }
+    input, select, textarea { background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); border-radius: 0; }
+    select { padding-inline-end: 40px; }
+    .select::after { inset-inline-end: 2px; width: 30px; height: 36px; background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    .select::before { content: ""; position: absolute; inset-inline-end: 9px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; z-index: 1; pointer-events: none; background: var(--foreground); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
+    @media (prefers-reduced-motion: reduce) { .btn:active { padding-top: 0; } }
+    @media (max-width: 600px) {
+      header.site { margin: 8px; }
+      main { padding: 4px 8px 24px; gap: 12px; }
+      h1 { font-size: 26px; }
+      .stats { gap: 12px; }
+      .panel-body, .panel .table-box { margin: 10px; }
+      th, td { padding: 8px 10px; }
+    }
+    .panel form { max-width: none; }   /* STY-01: a form fills its card */
+    textarea { padding: 10px; }   /* same side padding as the inputs */
+    .btn { white-space: nowrap; }   /* STY-02: labels never wrap inside a button */
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Northwind Supply</span>
+    <nav aria-label="Main">
+      <a href="#">Overview</a>
+      <a href="style-retro-y2k.html" aria-current="page">Billing</a>
+      <a href="#">Team</a>
+    </nav>
+  </header>
+  <main>
+    <section class="title-row panel-head">
+      <div>
+        <h1>Billing</h1>
+        <p class="lead">Your plan, invoices and payment details.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Upgrade plan</button>
+    </section>
+
+    <section class="stats" aria-label="This month">
+      <div class="card c1"><p class="stat-label">Plan</p><p class="stat-value">Team</p></div>
+      <div class="card c2"><p class="stat-label">Seats used</p><p class="stat-value">12 of 20</p></div>
+      <div class="card c3"><p class="stat-label">Next invoice</p><p class="stat-value">$240.00</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Invoices</h2>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Invoice</th><th class="secondary">Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>INV-1042</td><td class="secondary">Dec 1, 2026</td><td class="num">$240.00</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>INV-1031</td><td class="secondary">Nov 1, 2026</td><td class="num">$240.00</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>INV-1020</td><td class="secondary">Oct 1, 2026</td><td class="num">$180.00</td><td><span class="badge due">Due</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Billing details</h2>
+      <div class="panel-body">
+        <form>
+          <div>
+            <label for="email">Billing email</label>
+            <input id="email" type="email" autocomplete="email" value="billing@northwind.example" aria-describedby="email-hint" />
+            <p class="hint" id="email-hint">Invoices are sent here.</p>
+          </div>
+          <div>
+            <label for="country">Country</label>
+            <div class="select"><select id="country"><option>Indonesia</option><option>Singapore</option><option>Australia</option></select></div>
+          </div>
+          <div>
+            <label for="note">Note on invoices</label>
+            <textarea id="note" rows="3">Purchase order 4471</textarea>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button">Cancel</button>
+            <button class="btn btn-primary" type="button">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

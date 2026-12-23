@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Hero built only from the "Display and hero" section of skills/ui-style/references/claymorphism.md.
+     The audit must find nothing, in light and in dark (class="dark" on <html>). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juniper & Co. · Claymorphism hero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    h1, p, figure, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
+    main { max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+    .hero > * { min-width: 0; }
+    .display { text-wrap: balance; overflow-wrap: break-word; }
+    .deck { max-width: 46ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; text-decoration: none; }
+    .shot-rows li { display: flex; justify-content: space-between; gap: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .titlebar, .sticker, .blob { display: none; }
+    figure { position: relative; }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+    :root { --background: #f6f1ea; --foreground: #1e1b2e; --muted-foreground: #5a5470; --surface: #ffffff; --clay-lilac: #d9ccff; --clay-peach: #ffd3b5; --clay-mint: #c6f0dc; --on-clay-muted: #4a4460;
+      --clay: inset -6px -6px 12px rgb(30 27 46 / 0.08), inset 6px 6px 12px rgb(255 255 255 / 0.7), 0 12px 24px rgb(30 27 46 / 0.12);
+      --clay-sm: inset -3px -3px 6px rgb(30 27 46 / 0.08), inset 3px 3px 6px rgb(255 255 255 / 0.7), 0 6px 12px rgb(30 27 46 / 0.1);
+      --input-border: #857d9e; --primary: #6d4ae0; --primary-foreground: #ffffff; --ring: #6d4ae0; --radius: 24px; }
+    .dark { --background: #1c1a26; --foreground: #f4f0ff; --muted-foreground: #c9c2e0; --surface: #2a2638; --clay-lilac: #b8a6ff; --clay-peach: #ffb98a; --clay-mint: #8fe0bd; --on-clay-muted: #1e1b2e;
+      --clay: inset -6px -6px 12px rgb(0 0 0 / 0.25), inset 6px 6px 12px rgb(255 255 255 / 0.25), 0 12px 24px rgb(0 0 0 / 0.4);
+      --clay-sm: inset -3px -3px 6px rgb(0 0 0 / 0.25), inset 3px 3px 6px rgb(255 255 255 / 0.25), 0 6px 12px rgb(0 0 0 / 0.35);
+      --input-border: #8a83a8; --primary: #b8a6ff; --primary-foreground: #1e1b2e; --ring: #b8a6ff; }
+    body { background: var(--background); color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    header.site { padding: 16px 40px; } .brand { font-weight: 700; } nav a { color: var(--muted-foreground); font-weight: 600; }
+    main { padding: 88px 40px; }
+    .kicker, .meta { color: var(--muted-foreground); font-size: 15px; font-weight: 600; }
+    .display { font-size: clamp(2.5rem, 4.5vw + 1rem, 4.75rem); font-weight: 800; line-height: 1.05; margin: 12px 0 20px; }
+    .deck { font-size: 19px; color: var(--muted-foreground); max-width: 44ch; margin-bottom: 28px; }
+    .cta { margin-bottom: 14px; }
+    .btn { height: 52px; border-radius: 999px; font: 700 16px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: var(--clay-sm); transition: transform 100ms ease-out; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn-secondary { background: var(--surface); color: var(--foreground); border: 1px solid var(--input-border); }
+    .blob { display: block; position: absolute; border-radius: 50%; box-shadow: var(--clay); }
+    .b1 { width: 140px; height: 140px; background: var(--clay-mint); top: -30px; inset-inline-end: 0; }
+    .b2 { width: 90px; height: 90px; background: var(--clay-peach); bottom: 24px; inset-inline-start: -10px; }
+    .shot { position: relative; background: var(--clay-lilac); color: #1e1b2e; box-shadow: var(--clay); border-radius: var(--radius); padding: 28px; display: grid; gap: 12px; margin: 0 24px; }
+    .shot-inner { display: grid; gap: 12px; }
+    .shot-title, .shot-status { font-size: 15px; font-weight: 600; color: var(--on-clay-muted); }
+    .shot-amount { font-size: 36px; font-weight: 800; }
+    .shot-rows li { padding: 10px 14px; background: rgb(255 255 255 / 0.6); border-radius: 14px; margin-top: 6px; }
+    .badge { background: var(--clay-mint); padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #1e1b2e; }
+    .dark .shot-rows li { background: rgb(255 255 255 / 0.45); }
+    figcaption { position: relative; margin-top: 18px; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+    @media (max-width: 600px) { header.site { padding: 12px 16px; } main { padding: 40px 16px; } .shot { margin: 0 8px; padding: 20px; } .b1 { width: 90px; height: 90px; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Juniper & Co.</span>
+    <nav aria-label="Main"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="titlebar" aria-hidden="true">welcome.exe</p>
+        <div class="hero-inner">
+          <h1 class="display">Send invoices that <span class="hl">get paid</span> on time</h1>
+          <p class="deck">Juniper & Co. turns finished work into clear invoices, reminds clients for you and shows what is still due.</p>
+          <div class="cta"><a class="btn btn-primary" href="#">Start free</a><a class="btn btn-secondary" href="#">See a sample invoice</a></div>
+          <p class="meta">No card needed. Cancel any time.</p>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="shot">
+          <p class="titlebar" aria-hidden="true">invoice.exe</p>
+          <div class="shot-inner">
+            <p class="shot-title">INV-1042 for Maya Hart Studio</p>
+            <p class="shot-amount num">$240.00</p>
+            <ul class="shot-rows"><li><span>Design review</span><span class="num">$160.00</span></li><li><span>Two revisions</span><span class="num">$80.00</span></li></ul>
+            <p class="shot-status"><span class="badge">Paid</span> on Dec 3, 2026</p>
+          </div>
+        </div>
+        <span class="sticker" aria-hidden="true">On time</span>
+        <figcaption class="meta">A sample invoice</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

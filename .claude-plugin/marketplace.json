@@ -1,0 +1,36 @@
+{
+  "name": "hasral-skills",
+  "description": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+  "owner": {
+    "name": "hasral",
+    "url": "https://github.com/hasral"
+  },
+  "plugins": [
+    {
+      "name": "hasral",
+      "description": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+      "version": "0.1.0",
+      "source": "./",
+      "skills": [
+        "./skills/ui-quality",
+        "./skills/ui-style",
+        "./skills/ui-landing"
+      ],
+      "author": {
+        "name": "hasral",
+        "url": "https://github.com/hasral"
+      },
+      "homepage": "https://github.com/hasral/skills",
+      "repository": "https://github.com/hasral/skills",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "ui",
+        "frontend",
+        "accessibility",
+        "design-system",
+        "browser-testing"
+      ]
+    }
+  ]
+}

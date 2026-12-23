@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Hero built only from the "Display and hero" section of skills/ui-style/references/glassmorphism.md.
+     The audit must find nothing, in light and in dark (class="dark" on <html>). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maya Hart Studio · Glassmorphism hero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    h1, p, figure, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
+    main { max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+    .hero > * { min-width: 0; }
+    .display { text-wrap: balance; overflow-wrap: break-word; }
+    .deck { max-width: 46ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; text-decoration: none; }
+    .shot-rows li { display: flex; justify-content: space-between; gap: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .titlebar, .sticker, .blob { display: none; }
+    figure { position: relative; }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+    :root { --backdrop: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 50%, #a5f3fc 100%); --glass: rgb(255 255 255 / 0.72); --glass-strong: rgb(255 255 255 / 0.86);
+      --glass-edge: rgb(255 255 255 / 0.65); --blur: 16px; --glass-filter: blur(var(--blur)) saturate(1.4); --shadow: 0 8px 32px rgb(15 23 42 / 0.12);
+      --foreground: #0f172a; --muted-foreground: #475569; --input-border: #64748b; --primary: #4f46e5; --primary-foreground: #ffffff; --ring: #4338ca;
+      --radius: 16px; --radius-control: calc(var(--radius) * 0.625); }
+    .dark { --backdrop: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #164e63 100%); --glass: rgb(15 23 42 / 0.6); --glass-strong: rgb(15 23 42 / 0.78);
+      --glass-edge: rgb(255 255 255 / 0.12); --shadow: 0 8px 32px rgb(0 0 0 / 0.35); --foreground: #f1f5f9; --muted-foreground: #cbd5e1; --input-border: #94a3b8;
+      --primary: #a5b4fc; --primary-foreground: #0f172a; --ring: #a5b4fc; }
+    body { min-height: 100vh; background: var(--backdrop); color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .glass, header.site, .hero-text, .shot { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); border-radius: var(--radius); }
+    header.site { margin: 12px 24px 0; padding: 10px 16px; } .brand { font-weight: 600; } nav a { color: var(--muted-foreground); }
+    main { padding: 72px 24px; }
+    .hero-text { padding: 40px; }
+    .kicker, .meta { color: var(--muted-foreground); font-size: 14px; }
+    .display { font-size: clamp(2.5rem, 4.5vw + 1rem, 5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margin: 12px 0 20px; }
+    .deck { font-size: 19px; color: var(--muted-foreground); margin-bottom: 28px; }
+    .cta { margin-bottom: 14px; }
+    .btn { height: 44px; border-radius: var(--radius-control); font: 500 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn-secondary { background: var(--glass-strong); color: var(--foreground); border: 1px solid var(--input-border); }
+    .shot { background: var(--glass-strong); padding: 24px; display: grid; gap: 12px; }
+    .shot-title, .shot-status { color: var(--muted-foreground); font-size: 14px; }
+    .shot-amount { font-size: 32px; font-weight: 600; }
+    .shot-rows li { padding: 10px 0; border-top: 1px solid var(--glass-edge); }
+    .badge { background: var(--glass); border: 1px solid var(--glass-edge); padding: 2px 10px; border-radius: 999px; font-size: 13px; }
+    figcaption { margin-top: 10px; color: var(--foreground); }
+    @media (max-width: 600px) { :root { --blur: 12px; } header.site { margin: 8px 12px 0; } main { padding: 32px 12px; } .hero-text { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Maya Hart Studio</span>
+    <nav aria-label="Main"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="titlebar" aria-hidden="true">welcome.exe</p>
+        <div class="hero-inner">
+          <h1 class="display">Send invoices that <span class="hl">get paid</span> on time</h1>
+          <p class="deck">Maya Hart Studio turns finished work into clear invoices, reminds clients for you and shows what is still due.</p>
+          <div class="cta"><a class="btn btn-primary" href="#">Start free</a><a class="btn btn-secondary" href="#">See a sample invoice</a></div>
+          <p class="meta">No card needed. Cancel any time.</p>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="shot">
+          <p class="titlebar" aria-hidden="true">invoice.exe</p>
+          <div class="shot-inner">
+            <p class="shot-title">INV-1042 for Maya Hart Studio</p>
+            <p class="shot-amount num">$240.00</p>
+            <ul class="shot-rows"><li><span>Design review</span><span class="num">$160.00</span></li><li><span>Two revisions</span><span class="num">$80.00</span></li></ul>
+            <p class="shot-status"><span class="badge">Paid</span> on Dec 3, 2026</p>
+          </div>
+        </div>
+        <span class="sticker" aria-hidden="true">On time</span>
+        <figcaption class="meta">A sample invoice</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

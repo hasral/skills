@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- The same content as bugs.html, built by the rules. The audit should report nothing. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixture: clean</title>
+  <style>
+    :root { --radius: 16px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+    header { padding: 16px 16px 0; }
+    main { padding: 16px; display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid > * { min-width: 0; }
+    .card { border: 1px solid #ddd; border-radius: var(--radius); padding: 8px; background: #fff; }
+    .inner { border-radius: calc(var(--radius) - 8px); background: #f2f2f2; padding: 12px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { padding: 8px 12px; text-align: start; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) { .secondary { display: none; } }
+    .muted { color: #595959; }
+    :focus-visible { outline: 2px solid #0a58ca; outline-offset: 2px; }
+    .ghost { background: none; border: 0; padding: 4px 0; min-height: 24px; font: inherit; color: #0a58ca; cursor: pointer; }
+    .icon { width: 32px; height: 32px; display: inline-grid; place-items: center; border: 1px solid #ccc; border-radius: calc(var(--radius) / 2); background: #fff; }
+    fieldset { border: 0; padding: 0; margin: 0; }
+    label { display: block; }
+    input { font: inherit; padding: 8px; min-height: 40px; border: 1px solid #bbb; border-radius: calc(var(--radius) / 2); }
+    body { padding-bottom: 80px; }
+    figure { margin: 0; }
+    figure svg { display: block; max-width: 100%; height: auto; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs [role="tab"] { min-height: 36px; padding: 0 12px; border: 1px solid #ccc; border-radius: calc(var(--radius) / 2); background: #fff; font: inherit; }
+    .tabs [aria-selected="true"] { background: #e8eefc; }
+    .search { position: relative; width: 240px; height: 40px; border: 1px solid #bbb; border-radius: calc(var(--radius) / 2); }
+    .search input { width: 100%; height: 100%; border: 0; padding: 0 48px 0 12px; background: transparent; }
+    .search kbd { position: absolute; right: 4px; top: 4px; bottom: 4px; padding: 0 8px; display: grid; place-items: center; border: 1px solid #ccc; border-radius: calc(var(--radius) / 2 - 5px); font: 12px system-ui; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: #fff; border-top: 1px solid #ddd; }
+    .solid { height: 40px; padding: 0 16px; border: 0; border-radius: calc(var(--radius) / 2); background: #0a58ca; color: #fff; font: inherit; }
+    .spin { width: 24px; height: 24px; border: 3px solid #0a58ca; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a href="clean.html" aria-current="page">Billing</a>
+      <a href="bugs.html">Bugs page</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Billing</h1>
+    <h2>Invoices</h2>
+    <div class="grid">
+      <section class="card">
+        <div class="inner">
+          <table>
+            <thead><tr>
+              <th aria-sort="ascending"><button class="ghost" data-sorted data-direction="ascending">Invoice</button></th>
+              <th class="secondary">Customer</th><th class="num">Amount</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>INV-1042</td><td class="secondary">Maya Hart Studio</td><td class="num">$1,250.00</td><td>Paid</td></tr>
+              <tr><td>INV-1043</td><td class="secondary">Northwind Supply</td><td class="num">$98.10</td><td>Due</td></tr>
+              <tr><td>INV-1044</td><td class="secondary">Juniper &amp; Co.</td><td class="num">$12,400.00</td><td>Paid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <p class="muted">Last updated a few minutes ago</p>
+
+    <h2>Payment method</h2>
+    <label for="email">Email address</label>
+    <input id="email" type="email" name="email" autocomplete="email" />
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" aria-describedby="seats-hint" />
+    <p id="seats-hint" class="muted">You can change this later.</p>
+    <fieldset>
+      <legend>Plan</legend>
+      <label><input type="radio" name="plan" value="m" /> Monthly</label>
+      <label><input type="radio" name="plan" value="y" /> Yearly</label>
+    </fieldset>
+    <button class="icon" aria-label="Remove">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12" stroke="currentColor" /></svg>
+    </button>
+    <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'/%3E" width="40" height="40" />
+    <button class="ghost">Open details</button>
+    <div class="spin" role="status" aria-label="Loading"></div>
+
+    <div class="tabs" role="tablist" aria-label="Invoice views">
+      <button role="tab" aria-selected="true" tabindex="0">All</button>
+      <button role="tab" aria-selected="false" tabindex="-1">Paid</button>
+      <button role="tab" aria-selected="false" tabindex="-1">Due</button>
+    </div>
+
+    <figure>
+      <svg role="img" tabindex="0" aria-label="Paid invoices by month, January to June: 8, 10, 5, 11, 7 and 9" width="320" height="160" viewBox="0 0 320 160">
+        <rect x="20" y="60" width="30" height="80" fill="#0a58ca"/><rect x="70" y="40" width="30" height="100" fill="#0a58ca"/>
+        <rect x="120" y="90" width="30" height="50" fill="#0a58ca"/><rect x="170" y="30" width="30" height="110" fill="#0a58ca"/>
+        <rect x="220" y="70" width="30" height="70" fill="#0a58ca"/><rect x="270" y="50" width="30" height="90" fill="#0a58ca"/>
+        <text x="20" y="155" font-size="10">Jan</text><text x="170" y="155" font-size="10">Apr</text><text x="270" y="155" font-size="10">Jun</text>
+      </svg>
+      <figcaption class="muted">Paid invoices by month</figcaption>
+    </figure>
+
+    <label for="find">Search invoices</label>
+    <div class="search"><input id="find" type="text"><kbd>/</kbd></div>
+  </main>
+  <div class="bar"><button class="solid">Save changes</button></div>
+  <script>
+    const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+    tabs.forEach((tab, i) => tab.addEventListener("keydown", (e) => {
+      const keys = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      const j = keys[e.key];
+      tabs.forEach((t, k) => { t.tabIndex = k === j ? 0 : -1; t.setAttribute("aria-selected", String(k === j)); });
+      tabs[j].focus();
+    }));
+  </script>
+</body>
+</html>

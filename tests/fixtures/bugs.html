@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Every block breaks one rule on purpose. The expected rule id is in each comment.
+     I18-07: no lang on <html>. ACC-08: no main landmark. -->
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixture: bugs</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+    .page { padding: 16px; }
+    /* LAY-01 + LAY-02: grid item keeps min-width:auto, the table stretches the track */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 16px; padding: 8px; background: #fff; }
+    table { border-collapse: collapse; }
+    td, th { padding: 8px 24px; white-space: nowrap; text-align: left; }
+    /* LAY-08: inner corner as round as the outer one despite an 8px gap */
+    .inner { border-radius: 16px; background: #f2f2f2; padding: 12px; }
+    /* ACC-05: low contrast */
+    .faint { color: #b5b5b5; }
+    /* ACC-02: focus ring removed, nothing replaces it */
+    button, a { outline: none; }
+    .ghost { background: none; border: 0; padding: 0; font: inherit; color: #0a58ca; }
+    /* ACC-01: looks clickable, is a div */
+    .clicky { cursor: pointer; display: inline-block; padding: 12px; background: #eef; }
+    /* LAY-05: text against the screen edge */
+    .edge { margin: 0 -16px; padding: 0; }
+    :root { --radius: 12px; }
+    /* THM-02: fixed 6px corners on a control; THM-03: a forced full pill */
+    .solid { height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #0a58ca; color: #fff; font: inherit; }
+    .chip { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #e8eefc; color: #1a1a1a; font: inherit; }
+    /* FRM-11: key hint off-centre, radius not the field's minus the inset */
+    .search { position: relative; width: 240px; height: 40px; border: 1px solid #ccc; border-radius: 8px; }
+    .search input { width: 100%; height: 100%; border: 0; padding: 0 40px 0 12px; background: transparent; border-radius: 8px; font: inherit; }
+    .search kbd { position: absolute; right: 12px; top: 4px; height: 24px; padding: 0 6px; border: 1px solid #ccc; border-radius: 8px; font: 12px/22px system-ui; }
+    /* LAY-10: fixed height, overflow visible, text spills out */
+    .note { height: 48px; width: 200px; background: #f5f5f5; }
+    /* LAY-15: a bottom bar with no room left below the content */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; background: #fff; border-top: 1px solid #ddd; }
+    /* MOT-13: keeps spinning with reduced motion */
+    .spin { width: 24px; height: 24px; border: 3px solid #0a58ca; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- CPY-11: an eyebrow above the title -->
+    <p style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em">Account settings</p>
+    <!-- ACC-08: two h1, then a skip to h4 -->
+    <h1>Billing</h1>
+    <h1>Invoices</h1>
+    <h4>Payment method</h4>
+
+    <nav>
+      <!-- OVL-11: link to this page without aria-current -->
+      <a href="bugs.html">Billing</a>
+      <a href="clean.html">Clean page</a>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <div class="inner">
+          <table>
+            <thead><tr>
+              <!-- TBL-04: sorted column (data-sorted) whose header has no aria-sort -->
+              <th><button class="ghost" data-sorted data-direction="ascending">Invoice</button></th><th>Customer</th><th>Amount</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <!-- TBL-02: numbers left aligned, proportional figures -->
+              <tr><td>INV-1042</td><td>Maya Hart Studio</td><td>$1,250.00</td><td>Paid</td></tr>
+              <tr><td>INV-1043</td><td>Northwind Supply</td><td>$98.10</td><td>Due</td></tr>
+              <tr><td>INV-1044</td><td>Juniper &amp; Co.</td><td>$12,400.00</td><td>Paid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <p class="faint">Last updated a few minutes ago</p>
+
+    <!-- FRM-01: placeholder as label. FRM-05: email field as plain text without autocomplete -->
+    <input type="text" name="email" placeholder="Email address" />
+    <!-- FRM-02: aria-describedby points nowhere, invalid without error text -->
+    <label for="seats">Seats</label>
+    <input id="seats" type="number" aria-describedby="seats-hint" />
+    <label for="code">Code</label>
+    <input id="code" type="text" aria-invalid="true" />
+
+    <!-- FRM-12: radios without fieldset -->
+    <label><input type="radio" name="plan" value="m" /> Monthly</label>
+    <label><input type="radio" name="plan" value="y" /> Yearly</label>
+
+    <!-- ACC-07: icon-only button without a name; SVG not hidden. ACC-06: 16x16 target -->
+    <button class="ghost" style="width:16px;height:16px">
+      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8h12" stroke="currentColor" /></svg>
+    </button>
+
+    <!-- ACC-11: image without alt -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'/%3E" width="40" height="40" />
+
+    <div class="clicky">Open details</div>
+
+    <!-- ACC-01: positive tabindex -->
+    <span tabindex="3">Jump here first</span>
+
+    <!-- CPY-03 -->
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+    <p class="edge">Edge to edge text on a phone</p>
+
+    <div class="spin" role="status" aria-label="Loading"></div>
+
+    <!-- ACC-04: every tab is a Tab stop, arrow keys do nothing -->
+    <div role="tablist" aria-label="Invoice views">
+      <button class="chip" role="tab" aria-selected="true">All</button>
+      <button class="chip" role="tab" aria-selected="false">Paid</button>
+      <button class="chip" role="tab" aria-selected="false">Due</button>
+    </div>
+
+    <!-- VIZ-05: a bar chart with no name and no summary -->
+    <svg width="320" height="160" viewBox="0 0 320 160">
+      <rect x="20" y="60" width="30" height="80" fill="#0a58ca"/><rect x="70" y="40" width="30" height="100" fill="#0a58ca"/>
+      <rect x="120" y="90" width="30" height="50" fill="#0a58ca"/><rect x="170" y="30" width="30" height="110" fill="#0a58ca"/>
+      <rect x="220" y="70" width="30" height="70" fill="#0a58ca"/><rect x="270" y="50" width="30" height="90" fill="#0a58ca"/>
+      <text x="20" y="155" font-size="10">Jan</text><text x="170" y="155" font-size="10">Apr</text><text x="270" y="155" font-size="10">Jun</text>
+    </svg>
+
+    <!-- FRM-11 -->
+    <div class="search"><input type="text" aria-label="Search invoices"><kbd>/</kbd></div>
+
+    <!-- I18-03: a raw message key and an unfilled placeholder -->
+    <p>billing.invoices.empty_state</p>
+    <p>{count} invoices due</p>
+
+    <!-- LAY-05: text glued to the divider above it -->
+    <div style="border-top: 1px solid #333; min-height: 64px;"><p style="margin: 0;">Payment history</p></div>
+
+    <!-- LAY-10 -->
+    <div class="note">Payment reminders go out three days before the due date and again on the day itself.</div>
+  </div>
+
+  <!-- LAY-15 and THM-02: the bar covers the last lines; its button has fixed corners -->
+  <div class="bar"><button class="solid">Save changes</button></div>
+  <script>
+    // ACC-14: block inside a paragraph, made by script (the HTML parser would split it)
+    const p = document.createElement("p");
+    const div = document.createElement("div");
+    div.textContent = "A div inside a paragraph";
+    p.append(div);
+    document.querySelector(".page").append(p);
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Built only from skills/ui-style/references/neumorphism.md. The audit must find nothing,
+     in light and in dark (class="dark" on <html>). Generated from one shared body. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Billing · Neumorphism</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    main { max-width: 1000px; margin: 0 auto; display: grid; }
+    main > * { min-width: 0; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; text-decoration: none; }
+    h1, h2, p { margin: 0; }
+    .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stat-value { font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: start; }
+    .num { text-align: end; font-variant-numeric: tabular-nums; }
+    form { display: grid; gap: 16px; max-width: 520px; }
+    label { display: block; margin-bottom: 6px; }
+    input, select, textarea { width: 100%; font: inherit; color: var(--foreground); }
+    textarea { min-height: 96px; padding: 10px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
+    select { appearance: none; -webkit-appearance: none; }
+    .select { position: relative; }
+    .select::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; }
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .secondary { display: none; }
+      .actions .btn { flex: 1 1 0; }
+    }
+
+    :root { --background: #e8ecf2; --foreground: #1f2937; --muted-foreground: #4b5563; --shadow-dark: rgb(163 177 198 / 0.65); --shadow-light: rgb(255 255 255 / 0.9);
+      --raised: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light); --raised-sm: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light);
+      --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light); --input-border: #7b8794; --primary: #3b5bdb; --primary-foreground: #ffffff;
+      --ring: #3b5bdb; --destructive: #b42318; --radius: 16px; --radius-control: calc(var(--radius) * 0.75); --row: #d3d9e2;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .dark { --background: #23272f; --foreground: #e5e7eb; --muted-foreground: #b6bdc8; --shadow-dark: rgb(0 0 0 / 0.5); --shadow-light: rgb(255 255 255 / 0.06);
+      --input-border: #6b7480; --primary: #8ea2ff; --primary-foreground: #11151c; --ring: #8ea2ff; --destructive: #f97066; --row: #2f343d; }
+    body { background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    header.site { padding: 16px 32px; }
+    .brand { font-weight: 600; }
+    nav a { color: var(--muted-foreground); border-radius: var(--radius-control); }
+    nav a[aria-current="page"] { box-shadow: var(--inset); color: var(--foreground); font-weight: 600; }
+    main { padding: 32px; gap: 32px; }
+    .kicker { display: none; }
+    h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+    .lead, .hint, .stat-label { color: var(--muted-foreground); }
+    .hint { font-size: 14px; margin-top: 6px; }
+    .btn { height: 44px; border-radius: var(--radius-control); font: 500 15px/1 var(--font-sans); transition: box-shadow 160ms ease-out; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); border: 0; box-shadow: var(--raised-sm); }
+    .btn-secondary { background: var(--background); color: var(--foreground); border: 1px solid var(--input-border); box-shadow: var(--raised-sm); }
+    .btn:active { box-shadow: var(--inset); }
+    .stats { gap: 24px; }
+    .card, .panel { background: var(--background); box-shadow: var(--raised); border-radius: var(--radius); padding: 24px; }
+    .stat-label { font-size: 14px; }
+    .stat-value { font-size: 26px; font-weight: 600; margin-top: 4px; }
+    th { font-weight: 500; color: var(--muted-foreground); padding: 10px 12px; border-bottom: 1px solid var(--row); }
+    td { padding: 12px; border-bottom: 1px solid var(--row); height: 48px; }
+    tr:last-child td { border-bottom: 0; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; box-shadow: var(--inset); font-size: 13px; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #15803d; }
+    .dark .badge::before { background: #4ade80; }
+    .badge.due::before { background: var(--destructive); }
+    label { font-weight: 500; font-size: 15px; }
+    input, select { height: 44px; padding: 0 12px; }
+    input, select, textarea { background: var(--background); box-shadow: var(--inset); border: 1px solid var(--input-border); border-radius: var(--radius-control); }
+    select { padding-inline-end: 40px; }
+    .select::after { inset-inline-end: 12px; width: 16px; height: 16px; background: var(--muted-foreground); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+    @media (max-width: 600px) {
+      header.site { padding: 12px 16px; }
+      main { padding: 20px 16px; gap: 20px; }
+      .stats { gap: 16px; }
+      .card, .panel { box-shadow: var(--raised-sm); padding: 16px; }
+      th, td { padding: 10px 8px; }
+    }
+    .panel form { max-width: none; }   /* STY-01: a form fills its card */
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Northwind Supply</span>
+    <nav aria-label="Main">
+      <a href="#">Overview</a>
+      <a href="style-neumorphism.html" aria-current="page">Billing</a>
+      <a href="#">Team</a>
+    </nav>
+  </header>
+  <main>
+    <section class="title-row panel-head">
+      <div>
+        <h1>Billing</h1>
+        <p class="lead">Your plan, invoices and payment details.</p>
+      </div>
+      <button class="btn btn-primary" type="button">Upgrade plan</button>
+    </section>
+
+    <section class="stats" aria-label="This month">
+      <div class="card c1"><p class="stat-label">Plan</p><p class="stat-value">Team</p></div>
+      <div class="card c2"><p class="stat-label">Seats used</p><p class="stat-value">12 of 20</p></div>
+      <div class="card c3"><p class="stat-label">Next invoice</p><p class="stat-value">$240.00</p></div>
+    </section>
+
+    <section class="panel">
+      <h2>Invoices</h2>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Invoice</th><th class="secondary">Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>INV-1042</td><td class="secondary">Dec 1, 2026</td><td class="num">$240.00</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>INV-1031</td><td class="secondary">Nov 1, 2026</td><td class="num">$240.00</td><td><span class="badge paid">Paid</span></td></tr>
+            <tr><td>INV-1020</td><td class="secondary">Oct 1, 2026</td><td class="num">$180.00</td><td><span class="badge due">Due</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Billing details</h2>
+      <div class="panel-body">
+        <form>
+          <div>
+            <label for="email">Billing email</label>
+            <input id="email" type="email" autocomplete="email" value="billing@northwind.example" aria-describedby="email-hint" />
+            <p class="hint" id="email-hint">Invoices are sent here.</p>
+          </div>
+          <div>
+            <label for="country">Country</label>
+            <div class="select"><select id="country"><option>Indonesia</option><option>Singapore</option><option>Australia</option></select></div>
+          </div>
+          <div>
+            <label for="note">Note on invoices</label>
+            <textarea id="note" rows="3">Purchase order 4471</textarea>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button">Cancel</button>
+            <button class="btn btn-primary" type="button">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

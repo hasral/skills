@@ -1,0 +1,35 @@
+{
+  "name": "hasral",
+  "version": "0.1.0",
+  "description": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+  "author": {
+    "name": "hasral",
+    "url": "https://github.com/hasral"
+  },
+  "homepage": "https://github.com/hasral/skills",
+  "repository": "https://github.com/hasral/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "ui",
+    "frontend",
+    "accessibility",
+    "design-system",
+    "browser-testing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hasral skills",
+    "shortDescription": "Product UI that feels finished, checked in real browsers.",
+    "longDescription": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+    "developerName": "hasral",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://github.com/hasral/skills",
+    "defaultPrompt": [
+      "Build a billing settings page with an invoices table that works on phones.",
+      "Review this dashboard for accessibility, loading states and sideways scroll at 390px.",
+      "Add a filter menu and a confirm dialog, and check that keyboard and Escape work."
+    ]
+  }
+}

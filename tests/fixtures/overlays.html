@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Fixture for shoot.mjs. Good and broken overlays and motion, each marked with the
+     rule it should trip (or "good": must stay silent). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixture: overlays and motion</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #18181b; background: #fff; }
+    main { padding: 24px 16px; display: grid; gap: 24px; max-width: 900px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
+    button { font: inherit; min-height: 40px; padding: 0 16px; border: 1px solid #d4d4d8; border-radius: 8px; background: #fff; color: #18181b; cursor: pointer; }
+    :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .anchor { position: relative; }
+    [role="menu"] { position: absolute; top: calc(100% + 6px); left: 0; min-width: 200px; padding: 6px; border: 1px solid #e4e4e7; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+    [role="menu"] [role="menuitem"] { display: block; width: 100%; text-align: start; border: 0; border-radius: 6px; }
+    /* good: fast fade + zoom + slide, about 150ms */
+    #good-menu { opacity: 0; transform: translateY(-8px) scale(0.95); transition: opacity 150ms ease-out, transform 150ms ease-out; pointer-events: none; visibility: hidden; }
+    #good-menu.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 0s; }
+    /* OVL-04 at 390: opens 220px to the right with a fixed 320px width */
+    #wide-menu { left: 220px; width: 320px; }
+    .veil { position: fixed; inset: 0; background: rgb(0 0 0 / 0.4); display: grid; place-items: center; }
+    [role="dialog"] { width: min(420px, calc(100vw - 32px)); padding: 24px; border-radius: 12px; background: #fff; }
+    .stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 600px) { .stage { grid-template-columns: 1fr; } }
+    .panel { height: 160px; border-radius: 12px; background: #1e293b; color: #fff; padding: 16px; }
+    /* MOT-03: fades out and back in (what a key remount looks like) */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    #blink-panel.go { animation: blink 400ms linear; }
+    /* STA-05: swaps at once, no transition */
+    #pop-panel { background: #fff; color: #18181b; border: 1px solid #e4e4e7; }
+    #pop-panel.on { background: #1e293b; color: #fff; }
+    /* good: fades in over 300ms */
+    #fade-panel { opacity: 0; transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1); }
+    #fade-panel.on { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Overlays and motion</h1>
+    <div class="row">
+      <!-- good: menu that opens, closes on Escape and returns focus -->
+      <div class="anchor">
+        <button id="good-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="good-menu">Sort by</button>
+        <div id="good-menu" role="menu" aria-label="Sort by">
+          <button role="menuitem">Newest</button>
+          <button role="menuitem">Oldest</button>
+        </div>
+      </div>
+      <!-- OVL-01: dialog that keeps focus outside, lets Tab out and ignores Escape (its buttons do close it) -->
+      <button id="bad-dialog-trigger" aria-haspopup="dialog" aria-expanded="false">Invite people</button>
+      <!-- OVL-04 at 390: popover past the right edge -->
+      <div class="anchor">
+        <button id="wide-trigger" aria-haspopup="menu" aria-expanded="false">Export</button>
+        <div id="wide-menu" role="menu" aria-label="Export" hidden>
+          <button role="menuitem">CSV</button>
+          <button role="menuitem">PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Motion</h2>
+    <div class="row">
+      <button id="blink">Refresh total</button>
+      <button id="pop">Show summary</button>
+      <button id="fade">Show details</button>
+    </div>
+    <div class="stage">
+      <div class="panel" id="blink-panel">Total this month: $12,400</div>
+      <div class="panel" id="pop-panel">Summary</div>
+      <div class="panel" id="fade-panel">Details for Maya Hart Studio</div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+
+    // good menu
+    const goodT = $("#good-trigger"), goodM = $("#good-menu");
+    const closeGood = () => { goodM.classList.remove("open"); goodT.setAttribute("aria-expanded", "false"); goodT.focus(); };
+    goodT.addEventListener("click", () => {
+      const open = !goodM.classList.contains("open");
+      goodM.classList.toggle("open", open);
+      goodT.setAttribute("aria-expanded", String(open));
+      if (open) goodM.querySelector("[role=menuitem]").focus();
+    });
+    goodM.addEventListener("keydown", (e) => { if (e.key === "Escape") closeGood(); });
+
+    // broken dialog: no focus move, no Escape, no trap
+    $("#bad-dialog-trigger").addEventListener("click", (e) => {
+      e.currentTarget.setAttribute("aria-expanded", "true");
+      const veil = document.createElement("div");
+      veil.className = "veil";
+      veil.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="dlg-title"><h2 id="dlg-title">Invite people</h2>' +
+        '<label for="dlg-email">Email</label> <input id="dlg-email" type="email" autocomplete="email"> ' +
+        '<button>Send invite</button> <button>Cancel</button></div>';
+      document.body.append(veil);
+      // The buttons close it (only focus, Tab and Escape are broken on purpose).
+      veil.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        veil.remove();
+        $("#bad-dialog-trigger").setAttribute("aria-expanded", "false");
+      }));
+    });
+
+    // wide menu
+    const wideT = $("#wide-trigger"), wideM = $("#wide-menu");
+    wideT.addEventListener("click", () => {
+      const open = wideM.hidden;
+      wideM.hidden = !open;
+      wideT.setAttribute("aria-expanded", String(open));
+      if (open) wideM.querySelector("[role=menuitem]").focus();
+    });
+    wideM.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { wideM.hidden = true; wideT.setAttribute("aria-expanded", "false"); wideT.focus(); }
+    });
+
+    // motion
+    $("#blink").addEventListener("click", () => {
+      const p = $("#blink-panel");
+      p.classList.remove("go"); void p.offsetWidth; p.classList.add("go");
+    });
+    $("#pop").addEventListener("click", () => $("#pop-panel").classList.toggle("on"));
+    $("#fade").addEventListener("click", () => $("#fade-panel").classList.toggle("on"));
+  </script>
+</body>
+</html>

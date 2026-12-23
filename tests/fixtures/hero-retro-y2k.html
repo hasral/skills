@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Hero built only from the "Display and hero" section of skills/ui-style/references/retro-y2k.md.
+     The audit must find nothing, in light and in dark (class="dark" on <html>). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northwind · Retro / Y2K hero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    h1, p, figure, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
+    main { max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+    .hero > * { min-width: 0; }
+    .display { text-wrap: balance; overflow-wrap: break-word; }
+    .deck { max-width: 46ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; text-decoration: none; }
+    .shot-rows li { display: flex; justify-content: space-between; gap: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .titlebar, .sticker, .blob { display: none; }
+    figure { position: relative; }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+    :root { --desktop: #008080; --on-desktop: #ffffff; --window: #e9e9ef; --field: #ffffff; --foreground: #111111; --muted-foreground: #3f3f46; --bevel-light: #ffffff; --bevel-dark: #6e6e7a;
+      --titlebar: linear-gradient(90deg, #1e3cb4, #6a3cc8); --titlebar-foreground: #ffffff; --accent: #c2006e; --accent-foreground: #ffffff; --ring: #111111;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace; }
+    .dark { --desktop: #14142b; --on-desktop: #f0f0f8; --window: #2a2a40; --field: #1b1b2e; --foreground: #f0f0f8; --muted-foreground: #c2c2d6; --bevel-light: #8a8aa8; --bevel-dark: #0b0b18;
+      --titlebar: linear-gradient(90deg, #b0127c, #5b21b6); --accent: #b8f25a; --accent-foreground: #111111; --ring: #f0f0f8; }
+    body { background: var(--desktop); color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :focus-visible { outline: 1px dotted var(--ring); outline-offset: -6px; box-shadow: 0 0 0 2px var(--ring); }
+    header.site, .hero-text, .shot { background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    header.site { margin: 16px; padding: 10px 12px; } .brand { font: 700 15px/1 var(--font-mono); }
+    nav a { color: var(--foreground); font: 700 14px/1 var(--font-mono); }
+    main { padding: 40px 16px 64px; }
+    .titlebar { display: block; background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 10px 12px; }
+    .hero-inner { padding: 28px; }
+    .kicker { font: 700 13px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
+    .display { font: 700 clamp(2.25rem, 4vw + 1rem, 4.5rem)/1.05 var(--font-mono); margin: 14px 0 18px; }
+    .hl { background: var(--accent); color: var(--accent-foreground); padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .deck { font-size: 18px; color: var(--muted-foreground); margin-bottom: 24px; }
+    .meta { font: 600 13px/1.4 var(--font-mono); color: var(--muted-foreground); margin-top: 14px; }
+    .btn { height: 44px; font: 700 15px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    .btn:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
+    .btn-primary { background: var(--accent); color: var(--accent-foreground); }
+    .btn-secondary { background: var(--window); color: var(--foreground); }
+    .shot-inner { margin: 14px; padding: 16px; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); display: grid; gap: 10px; }
+    .shot-title, .shot-status { font: 600 13px/1.4 var(--font-mono); color: var(--muted-foreground); }
+    .shot-amount { font: 700 34px/1 var(--font-mono); }
+    .shot-rows li { padding: 6px 0; border-top: 1px dashed var(--bevel-dark); }
+    .dark .shot-rows li { border-top-color: var(--bevel-light); }
+    .badge { background: var(--accent); color: var(--accent-foreground); padding: 0 6px; font: 700 12px/1.6 var(--font-mono); text-transform: uppercase; }
+    .sticker { display: block; position: absolute; top: -16px; inset-inline-end: -6px; background: #ffe600; color: #111111; padding: 6px 10px; font: 700 13px/1 var(--font-mono); transform: rotate(8deg); border: 2px solid #111111; }
+    figcaption.meta { margin-top: 10px; color: var(--on-desktop); font: 600 13px/1.4 var(--font-mono); }
+    @media (max-width: 600px) { header.site { margin: 8px; } main { padding: 20px 8px 40px; } .hero-inner { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Northwind</span>
+    <nav aria-label="Main"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="titlebar" aria-hidden="true">welcome.exe</p>
+        <div class="hero-inner">
+          <h1 class="display">Send invoices that <span class="hl">get paid</span> on time</h1>
+          <p class="deck">Northwind turns finished work into clear invoices, reminds clients for you and shows what is still due.</p>
+          <div class="cta"><a class="btn btn-primary" href="#">Start free</a><a class="btn btn-secondary" href="#">See a sample invoice</a></div>
+          <p class="meta">No card needed. Cancel any time.</p>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="shot">
+          <p class="titlebar" aria-hidden="true">invoice.exe</p>
+          <div class="shot-inner">
+            <p class="shot-title">INV-1042 for Maya Hart Studio</p>
+            <p class="shot-amount num">$240.00</p>
+            <ul class="shot-rows"><li><span>Design review</span><span class="num">$160.00</span></li><li><span>Two revisions</span><span class="num">$80.00</span></li></ul>
+            <p class="shot-status"><span class="badge">Paid</span> on Dec 3, 2026</p>
+          </div>
+        </div>
+        <span class="sticker" aria-hidden="true">On time</span>
+        <figcaption class="meta">A sample invoice</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

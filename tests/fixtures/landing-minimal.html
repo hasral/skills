@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!-- A landing page planned with skills/ui-landing and styled with the minimal style.
+     The audit must find nothing, in light and in dark (class="dark" on <html>). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northwind · Invoices that get paid on time</title>
+  <style>
+    :root { --background: #ffffff; --foreground: #171717; --muted: #f5f5f5; --muted-foreground: #666666; --border: #e5e5e5; --input-border: #8f8f8f;
+      --primary: #171717; --primary-foreground: #ffffff; --ring: #2563eb; --radius: 8px; --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .dark { --background: #0a0a0a; --foreground: #ededed; --muted: #171717; --muted-foreground: #a1a1a1; --border: #262626; --input-border: #6e6e6e;
+      --primary: #ededed; --primary-foreground: #0a0a0a; --ring: #60a5fa; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; } html.dark { color-scheme: dark; }
+    body { margin: 0; background: var(--background); color: var(--foreground); font: 16px/1.55 var(--font-sans); }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    h1, h2, h3, p, ol, ul, figure { margin: 0; }
+    ol, ul { padding: 0; list-style: none; }
+    a { color: inherit; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 48px; }   /* SEC-09: gutters only */
+    header { border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 64px; }
+    .brand { font-weight: 600; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; color: var(--muted-foreground); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: var(--radius); font: 500 15px/1 var(--font-sans); text-decoration: none; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+    .btn-secondary { border: 1px solid var(--input-border); color: var(--foreground); }
+    main > section { padding-block: 80px; }   /* SEC-08 */
+    section + section { border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; max-width: 22ch; }
+    .sub { color: var(--muted-foreground); font-size: 18px; max-width: 56ch; margin-top: 12px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+    .hero > *, .feature > * { min-width: 0; }
+    h1 { font-size: clamp(2.5rem, 4vw + 1rem, 4.5rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
+    .deck { font-size: 19px; color: var(--muted-foreground); max-width: 48ch; margin: 20px 0 32px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .note { font-size: 14px; color: var(--muted-foreground); margin-top: 14px; }
+    .shot { border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: 24px; display: grid; gap: 12px; }
+    .shot .row { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .muted { color: var(--muted-foreground); font-size: 14px; }
+    .amount { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+    .badge { background: var(--muted); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+    .placeholder { border: 1px dashed var(--input-border); border-radius: var(--radius); padding: 20px; color: var(--muted-foreground); margin-top: 24px; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; counter-reset: step; }
+    .steps li { counter-increment: step; border-top: 1px solid var(--foreground); padding-top: 16px; }
+    .steps li::before { content: counter(step); display: block; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+    .steps h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .steps p { color: var(--muted-foreground); }
+    .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 56px; }
+    .feature h3 { font-size: 22px; line-height: 1.25; font-weight: 600; margin-bottom: 10px; }
+    .feature p { color: var(--muted-foreground); max-width: 44ch; }
+    .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; max-width: 800px; }
+    .plan { border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.5); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .plan.recommended { border-color: var(--foreground); }
+    .plan h3 { font-size: 20px; font-weight: 600; }
+    .price { font-size: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .price span { font-size: 15px; font-weight: 400; color: var(--muted-foreground); }
+    .plan ul { display: grid; gap: 8px; color: var(--muted-foreground); }
+    .plan .btn { margin-top: auto; }
+    .faq { margin-top: 32px; max-width: 760px; }
+    details { border-top: 1px solid var(--border); }
+    details:last-child { border-bottom: 1px solid var(--border); }
+    summary { cursor: pointer; padding: 16px 0; font-weight: 500; min-height: 44px; }
+    details p { color: var(--muted-foreground); padding-bottom: 16px; max-width: 60ch; }
+    .final { text-align: start; }
+    footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted-foreground); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer nav a { padding: 0 8px; }
+    @media (max-width: 900px) { .hero, .feature { grid-template-columns: minmax(0, 1fr); gap: 32px; } .steps { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) {
+      .wrap { padding-inline: 16px; }
+      main > section { padding-block: 48px; }
+      .plans { grid-template-columns: minmax(0, 1fr); }
+      nav a { padding: 0 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="brand">Northwind</span>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#">Sign in</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1>Send invoices that get paid on time</h1>
+        <p class="deck">Northwind turns finished work into clear invoices, reminds clients for you and shows what is still due.</p>
+        <div class="cta"><a class="btn btn-primary" href="#">Start free</a><a class="btn btn-secondary" href="#">See a sample invoice</a></div>
+        <p class="note">No card needed. Cancel any time.</p>
+      </div>
+      <figure class="shot">
+        <p class="muted">INV-1042 for Maya Hart Studio</p>
+        <p class="amount">$240.00</p>
+        <div class="row"><span>Design review</span><span class="num">$160.00</span></div>
+        <div class="row"><span>Two revisions</span><span class="num">$80.00</span></div>
+        <p class="muted"><span class="badge">Paid</span> on Dec 3, 2026, two days after the reminder</p>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <h2>Studios already send their invoices with Northwind</h2>
+      <p class="placeholder">[Customer quote with name, role and studio, used with permission. Leave this section out until there is one.]</p>
+    </section>
+
+    <section class="wrap" id="how">
+      <h2>From finished work to paid in three steps</h2>
+      <ol class="steps">
+        <li><h3>Log the work</h3><p>Add hours or a fixed price while you work, or import them from your calendar.</p></li>
+        <li><h3>Send the invoice</h3><p>Northwind fills in the client, the tax and the due date. You check and send.</p></li>
+        <li><h3>Get paid</h3><p>Clients pay by card or bank transfer. Late ones get a polite reminder for you.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap">
+      <h2>Less chasing, more work</h2>
+      <div class="feature">
+        <div>
+          <h3>Clients get reminded for you</h3>
+          <p>Three days before the due date and on the day itself, in your name and your tone. You see who opened it.</p>
+        </div>
+        <figure class="shot">
+          <p class="muted">Reminder to Juniper &amp; Co.</p>
+          <div class="row"><span>Sent</span><span>Oct 28, 9:00</span></div>
+          <div class="row"><span>Opened</span><span>Oct 28, 9:42</span></div>
+          <div class="row"><span>Paid</span><span class="num">$180.00</span></div>
+        </figure>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>Know what is still due at a glance</h3>
+          <p>One list of open invoices, oldest first, with the total you are waiting for.</p>
+        </div>
+        <figure class="shot">
+          <p class="muted">Waiting for</p>
+          <p class="amount">$1,420.00</p>
+          <div class="row"><span>4 invoices</span><span>oldest 12 days</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap" id="pricing">
+      <h2>Pricing</h2>
+      <p class="sub">Prices in US dollars, per month, billed yearly. Tax added at checkout where it applies.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Solo</h3>
+          <p class="price">$8 <span>per month</span></p>
+          <ul><li>Unlimited invoices</li><li>Automatic reminders</li><li>One user</li></ul>
+          <a class="btn btn-secondary" href="#">Start free</a>
+        </div>
+        <div class="plan recommended">
+          <h3>Team</h3>
+          <p class="muted">Most studios choose this</p>
+          <p class="price">$20 <span>per month</span></p>
+          <ul><li>Everything in Solo</li><li>Up to 10 users</li><li>Shared client list</li></ul>
+          <a class="btn btn-primary" href="#">Start free</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Questions before you start</h2>
+      <div class="faq">
+        <details><summary>Can I cancel any time?</summary><p>Yes. Cancel from your account settings; you keep access until the end of the paid period.</p></details>
+        <details><summary>Do my clients need an account?</summary><p>No. They get a link to the invoice and pay from there.</p></details>
+        <details><summary>Can I bring my old invoices?</summary><p>Yes. Import a spreadsheet of past invoices and clients in a few minutes.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap final">
+      <h2>Send your next invoice with Northwind</h2>
+      <div class="cta" style="margin-top: 24px"><a class="btn btn-primary" href="#">Start free</a></div>
+      <p class="note">No card needed. Cancel any time.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Northwind</span>
+      <nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#">Docs</a><a href="#">Contact</a><a href="#">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

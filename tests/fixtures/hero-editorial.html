@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Hero built only from the "Display and hero" section of skills/ui-style/references/editorial.md.
+     The audit must find nothing, in light and in dark (class="dark" on <html>). -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maya Hart Studio · Editorial hero</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { margin: 0; }
+    h1, p, figure, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
+    main { max-width: 1200px; margin: 0 auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+    .hero > * { min-width: 0; }
+    .display { text-wrap: balance; overflow-wrap: break-word; }
+    .deck { max-width: 46ch; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 20px; text-decoration: none; }
+    .shot-rows li { display: flex; justify-content: space-between; gap: 12px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .titlebar, .sticker, .blob { display: none; }
+    figure { position: relative; }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+    :root { --background: #fafaf7; --foreground: #141414; --muted-foreground: #5c5c5c; --rule: #141414; --hairline: #d6d6d2; --accent: #c8102e; --ring: #c8102e;
+      --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    .dark { --background: #121212; --foreground: #f2f2ee; --muted-foreground: #b0b0aa; --rule: #f2f2ee; --hairline: #333330; --accent: #ff6b6b; --ring: #ff6b6b; }
+    body { background: var(--background); color: var(--foreground); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    header.site { padding: 16px 40px; border-bottom: 2px solid var(--rule); } .brand { font: 700 20px/1 var(--font-display); } nav a { color: var(--foreground); }
+    main { padding: 64px 40px; }
+    .hero { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
+    .hero-inner { border-top: 2px solid var(--rule); padding-top: 14px; }
+    .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+    .display { font: 700 clamp(3rem, 7vw + 1rem, 7.5rem)/1.0 var(--font-display); letter-spacing: -0.02em; margin: 14px 0 24px; }
+    .hl { color: var(--accent); }
+    .deck { font-size: 21px; max-width: 52ch; margin-bottom: 28px; }
+    .cta { align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+    .btn { height: 44px; font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .btn-primary { background: var(--foreground); color: var(--background); }
+    .btn-secondary { padding: 0; height: auto; min-height: 24px; color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+    .meta { font-size: 14px; color: var(--muted-foreground); margin-top: 10px; }
+    .shot { border-top: 2px solid var(--rule); padding-top: 14px; display: grid; gap: 10px; }
+    .shot-inner { display: grid; gap: 10px; }
+    .shot-title { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+    .shot-amount { font: 700 48px/1 var(--font-display); }
+    .shot-rows li { padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 15px; }
+    .shot-status { font-size: 14px; color: var(--muted-foreground); }
+    .badge { border: 1px solid var(--foreground); color: var(--foreground); padding: 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    figcaption { font-size: 13px; color: var(--muted-foreground); margin-top: 10px; border-top: 1px solid var(--hairline); padding-top: 6px; }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) { header.site { padding: 12px 16px; } main { padding: 32px 16px; } .deck { font-size: 19px; } }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <span class="brand">Maya Hart Studio</span>
+    <nav aria-label="Main"><a href="#">Features</a><a href="#">Pricing</a><a href="#">Sign in</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="titlebar" aria-hidden="true">welcome.exe</p>
+        <div class="hero-inner">
+          <h1 class="display">Send invoices that <span class="hl">get paid</span> on time</h1>
+          <p class="deck">Maya Hart Studio turns finished work into clear invoices, reminds clients for you and shows what is still due.</p>
+          <div class="cta"><a class="btn btn-primary" href="#">Start free</a><a class="btn btn-secondary" href="#">See a sample invoice</a></div>
+          <p class="meta">No card needed. Cancel any time.</p>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+        <div class="shot">
+          <p class="titlebar" aria-hidden="true">invoice.exe</p>
+          <div class="shot-inner">
+            <p class="shot-title">INV-1042 for Maya Hart Studio</p>
+            <p class="shot-amount num">$240.00</p>
+            <ul class="shot-rows"><li><span>Design review</span><span class="num">$160.00</span></li><li><span>Two revisions</span><span class="num">$80.00</span></li></ul>
+            <p class="shot-status"><span class="badge">Paid</span> on Dec 3, 2026</p>
+          </div>
+        </div>
+        <span class="sticker" aria-hidden="true">On time</span>
+        <figcaption class="meta">A sample invoice</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
