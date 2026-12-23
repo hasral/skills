@@ -1,7 +1,7 @@
 {
   "name": "hasral",
   "version": "0.1.0",
-  "description": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+  "description": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails. ui-landing: structure and copy for landing pages without invented proof.",
   "author": {
     "name": "hasral",
     "url": "https://github.com/hasral"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Hasral skills",
     "shortDescription": "Product UI that feels finished, checked in real browsers.",
-    "longDescription": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails.",
+    "longDescription": "Skills for coding agents that build product UI. ui-quality: rules for app screens, forms, tables, dialogs, motion, theming, accessibility and RTL, checked in Chrome, Edge, Firefox and Safari before handover. ui-style: visual styles with accessibility guardrails. ui-landing: structure and copy for landing pages without invented proof.",
     "developerName": "hasral",
     "category": "Design",
     "capabilities": [],
