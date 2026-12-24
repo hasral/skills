@@ -44,6 +44,55 @@ Both pages are in [examples/billing](examples/billing).
 
 They work alone and better together: `ui-landing` and `ui-style` use `ui-quality` for the checks.
 
+## Styles
+
+Every style in `ui-style`, each shown as a landing page hero and an app screen. All of them are
+built from the style files and pass the same checks, in light and dark. Pick the one that looks
+like your product, then ask your agent for it.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="assets/styles/minimal.png"><img src="assets/styles/minimal.png" alt="Minimal style: a landing page hero and a billing screen"></a>
+<br><b>Minimal</b><br>Tools, dashboards and documentation: almost monochrome, space and type do the work.<br><code>Restyle my app in minimal.</code>
+</td>
+<td width="50%" valign="top">
+<a href="assets/styles/ink.png"><img src="assets/styles/ink.png" alt="Ink style: a landing page hero and a billing screen"></a>
+<br><b>Ink</b><br>Developer tools, SaaS and AI products: near-black type, one blue accent, large tight headlines.<br><code>Restyle my app in ink.</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="assets/styles/neo-brutalism.png"><img src="assets/styles/neo-brutalism.png" alt="Neo-brutalism style: a landing page hero and a billing screen"></a>
+<br><b>Neo-brutalism</b><br>Products with a loud, friendly personality: thick borders, hard shadows, bright fills.<br><code>Restyle my app in neo-brutalism.</code>
+</td>
+<td width="50%" valign="top">
+<a href="assets/styles/glassmorphism.png"><img src="assets/styles/glassmorphism.png" alt="Glassmorphism style: a landing page hero and a billing screen"></a>
+<br><b>Glassmorphism</b><br>Overview screens over a colorful backdrop: frosted panels, soft depth.<br><code>Restyle my app in glassmorphism.</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="assets/styles/neumorphism.png"><img src="assets/styles/neumorphism.png" alt="Neumorphism style: a landing page hero and a billing screen"></a>
+<br><b>Neumorphism</b><br>Small control panels and device apps: shapes pressed out of one surface.<br><code>Restyle my app in neumorphism.</code>
+</td>
+<td width="50%" valign="top">
+<a href="assets/styles/claymorphism.png"><img src="assets/styles/claymorphism.png" alt="Claymorphism style: a landing page hero and a billing screen"></a>
+<br><b>Claymorphism</b><br>Friendly consumer products: soft pastel clay, rounded and playful.<br><code>Restyle my app in claymorphism.</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="assets/styles/editorial.png"><img src="assets/styles/editorial.png" alt="Editorial style: a landing page hero and a billing screen"></a>
+<br><b>Editorial</b><br>Reports, publishing and portfolios: a Swiss grid and big serif headlines.<br><code>Restyle my app in editorial.</code>
+</td>
+<td width="50%" valign="top">
+<a href="assets/styles/retro-y2k.png"><img src="assets/styles/retro-y2k.png" alt="Retro / Y2K style: a landing page hero and a billing screen"></a>
+<br><b>Retro / Y2K</b><br>Playful identities: bevelled windows, mono type, bold color.<br><code>Restyle my app in retro.</code>
+</td>
+</tr>
+</table>
+
 ## Install
 
 ```sh
@@ -218,6 +267,7 @@ skills/ui-quality/
     lib/                   drivers (CDP, WebDriver BiDi, safaridriver), checks, frames, PNG, server, report
 examples/landing/          before.html and after.html, the landing page in the first image
 examples/billing/          before.html and after.html, the billing page in the second image
+assets/styles/             one preview per style (from tests/fixtures/hero-* and style-*)
 assets/                    images for this README
 .claude-plugin/              Claude Code plugin + marketplace manifests
 .codex-plugin/               Codex plugin manifest

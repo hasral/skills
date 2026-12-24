@@ -25,6 +25,9 @@ where the style tends to break accessibility and how to keep it from doing so.
 | Editorial (Swiss grid) | `references/editorial.md` | reports read like articles, documentation, publishing, portfolios, data stories |
 | Retro / Y2K | `references/retro-y2k.md` | playful identities: creative tools, games, fan communities, music, personal sites |
 
+Previews of every style, as a landing hero and an app screen: https://github.com/hasral/skills#styles.
+When you propose a style, point the user there so they can see it.
+
 Use only the styles listed here. If the user asks for one that is not listed, say it is not
 available yet rather than improvising it.
 
