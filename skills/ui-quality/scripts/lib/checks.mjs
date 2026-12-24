@@ -13,7 +13,7 @@ export const SCRIPTED = [
   "ACC-04", "VIZ-05", "FRM-11", "I18-03", "LAY-10", "LAY-15", "TBL-01", "THM-02", "THM-03",
   "CPY-11",
   "BAS-01", "BAS-04", "BAS-07", "BAS-10", "BAS-14", "FRM-17", "FRM-18", "LAY-17", "FRM-19", "FRM-20", "LAY-19", "FRM-21",
-  "MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07",
+  "MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07", "CPY-12", "LAY-20", "MKT-11", "ICO-01", "ICO-02", "ICO-03", "LAY-21",
 ];
 
 // Emoji detector, passed into pageAudit and unit-tested in Node (never rendered in a fixture).
@@ -323,6 +323,13 @@ export function pageAudit(opts) {
         tr = tr ? { top: Math.min(tr.top, r.top), bottom: Math.max(tr.bottom, r.bottom), left: Math.min(tr.left, r.left), right: Math.max(tr.right, r.right) } : { top: r.top, bottom: r.bottom, left: r.left, right: r.right };
       }
       if (!tr) continue;
+      // Text cut off by an overflow box (an ellipsis, a clipped strip) only reaches that box's edge.
+      for (let c = el; c && c !== doc.body; c = c.parentElement) {
+        const s2 = cs(c), cr = c.getBoundingClientRect();
+        if (s2.overflowX !== "visible") { tr.left = Math.max(tr.left, cr.left); tr.right = Math.min(tr.right, cr.right); }
+        if (s2.overflowY !== "visible") { tr.top = Math.max(tr.top, cr.top); tr.bottom = Math.min(tr.bottom, cr.bottom); }
+      }
+      if (tr.right <= tr.left || tr.bottom <= tr.top) continue;
       let hit = null;
       for (let p = el, i = 0; p && p !== doc.body && i < 7 && !hit; p = p.parentElement, i++) {
         const ps = cs(p), pr = p.getBoundingClientRect();
@@ -709,6 +716,20 @@ export function pageAudit(opts) {
       const hs = parseFloat(cs(h).fontSize), ps = parseFloat(cs(prev).fontSize);
       if (ps < hs * 0.6) eyebrows.push({ el: prev, note: `above "${textOf(h).slice(0, 32)}"` });
     }
+    // CPY-12: decorative numbers ("01", "Step 2") above headings, as text or as a CSS counter.
+    const numbered = [];
+    const NUMLABEL = /^(step\s*)?0?\d{1,2}[.):]?$/i;
+    for (const h of doc.querySelectorAll("h2,h3,h4")) {
+      if (!visible(h) || hiddenA11y(h) || numbered.length >= 12) continue;
+      let prev = h.previousElementSibling;
+      while (prev && !visible(prev)) prev = prev.previousElementSibling;
+      const holder = h.parentElement;
+      const counter = (el) => el && /counter\(/.test(getComputedStyle(el, "::before").content || "");
+      if ((prev && NUMLABEL.test(textOf(prev))) || counter(h) || (holder && holder !== doc.body && holder.firstElementChild === h && counter(holder))) {
+        numbered.push({ el: h, note: `a number above "${textOf(h).slice(0, 32)}"` });
+      }
+    }
+    if (numbered.length >= 2) add("CPY-12", "warn", "Decorative numbers above titles (01, 02, 03): drop them and let the titles say the action; the layout shows the order.", numbered);
     if (eyebrows.length) add("CPY-11", "warn", "A small label sits above a title (an eyebrow): open with the title, or keep the label only if it carries needed information.", eyebrows);
     if (lorem.length) add("CPY-03", "warn", "Placeholder text (lorem ipsum) on the page.", lorem);
 
@@ -1292,6 +1313,149 @@ export function pageAudit(opts) {
         return el.complete && el.naturalWidth > 0 && r.width >= 48 && el.naturalWidth > Math.max(r.width * 2.5, 800) && !el.srcset;
       }).map((el) => ({ el, note: `${el.naturalWidth}px file shown at ${Math.round(el.getBoundingClientRect().width)}px` })).slice(0, 10);
       if (heavy.length) add("MKT-07", "warn", "Images far larger than they are shown: serve about twice the displayed width, with srcset and sizes for several widths.", heavy);
+    }
+
+    // LAY-20: a block with visible edges (a border, a fill, dividers, boxed children) that is
+    // narrower than its column on one side only, leaving an empty strip beside it.
+    {
+      const pinned = [];
+      const floatsL = (el) => { for (let e = el; e && e !== doc.body; e = e.parentElement) { if (/fixed|sticky/.test(cs(e).position)) return true; } return false; };
+      const hasEdges = (el) => {
+        if (surface(cs(el))) return true;
+        const w = el.getBoundingClientRect().width;
+        let n = 0;
+        for (const d of el.querySelectorAll("*")) {
+          if (++n > 60) break;
+          const ds = cs(d), dr = d.getBoundingClientRect();
+          if (dr.width < w * 0.8) { if (surface(ds) && dr.height > 40 && d.parentElement === el) return true; continue; }
+          if (parseFloat(ds.borderTopWidth) > 0 || parseFloat(ds.borderBottomWidth) > 0 || surface(ds)) return true;
+        }
+        return false;
+      };
+      for (const el of all) {
+        if (pinned.length >= 10) break;
+        if (pinned.some((p) => p.el.contains(el))) continue;
+        if (el.matches("nav,header,footer,table,form,fieldset,button,a,input,select,textarea,label,img,svg,picture,video,p,h1,h2,h3,h4,h5,h6,li,span")) continue;
+        if (el.closest("nav,header,footer,table,form,button,a,[role='dialog'],dialog")) continue;
+        const parent = el.parentElement;
+        if (!parent || parent === doc.body || !visible(el)) continue;
+        const er = el.getBoundingClientRect();
+        if (er.width < 240 || er.height < 80) continue;
+        const pr = parent.getBoundingClientRect(), ps = cs(parent);
+        const left = pr.left + parseFloat(ps.borderLeftWidth) + parseFloat(ps.paddingLeft);
+        const right = pr.right - parseFloat(ps.borderRightWidth) - parseFloat(ps.paddingRight);
+        const gapL = er.left - left, gapR = right - er.right;
+        if (gapR < 120 || gapL > 16) continue;
+        if (!hasEdges(el)) continue;
+        if (er.top < 0 || er.top > H - 40) el.scrollIntoView({ block: "center" });
+        // Empty only if every sample across the strip (four across, three down) lands on the column itself.
+        const r2 = el.getBoundingClientRect();
+        const ys = [0.2, 0.5, 0.8].map((k) => r2.top + Math.min(r2.height * k, H - 1)).filter((y) => y >= 0 && y < H);
+        let empty = ys.length > 0;
+        for (const k of [0.15, 0.4, 0.65, 0.9]) {
+          for (const y of ys) {
+            const hit = doc.elementsFromPoint(r2.right + gapR * k, y).find((h) => !floatsL(h));
+            if (!hit || !(hit === parent || hit.contains(parent))) { empty = false; break; }
+          }
+          if (!empty) break;
+        }
+        if (empty) pinned.push({ el, note: `${Math.round(gapR)}px empty beside it in ${sel(parent).split(" > ").pop()}` });
+      }
+      window.scrollTo(0, 0);
+      if (pinned.length) add("LAY-20", "warn", "A block with visible edges is narrower than its column on one side only, leaving an empty strip: let it fill the column, or centre it with its title.", pinned);
+    }
+
+    // LAY-21: how many content widths the sections of the page use.
+    {
+      const sectionsL = [...(doc.querySelector("main") || doc.body).querySelectorAll(":scope > section, :scope > div > section, :scope > div, :scope > article")]
+        .filter((el) => visible(el) && el.getBoundingClientRect().height > 120);
+      const widths = new Map();
+      for (const sec of sectionsL) {
+        let best = null;
+        for (const el of [sec, ...sec.querySelectorAll("*")]) {
+          if (el.matches("h1,h2,h3,p,span,a,button,svg,img,li,summary") || !visible(el)) continue;
+          const b = el.getBoundingClientRect();
+          if (b.width < 400 || b.height < 80) continue;
+          const s2 = cs(el);
+          if (b.width > W - 64 && surface(s2)) continue; // a full-width band or panel: its frame, not content
+          const block = surface(s2) || (/grid|flex/.test(s2.display) && el.children.length >= 2) || el.querySelector(":scope > details");
+          if (!block) continue;
+          if (!best || b.width > best.w) best = { el, w: Math.round(b.width / 8) * 8 };
+        }
+        if (best && !widths.has(best.w)) widths.set(best.w, best.el);
+      }
+      if (widths.size > 2) add("LAY-21", "warn", `Sections use ${widths.size} content widths (${[...widths.keys()].sort((a, b) => b - a).map((w) => w + "px").join(", ")}): put every section's content in one container, and only reading text and lists in a narrow width.`,
+        [...widths.entries()].map(([w, el]) => ({ el, note: `${w}px` })));
+    }
+
+    // MKT-11: a large image with no title near it.
+    {
+      const bare = [];
+      const titles = [...doc.querySelectorAll("h1,h2,h3,figcaption")].filter((t) => visible(t));
+      for (const img of doc.querySelectorAll("img,picture > img,video")) {
+        if (!visible(img) || hiddenA11y(img) || img.closest("header,footer,nav")) continue;
+        const ir = img.getBoundingClientRect();
+        if (ir.width < 480 || ir.height < 240) continue;
+        const near = titles.some((t) => {
+          const tr = t.getBoundingClientRect();
+          const above = ir.top - tr.bottom >= -1 && ir.top - tr.bottom <= 240 && tr.left < ir.right && tr.right > ir.left;
+          const beside = tr.top < ir.bottom && tr.bottom > ir.top;
+          return above || beside || (t.localName === "figcaption" && img.closest("figure")?.contains(t));
+        });
+        if (!near) bare.push({ el: img, note: "no title within 240px above or beside it" });
+        if (bare.length >= 6) break;
+      }
+      if (bare.length) add("MKT-11", "warn", "A large image or screenshot has no title near it: give it a short title and one sentence that say what it shows.", bare);
+    }
+
+    /* ================================================== icons (ICO-01, ICO-02, ICO-03) */
+    {
+      const icons = [...doc.querySelectorAll("svg")].filter((el) => {
+        if (!visible(el)) return false;
+        const b = el.getBoundingClientRect();
+        return b.width >= 8 && b.width <= 48 && b.height >= 8 && b.height <= 48;
+      });
+      // ICO-01: several stroke widths among line icons, or an icon font.
+      const strokes = new Map();
+      for (const svg of icons) {
+        const shape = svg.querySelector("path,circle,rect,line,polyline,polygon,ellipse");
+        if (!shape) continue;
+        const sw = cs(shape).stroke !== "none" ? parseFloat(cs(shape).strokeWidth) : 0;
+        if (sw > 0) { const k = Math.round(sw * 4) / 4; if (!strokes.has(k)) strokes.set(k, svg); }
+      }
+      if (strokes.size > 2) add("ICO-01", "warn", `Icons use ${strokes.size} stroke widths (${[...strokes.keys()].join(", ")}): use one icon set with one stroke.`, [...strokes.entries()].map(([k, el]) => ({ el, note: `stroke ${k}` })));
+      const fontIcons = all.filter((el) => /font ?awesome|material (icons|symbols)|icomoon|glyphicons/i.test(cs(el).fontFamily) && visible(el)).slice(0, 5);
+      if (fontIcons.length) add("ICO-01", "warn", "An icon font is in use: use inline SVG icons from one set.", fontIcons);
+
+      // ICO-02: an icon far larger or smaller than the text beside it.
+      const offSize = [];
+      for (const svg of icons) {
+        const host = svg.parentElement;
+        if (!host || host.closest("button,a,[role='button']") && !ownText(host)) continue;
+        if (!ownText(host) && ![...host.children].some((c) => c !== svg && ownText(c))) continue;
+        const fs2 = parseFloat(cs(host).fontSize);
+        const h = svg.getBoundingClientRect().height;
+        if (h > fs2 * 1.75 || h < fs2 * 0.75) offSize.push({ el: svg, note: `${Math.round(h)}px icon beside ${Math.round(fs2)}px text` });
+        if (offSize.length >= 10) break;
+      }
+      if (offSize.length) add("ICO-02", "warn", "Icons out of scale with their text: about 16px beside 14px text, 20px beside 16–20px titles.", offSize);
+
+      // ICO-03: a colored tile, circle or gradient square holding an icon (or nothing) beside a title.
+      const tiles = [];
+      for (const el of all) {
+        if (tiles.length >= 10) break;
+        if (!visible(el) || el.closest("button,a,nav,header,footer") || ownText(el)) continue;
+        const b = el.getBoundingClientRect();
+        if (b.width < 28 || b.width > 96 || Math.abs(b.width - b.height) > 4) continue;
+        const kids = [...el.children];
+        if (kids.length > 1 || (kids.length === 1 && kids[0].localName !== "svg")) continue;
+        const s2 = cs(el);
+        const fill = (parseColor(s2.backgroundColor) || [0, 0, 0, 0])[3] > 0.05 || /gradient/.test(s2.backgroundImage);
+        if (!fill || el.matches("img,input,select,textarea,video,canvas,[role='img'],[aria-label]")) continue;
+        const near = el.parentElement && [...el.parentElement.querySelectorAll("h2,h3,h4,strong")].some((h) => visible(h) && !el.contains(h));
+        if (near) tiles.push({ el, note: `${Math.round(b.width)}px tile` });
+      }
+      if (tiles.length >= 2) add("ICO-03", "warn", "Icons sit in colored tiles or gradient squares beside titles: drop the tile and set a small line icon inline before the title, in the text color.", tiles);
     }
 
     /* ================================================== radius follows the theme (THM-02, THM-03) */

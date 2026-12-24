@@ -39,8 +39,8 @@ A small product may need only hero, how it works, pricing and the final call to 
 | SEC-HERO | Hero | Make the offer clear in a few seconds | Title (the outcome, for whom), deck (one or two sentences on how), the primary action, a secondary link to a sample or demo, the real product beside or below. One short reassurance line (no card needed, free plan) only if true. |
 | SEC-PROOF | Proof | Show that people like the visitor use it | Customer names or logos with permission, one or two quotes with a name, role and company, or one number with its source. Nothing at all is better than fake proof. |
 | SEC-OUTCOME | Outcome | Name the problem and the result | Before and after in plain words, ideally with the product showing the after. |
-| SEC-HOW | How it works | Make the start feel small | Three to five numbered steps, each a short title and one sentence; a screen for the step that matters most. |
-| SEC-FEATURES | Features | Show what it does | Rows that alternate text and product view, each title an outcome ("Clients get reminded for you"), not a feature name ("Automated reminders"). Four to six at most. |
+| SEC-HOW | How it works | Make the start feel small | Three to five steps, each a short title that says the action and one sentence, in reading order; no numbers or "Step 1" labels above them (the order is clear from the layout). A screen for the step that matters most. |
+| SEC-FEATURES | Features | Show what it does | Rows that alternate text and product view, each title an outcome ("Clients get reminded for you"), not a feature name ("Automated reminders"). Four to six at most. A grid of short features may use one small line icon inline before each title (ICO-04, ICO-05), never icons in colored tiles. |
 | SEC-PRICING | Pricing | Let people pick a plan | Two or three plans, the recommended one marked in words, the price with its period and currency, what each includes in short lines, the action per plan. Taxes and limits stated plainly. |
 | SEC-FAQ | Objections | Remove the reasons not to act | Five to eight real questions (price changes, data, cancelling, setup time), short answers, native disclosure (`details`/`summary`) or an accessible accordion. |
 | SEC-CTA | Final call to action | Ask once more | The title restated as an invitation, the primary action, one line of reassurance. |
@@ -63,13 +63,15 @@ These patterns mark a page as generated and add nothing. Do not use them.
 | Pattern | Instead |
 |---|---|
 | An eyebrow or kicker above titles ("Introducing…", "Features") | Start with the title (CPY-11). |
-| Three identical cards with an icon, a two-word title and a vague line | Feature rows with the product in view, or a numbered list. |
+| Three identical cards with an icon, a two-word title and a vague line | Feature rows with the product in view, or a short list of outcomes. |
+| Decorative numbers above steps or features ("01", "02", "03", "Step 1") | Titles that say the action; the layout shows the order (CPY-12). |
 | Vague titles: "Supercharge your workflow", "Unlock your potential", "The future of X" | The concrete outcome: "Send invoices that get paid on time". |
 | Invented social proof: "Trusted by 10,000+ teams", made-up logos and quotes | Real proof with permission, or no proof section. |
 | Gradient blobs, glows and floating shapes behind text | The style's own surfaces; decoration away from text. |
 | Every section centred with the same rhythm | Vary width and alignment; left-align text people read. |
 | Stats with no source ("99% faster") | A number with its source and period, or none. |
 | Emoji as icons or bullets | The project's icon set (CPY-06). |
+| Icons in colored or gradient tiles above every title | A small line icon inline before the title, in the text color (ICO-03, ICO-04). |
 | A carousel of testimonials or features that moves on its own | Show the two best, still. |
 
 ## Rules
@@ -84,4 +86,5 @@ These patterns mark a page as generated and add nothing. Do not use them.
 | SEC-06 | Repeated calls to action use the same words for the same action. | look |
 | SEC-07 | On phones nothing scrolls sideways at 320px and the hero's action is visible without scrolling at 390px. | auto |
 | SEC-08 | Sections keep the spacing above: no title, text or card closer than 40px to a section divider (32px on phones), and no text closer than 8px to any border (LAY-05). | auto |
+| SEC-10 | Every product view has a title and one sentence that say what it shows (MKT-11); no screenshot stands alone. | auto |
 | SEC-09 | Section spacing uses `padding-block`, gutters use `padding-inline`; never a `padding` shorthand on a container that also sets the other axis. | code |

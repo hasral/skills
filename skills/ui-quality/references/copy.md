@@ -13,3 +13,4 @@
 | CPY-09 | Numbers carry units and context ("12 of 40 seats", "+8% vs last week"). | A bare number means nothing. | look |
 | CPY-10 | Empty and onboarding text explains the place in one line and names the first action. | Long explanations are skipped. | look |
 | CPY-11 | Page and section titles open with the title itself: no small label above them (an "eyebrow" or "kicker") unless it carries information people need, such as a breadcrumb or a status. | A decorative label over every title is one of the most common marks of generated pages, and it repeats what the title says. | auto |
+| CPY-12 | No decorative numbers: steps, features and sections are not labelled "01", "02", "03" or "Step 1" above their titles. Number only what people refer to by number (an ordered procedure in docs, a plan tier, a version). | Big numbers over every block are one of the clearest marks of a generated page; they add a label and no information. | auto |

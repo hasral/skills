@@ -38,7 +38,7 @@ same way everywhere, check the result in a browser, and explain what you changed
    - inputs: `forms.md` · rows of data: `tables-lists.md` · popups and routes: `overlays-navigation.md`
    - anything that moves: `motion.md` · colors, corners, dark mode: `theming.md`
    - any visible text: `copy.md` · charts: `data-viz.md` · more than one language: `i18n-rtl.md`
-   - landing, product, pricing and personal pages: `marketing-pages.md`
+   - landing, product, pricing and personal pages: `marketing-pages.md` · any icons: `icons.md`
 
    Each reference starts with **Start here**: those rules apply to every project. Its
    **For polished products** part says when to load it; skip it otherwise.

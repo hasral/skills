@@ -6,14 +6,14 @@ You ask your agent for a screen or a component as usual; these skills make it ch
 spacing, type and colors, give every button and field its states, make the result work on phones
 and in dark mode, check it in a real browser, and tell you in plain words what it changed.
 
-![A landing page before and after: on the left a first pass with gradient blobs, a label above the title, made-up numbers and a title that runs off the phone screen; on the right the same product in the minimal style with a blue accent, a plain title, the real product screen and a page that fits the phone.](assets/before-after-landing.png)
+![A landing page before and after: on the left a first pass with gradient blobs, a label above the title, made-up numbers and a title that runs off the phone screen; on the right the same product in the ink style: near-black type with one blue phrase, a framed hero panel, the real product screen and a page that fits the phone.](assets/before-after-landing.png)
 
 A landing page, desktop and phone (dark mode). **Before:** a first pass without the skills,
 written the way coding agents usually write one. The audit finds 3 failing rules and 12
 warnings: the title runs off the phone screen, text is too faint, the hero image loads last and
 the sections have five different spacings. It also claims "10,000+ teams" and quotes a customer
 who does not exist. **After:** `ui-landing` for the sections and the words (no made-up proof),
-`ui-style` minimal with a blue accent, checked by `ui-quality`: 0 and 0. Both pages are in
+`ui-style` ink (near-black type, one blue accent), checked by `ui-quality`: 0 and 0. Both pages are in
 [examples/landing](examples/landing).
 
 ![A billing page before and after: on the left an agent's first pass with a cramped layout, a table that runs off the phone screen and faint text in dark mode; on the right the same page with the skills, in the neo-brutalism style, every card and table fitting the phone.](assets/before-after.png)
@@ -39,7 +39,7 @@ Both pages are in [examples/billing](examples/billing).
 | Skill | Use it for |
 |---|---|
 | `ui-quality` | Any page or component: landing and pricing pages, settings, dashboards, forms, tables, dialogs, menus. Start here. |
-| `ui-style` | Giving the UI a look: minimal, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
+| `ui-style` | Giving the UI a look: minimal, ink, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
 | `ui-landing` | Landing, product and pricing pages: which sections, in what order, and the words, without made-up proof. |
 
 They work alone and better together: `ui-landing` and `ui-style` use `ui-quality` for the checks.
@@ -189,13 +189,14 @@ skills/ui-landing/
   references/              sections.md (page shape, sections, hero, what to avoid), copy.md
 skills/ui-style/
   SKILL.md                 picks one style, maps its tokens onto the project, verifies
-  references/              one file per style (seven styles): tokens, type,
+  references/              one file per style (eight styles): tokens, type,
                            components, motion, rules, guardrails
 skills/ui-quality/
   SKILL.md                 short router: workflow + the core rules, points to references
   references/
     basics.md              spacing, type, color, corners, states, alignment (always loaded)
     marketing-pages.md     landing pages: image sizes, hero on phones, section rhythm, anchors, nav
+    icons.md               one icon set, size and stroke, no icon tiles, the feature list pattern
     starter-system.md      tokens for projects without a design system (CSS, Tailwind, shadcn/ui),
                            with a display scale and section rhythm for marketing pages
     layout-responsive.md   grids, phones, no sideways scroll

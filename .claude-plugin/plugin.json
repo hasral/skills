@@ -1,7 +1,7 @@
 {
   "name": "hasral",
   "version": "0.2.0",
-  "description": "Agent skills that make coding agents ship UI that looks professional: one design system, every state, phones and dark mode, and a browser check before handover. ui-quality: consistent spacing, type and color, every state, phones and dark mode, checked in a real browser, with a starter design system for projects that have none. ui-style: seven visual styles with accessibility guardrails. ui-landing: structure and copy for landing pages without invented proof.",
+  "description": "Agent skills that make coding agents ship UI that looks professional: one design system, every state, phones and dark mode, and a browser check before handover. ui-quality: consistent spacing, type and color, every state, phones and dark mode, checked in a real browser, with a starter design system for projects that have none. ui-style: eight visual styles with accessibility guardrails. ui-landing: structure and copy for landing pages without invented proof.",
   "author": {
     "name": "hasral",
     "url": "https://github.com/hasral"

@@ -112,6 +112,7 @@ white or black text for 4.5:1 before using it (ACC-05).
 | Label | `--text-ui`, 500 weight, 8px above its field. |
 | Hint, meta | `--text-meta` or `--text-ui`, `--muted-foreground`. |
 | Page title | `--text-title`, 600 weight, line height 1.2. |
+| Icons | Lucide (ISC) when the project has no set: inline SVG, 16px in UI and 20px beside titles, stroke 1.5, `currentColor`, `aria-hidden` beside text (`icons.md`). |
 | Transitions | `transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease)`. |
 
 ## Select
@@ -141,7 +142,8 @@ rhythm. The app sizes above stay for everything that is not a headline.
   --text-h2: 2rem;                                   /* 32px section titles, the same on every screen */
   --text-deck: 1.25rem;                              /* 20px: the sentence under a title */
   --section: 96px;                                   /* space between sections on desktop */
-  --content: 1200px;                                 /* page column */
+  --content: 1200px;                                 /* the container: every section's content (LAY-20) */
+  --narrow: 68ch;                                    /* reading text and FAQ lists */
   --measure: 60ch;                                   /* longest line of a deck or paragraph */
 }
 @media (width < 48rem) { :root { --section: 64px; } }
@@ -159,7 +161,7 @@ section { padding-block: var(--section); }
 | Part | Values |
 |---|---|
 | Hero | Title in `--text-display`, one deck sentence, the primary action and at most one secondary link, all in the first screen on a phone (MKT-04). A real product image beside it on desktop, under it on phones. |
-| Section | `--section` above and below, the same for every section (MKT-03); a title in `--text-h2`, then the content. No eyebrow above titles (CPY-11). |
+| Section | `--section` above and below, the same for every section (MKT-03); a title in `--text-h2`, then the content. The content fills the container (`.wrap`) or sits in `--narrow`; a section never sets a max width of its own (LAY-20, LAY-21). No eyebrow above titles (CPY-11). |
 | Navigation | Up to four links in a row; five or more fold into a menu button on phones (MKT-06). The header content sits in `.wrap`, in line with the page (LAY-19). |
 | Images | `width` and `height` on every `img` (MKT-01); the hero image loads at once with `fetchpriority="high"` (MKT-02); the rest `loading="lazy"`; files about twice the shown width (MKT-07). |
 | Text sizes | Display, `--text-h2`, `--text-deck`, body 16px, small 14px: five sizes on the page (BAS-04 allows the display title as one more). |

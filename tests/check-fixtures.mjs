@@ -92,7 +92,7 @@ if (advancedSeen.length || basicsSeen.length < 3 || !said || quick.pass !== "qui
 // marketing-bugs.html: one planted bug per marketing rule (quick pass, phone width included).
 if (wanted("marketing-bugs.html")) {
 const mk = run("marketing-bugs.html");
-const want = ["MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07"];
+const want = ["MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07", "CPY-12", "LAY-20", "MKT-11", "ICO-01", "ICO-02", "ICO-03", "LAY-21"];
 const missed = want.filter((id) => !mk.findings.some((f) => f.id === id));
 if (missed.length) { failed = true; console.log(`marketing-bugs.html: missed ${missed.join(", ")}`); }
 else console.log(`marketing-bugs.html: all ${want.length} planted rules found in ${mk.browsers.join(", ")}`);
