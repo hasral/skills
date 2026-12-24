@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing bugs</title>
+  <!-- One planted bug per marketing rule. tests/check-fixtures.mjs expects MKT-01 to MKT-07. -->
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #171717; background: #fff; }
+    /* MKT-05: a sticky header, and no scroll-margin on the anchor targets. */
+    header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e5e5; padding: 12px 16px; }
+    /* MKT-06: six links that wrap into rows on a phone. */
+    nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+    nav a { color: #171717; }
+    main > section { padding-inline: 16px; }
+    /* MKT-03: three different section spacings. */
+    .s1 { padding-top: 40px; } .s2 { padding-top: 72px; } .s3 { padding-top: 120px; }
+    h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; }
+    .deck { font-size: 20px; margin: 0 0 24px; }
+    .hero-img { display: block; width: 100%; max-width: 640px; }
+    .btn { display: inline-block; padding: 12px 20px; background: #2563eb; color: #fff; border-radius: 8px; text-decoration: none; }
+    .btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#customers">Customers</a><a href="#changelog">Changelog</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="s1">
+      <h1>Invoices that send themselves</h1>
+      <p class="deck">Northwind turns your plan, seats and usage into invoices every month, and sends them to the right people.</p>
+      <!-- MKT-01 (no width/height), MKT-02 (lazy in the first screen), MKT-07 (3000px file shown at 640px, no srcset).
+           MKT-04: the image pushes the button below the first screen on a phone. -->
+      <img class="hero-img" loading="lazy" alt="The invoice list in Northwind"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3000' height='4800' viewBox='0 0 3000 4800'%3E%3Crect width='3000' height='4800' fill='%23e5e5e5'/%3E%3C/svg%3E">
+      <p><a class="btn" href="#pricing">Start free</a></p>
+    </section>
+    <section class="s2" id="features"><h2>Features</h2><p>Seats, usage and plans in one invoice.</p><p>Sent to the billing contact on the 1st.</p><p>Reminders before the due date.</p></section>
+    <section class="s3" id="pricing"><h2>Pricing</h2><p>Team: $12 per seat per month.</p><p>Business: $20 per seat per month.</p><p>Every plan includes reminders.</p></section>
+    <section class="s2" id="faq"><h2>FAQ</h2><p>Can I change plans? Yes, at any time.</p><p>Is there a contract? No.</p><p>Do you send receipts? Yes.</p></section>
+  </main>
+</body>
+</html>

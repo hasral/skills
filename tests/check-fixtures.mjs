@@ -55,7 +55,7 @@ if (badMatch.length || badPass.length) {
   failed = true;
   console.log(`CPY-06 pattern: missed ${badMatch.length}, wrongly flagged ${badPass.map((t) => t.codePointAt(0).toString(16)).join(", ")}`);
 } else console.log("CPY-06 pattern: emoji caught, plain symbols (check mark, copyright, dash) pass");
-if (!wanted("clean.html") && !wanted("bugs.html") && !wanted("overlays.html")) console.log(`--only ${only}: core fixtures skipped`);
+if (!wanted("clean.html") && !wanted("bugs.html") && !wanted("overlays.html") && !wanted("marketing-bugs.html")) console.log(`--only ${only}: core fixtures skipped`);
 const clean = wanted("clean.html") ? run("clean.html", audit, ["--no-shots", "--thorough"]) : null;
 if (clean) {
 if (clean.findings.length) {
@@ -87,6 +87,15 @@ if (advancedSeen.length || basicsSeen.length < 3 || !said || quick.pass !== "qui
   failed = true;
   console.log(`bugs.html quick pass: advanced shown ${advancedSeen.join(", ") || "none"}, basics found ${basicsSeen.join(", ")}, note ${said}`);
 } else console.log(`bugs.html quick pass: advanced rules left out and noted, basics still found (${quick.browsers.join(", ")}, ${quick.widths.join(", ")})`);
+}
+
+// marketing-bugs.html: one planted bug per marketing rule (quick pass, phone width included).
+if (wanted("marketing-bugs.html")) {
+const mk = run("marketing-bugs.html");
+const want = ["MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07"];
+const missed = want.filter((id) => !mk.findings.some((f) => f.id === id));
+if (missed.length) { failed = true; console.log(`marketing-bugs.html: missed ${missed.join(", ")}`); }
+else console.log(`marketing-bugs.html: all ${want.length} planted rules found in ${mk.browsers.join(", ")}`);
 }
 
 // shoot.mjs: broken overlays and motion must be caught, the good ones must stay silent.

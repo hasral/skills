@@ -28,7 +28,7 @@ Both pages are in [examples/billing](examples/billing).
 
 | Skill | Use it for |
 |---|---|
-| `ui-quality` | Any screen or component: settings pages, dashboards, forms, tables, dialogs, menus. Start here. |
+| `ui-quality` | Any page or component: landing and pricing pages, settings, dashboards, forms, tables, dialogs, menus. Start here. |
 | `ui-style` | Giving the UI a look: minimal, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
 | `ui-landing` | Landing, product and pricing pages: which sections, in what order, and the words, without made-up proof. |
 
@@ -185,7 +185,9 @@ skills/ui-quality/
   SKILL.md                 short router: workflow + the core rules, points to references
   references/
     basics.md              spacing, type, color, corners, states, alignment (always loaded)
-    starter-system.md      tokens for projects without a design system (CSS, Tailwind, shadcn/ui)
+    marketing-pages.md     landing pages: image sizes, hero on phones, section rhythm, anchors, nav
+    starter-system.md      tokens for projects without a design system (CSS, Tailwind, shadcn/ui),
+                           with a display scale and section rhythm for marketing pages
     layout-responsive.md   grids, phones, no sideways scroll
     states-loading.md      empty, loading, error, success, waits
     forms.md               fields, validation, submit
@@ -211,6 +213,7 @@ assets/                    images for this README
 tests/
   fixtures/                clean.html (passes), bugs.html (one planted bug per rule),
                            overlays.html (good and broken overlays and motion),
+                           marketing-bugs.html (one planted bug per marketing rule),
                            style-*.html (one page per style, must pass in light and dark)
   check-fixtures.mjs       regression test for audit and shoot
   check-gate.mjs           regression test for the gate and the Stop hook command

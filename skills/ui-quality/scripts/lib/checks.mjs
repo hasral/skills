@@ -13,6 +13,7 @@ export const SCRIPTED = [
   "ACC-04", "VIZ-05", "FRM-11", "I18-03", "LAY-10", "LAY-15", "TBL-01", "THM-02", "THM-03",
   "CPY-11",
   "BAS-01", "BAS-04", "BAS-07", "BAS-10", "BAS-14", "FRM-17", "FRM-18", "LAY-17", "FRM-19", "FRM-20", "LAY-19", "FRM-21",
+  "MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07",
 ];
 
 // Emoji detector, passed into pageAudit and unit-tested in Node (never rendered in a fixture).
@@ -1210,6 +1211,87 @@ export function pageAudit(opts) {
           if (offEdge.length) add("LAY-19", "warn", "Header or footer content does not line up with the centred content column: put it in the same column (the background may stay full width).", offEdge);
         }
       }
+    }
+
+    /* ================================================== marketing pages (MKT-01 … MKT-07) */
+    {
+      const imgs = [...doc.querySelectorAll("img")].filter((el) => visible(el) && !hiddenA11y(el));
+      const bigImg = (el) => { const r = el.getBoundingClientRect(); return r.width >= 48 && r.height >= 48; };
+
+      // MKT-01: an image with no reserved size.
+      const unsized = imgs.filter((el) => bigImg(el) && !(el.hasAttribute("width") && el.hasAttribute("height")) && cs(el).aspectRatio === "auto")
+        .slice(0, 20);
+      if (unsized.length) add("MKT-01", "warn", "Images without width and height (or aspect-ratio): the page jumps as they load. Give every image its size.", unsized);
+
+      // MKT-02: a lazy image in the first screen.
+      const lazyHero = imgs.filter((el) => el.loading === "lazy" && el.getBoundingClientRect().top + window.scrollY < H && bigImg(el));
+      if (lazyHero.length) add("MKT-02", "warn", "An image in the first screen is lazy-loaded, so it arrives last: load it at once (no loading=\"lazy\", fetchpriority=\"high\" on the main one).", lazyHero);
+
+      // MKT-03: sections with different vertical spacing.
+      const sectionParent = doc.querySelector("main") || doc.body;
+      const sections = [...sectionParent.children].filter((el) => el.matches("section,article,div,aside,footer,header") && visible(el) && el.getBoundingClientRect().height > 120);
+      if (sections.length >= 3) {
+        const gaps = sections.map((el) => {
+          const s = cs(el);
+          return { el, v: Math.round((parseFloat(s.paddingTop) + parseFloat(s.marginTop)) / 4) * 4 };
+        }).filter((x) => x.v >= 32);
+        const distinct = [...new Set(gaps.map((x) => x.v))];
+        if (distinct.length > 2) {
+          add("MKT-03", "warn", `Sections use ${distinct.length} different top spacings (${distinct.sort((a, b) => a - b).map((v) => v + "px").join(", ")}): give every section the same rhythm, with at most one tighter variant.`,
+            distinct.map((v) => ({ el: gaps.find((x) => x.v === v).el, note: `${v}px` })));
+        }
+      }
+
+      // MKT-04: on a phone, the hero's primary action below the first screen.
+      if (W < 600) {
+        const h1 = [...doc.querySelectorAll("h1")].find((el) => visible(el));
+        if (h1) {
+          // The hero is the h1's own section or header; an h1 straight in <main> is an app page.
+          const hero = h1.closest("section,header,[class*='hero']");
+          const action = hero && hero !== doc.body && [...hero.querySelectorAll("a[href],button")].find((el) => visible(el) && surface(cs(el)) && !el.closest("nav"));
+          if (action) {
+            const bottom = action.getBoundingClientRect().bottom + window.scrollY;
+            if (bottom > H) add("MKT-04", "warn", `The primary action sits below the first screen on a phone (${Math.round(bottom)}px down, the screen is ${H}px): tighten the hero so title, sentence and action fit.`, [action]);
+          }
+        }
+      }
+
+      // MKT-05: anchor targets that land under a sticky or fixed header.
+      const bars = [...doc.querySelectorAll("body > *, header, nav")].filter((el) => {
+        const s = cs(el);
+        return /sticky|fixed/.test(s.position) && parseFloat(s.top) <= 1 && visible(el) && el.getBoundingClientRect().top <= 1 && el.getBoundingClientRect().width >= W * 0.6;
+      });
+      if (bars.length) {
+        const barH = Math.max(...bars.map((el) => el.getBoundingClientRect().bottom));
+        const pad = parseFloat(cs(root).scrollPaddingTop) || 0;
+        const hidden = [];
+        for (const a of doc.querySelectorAll('a[href^="#"]')) {
+          const id = decodeURIComponent(a.getAttribute("href").slice(1));
+          const t = id && doc.getElementById(id);
+          if (!t || hidden.some((x) => x.el === t)) continue;
+          const room = Math.max(pad, parseFloat(cs(t).scrollMarginTop) || 0);
+          if (room < barH - 1) hidden.push({ el: t, note: `${Math.round(room)}px of room under a ${Math.round(barH)}px header` });
+          if (hidden.length >= 10) break;
+        }
+        if (hidden.length) add("MKT-05", "warn", "In-page links scroll their target under the sticky header: add scroll-margin-top (or scroll-padding-top on html) of at least the header's height.", hidden);
+      }
+
+      // MKT-06: many nav links wrapping into rows on a phone.
+      if (W < 600) {
+        for (const nav of doc.querySelectorAll("header nav, body > nav, [role='banner'] nav")) {
+          const links = [...nav.querySelectorAll("a[href]")].filter((el) => visible(el) && !tiny(el));
+          if (links.length < 5) continue;
+          const rows = new Set(links.map((el) => Math.round(el.getBoundingClientRect().top / 4)));
+          if (rows.size >= 2) add("MKT-06", "warn", `${links.length} navigation links wrap into ${rows.size} rows on a phone: fold them into a menu button.`, [nav]);
+        }
+      }
+
+      // MKT-07: images far larger than shown.
+      const heavy = imgs.filter((el) => {
+        const r = el.getBoundingClientRect();
+        return el.complete && el.naturalWidth > 0 && r.width >= 48 && el.naturalWidth > Math.max(r.width * 2.5, 800) && !el.srcset;
+      }).map((el) => ({ el, note: `${el.naturalWidth}px file shown at ${Math.round(el.getBoundingClientRect().width)}px` })).slice(0, 10);
+      if (heavy.length) add("MKT-07", "warn", "Images far larger than they are shown: serve about twice the displayed width, with srcset and sizes for several widths.", heavy);
     }
 
     /* ================================================== radius follows the theme (THM-02, THM-03) */

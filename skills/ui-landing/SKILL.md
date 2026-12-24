@@ -25,7 +25,8 @@ words; the look comes from the project's design system or from `ui-style`.
 4. **Apply the look.** Follow the project's design system when it has one. Otherwise, with
    `ui-style` installed, follow the chosen style file (minimal when the user has no preference),
    including its "Display and hero" section; without it, use `ui-quality`'s starter system.
-5. **Check.** With `ui-quality` installed, follow its quick pass (one browser, desktop and phone,
+5. **Check.** With `ui-quality` installed, build with its `marketing-pages.md` rules and the
+   "Marketing pages" part of `starter-system.md`, then follow its quick pass (one browser, desktop and phone,
    light and dark) and fix every FAIL; run `shoot.mjs --open` if the page has menus or dialogs.
    Report in plain words what you built, which checks ran, and every placeholder still on the
    page that the user must replace with real content.
