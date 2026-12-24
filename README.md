@@ -1,5 +1,7 @@
 # skills
 
+![Skills: checked before handover. Agent skills for Claude Code, Codex and Cursor, shown as a pricing card annotated like a technical drawing: 256 wide, padding 24, text contrast 7.8:1, a 44px target.](assets/social-preview.png)
+
 Agent skills that make coding agents ship UI that looks professional: one design system, every state, phones and dark mode, and a browser check before handover.
 
 You ask your agent for a screen or a component as usual; these skills make it choose consistent
