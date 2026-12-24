@@ -1,9 +1,52 @@
 # Verification
 
-Run this pass in a real browser before reporting a screen or component as done. Report what
-passed, what failed, and what could not be checked. Typecheck and lint passing is not done.
+Check the work in a real browser before reporting a screen or component as done. Typecheck and
+lint passing is not done. There are two passes:
 
-## Run the audit first
+- **Quick pass**: the default, for every screen and component. One browser, a desktop and a
+  phone width, light and dark. A few minutes.
+- **Full pass**: when the user asks for a thorough check, when the work is a reusable component
+  for other people (a library, a kit), or before a release. Everything below "Full pass".
+
+## Quick pass
+
+1. Run the audit in one browser at a desktop and a phone width, in light and dark. Use the
+   switch the project uses for dark mode (`class=dark`, `data-theme=dark`…):
+
+   ```sh
+   node "<skill>/scripts/audit.mjs" http://localhost:3000/settings \
+     --browser chrome --width 1440,390 --look "dark:class=dark"
+   ```
+
+   Without Chrome, use `--browser edge` or `--browser firefox`. For a page without a dark
+   mode, leave out `--look`. Only audit pages you trust: the page runs its own scripts.
+2. Read `.ui-quality/audit/report.json` and look at the screenshots. Fix every FAIL, judge each
+   WARN, run it again.
+3. If the screen has menus, dialogs or popovers: `node "<skill>/scripts/shoot.mjs" <url> --open`
+   and look at each `open.png`.
+4. Check the `basics.md` rules on the screenshots: one spacing scale, few text sizes, one accent,
+   aligned edges, every state there.
+5. Tab through the screen once: every control is reachable and shows a focus ring.
+6. Slow the network once (DevTools, "Slow 4G") and click the main actions: each one shows that
+   it is working.
+
+## Reporting
+
+Write the handover for the person who asked, in plain words. They may be new to UI work.
+
+- **What I improved**: each change in one line, with the reason a person would notice ("the
+  Save button had too little contrast to read in dark mode; it now uses the primary color").
+  Put a rule id in brackets at the end if useful (`ACC-05`), never as the explanation itself.
+- **What I checked**: browser, widths, light and dark, keyboard, slow network.
+- **What is still open or not checked**, and why. Never claim a check that was not run.
+- Point to the screenshots in `.ui-quality/audit/` so they can see the result.
+
+## Full pass
+
+Everything above, plus the steps below. The audit then runs in every browser at four widths and
+in every theme look.
+
+### The full audit
 
 `scripts/audit.mjs` checks the rules tagged `auto` in Chrome, Edge, Firefox and Safari at
 1440, 820, 390 and 320, and saves a screenshot per run. Node 22+, no install.
@@ -25,10 +68,11 @@ node "<skill>/scripts/audit.mjs" http://localhost:3000 \
 - The audit covers only `auto` rules. The `look` steps below still need your eyes.
 - Only audit pages you trust: the page runs its own scripts in a real browser.
 
-## The finish gate
+### The finish gate
 
-`scripts/gate.mjs` keeps a build from finishing while the audit still fails. The Stop hook in
-SKILL.md calls it every time the agent tries to finish; it does nothing until it is armed.
+Use the gate for larger builds, or when the user asks for it. `scripts/gate.mjs` keeps a build
+from finishing while the audit still fails. The Stop hook in SKILL.md calls it every time the
+agent tries to finish; it does nothing until it is armed.
 
 ```sh
 node "<skill>/scripts/gate.mjs" --start http://localhost:3000/billing   # arm it before building
@@ -47,7 +91,7 @@ node "<skill>/scripts/gate.mjs" --done "<the user's words>"             # the us
 - Local pages only: a file, or localhost, 127.0.0.1, [::1], *.localhost, *.test.
 - `.ui-quality/` holds a `.gitignore` of its own, so its files stay out of the project's git.
 
-## Then record what moves and what opens
+### Record what moves and what opens
 
 `scripts/shoot.mjs` records frames while it interacts, and opens every menu, dialog and popover.
 
@@ -71,7 +115,7 @@ node "<skill>/scripts/shoot.mjs" http://localhost:3000/billing \
 |---|---|---|
 | VER-01 | Screenshot at 1440, 820, 390 and 320 wide, with menus, dialogs and drawers open as well as closed. | layout, overlays |
 | VER-02 | At 320 (WCAG reflow) and 390: `scrollWidth` equals the viewport width; list every element past the right edge. Pass = empty list. | LAY-01, LAY-02, TBL-01 |
-| VER-03 | Three looks: default; radius 0 + another primary; large radius + dark. Measure computed radii and contrast in each. | THM-*, ACC-05 |
+| VER-03 | Light and dark; when people can change the theme, also radius 0 + another primary and large radius + dark. Measure computed radii and contrast in each. | THM-*, ACC-05 |
 | VER-04 | Slowed network with cache off (e.g. DevTools network emulation): every click shows feedback, every image breathes then fades, nothing sits blank. | STA-* |
 | VER-05 | Record frames (motion not reduced) through every open, close, hover glide, value change and morph with `shoot.mjs`. Look for blinks, slides, rewraps and blank frames. | MOT-*, STA-03/04 |
 | VER-06 | Keyboard pass: Tab through the whole screen, open and close every overlay with the keyboard, confirm focus returns. | ACC-01/02/04, OVL-01 |
@@ -80,7 +124,5 @@ node "<skill>/scripts/shoot.mjs" http://localhost:3000/billing \
 | VER-09 | First click on each main control works without layout shift (popups open on the first click). | LAY-11, OVL-04 |
 | VER-10 | Compare the new piece against its closest existing sibling in the project: same feel, spacing and motion. | consistency |
 
-## Reporting
-
-End with a short list: checked (with widths and looks), failed (rule id + what), not checked and
-why. Never claim a check that was not run.
+Report the full pass the same way as the quick pass, with every width, browser and look
+that ran.

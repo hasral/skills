@@ -29,13 +29,18 @@ available yet rather than improvising it.
 
 ## Workflow
 
-1. **Pick one style.** Use the style the user names. If none is named, propose one from the table
-   with a sentence on why it fits, and wait for a yes. Do not mix styles.
+1. **Pick one style.** Use the style the user names. If none is named and the user only wants it
+   to look good, use **minimal** without asking, and say so in the handover. If the product
+   clearly needs a personality (a game, a kids' app, a creative tool), propose one style from the
+   table with a sentence on why it fits, and wait for a yes. Do not mix styles.
 2. **Read its file** in `references/`. Read only that file.
 3. **Change tokens before components.** If the project has a design system (CSS variables, a
-   Tailwind theme, a token file), restyle by changing token values: map the style's tokens onto
-   the project's names. Keep the project's components and their props. Only where a token cannot
-   express it, follow the style file's component notes.
+   Tailwind theme, a token file, a themed component library), restyle by changing token values:
+   map the style's tokens onto the project's names. Keep the project's components and their
+   props. If the project has no tokens yet, create them from the style file in one global place,
+   wired up as `ui-quality`'s `references/starter-system.md` shows (plain CSS, Tailwind v4 or
+   shadcn/ui), and use only those values in components. Only where a token cannot express it,
+   follow the style file's component notes.
 4. **Keep both themes.** Every style file gives light and dark values. Ship both when the
    project has dark mode.
 5. **Respect the guardrails.** Each style file lists the accessibility rules it puts at risk and
@@ -43,7 +48,7 @@ available yet rather than improvising it.
 6. **Verify.** If the `ui-quality` skill is installed, run its audit in light and dark, for
    example `node "<ui-quality>/scripts/audit.mjs" <url> --look "dark:class=dark"`, and fix
    every FAIL. Without it, check text contrast (4.5:1), control borders and focus rings (3:1) by
-   hand. Report which checks ran.
+   hand. Report in plain words which style you used and why, which checks ran, and what changed.
 
 ## Rules for every style
 

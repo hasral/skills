@@ -1,58 +1,87 @@
 # skills
 
-Skills for coding agents that build product UI, by Hasral.
+Skills that help your coding agent build UI that looks finished, by Hasral.
 
-| Skill | What it does |
+You do not need to be a designer. You ask your agent for a screen or a component as usual; these
+skills make it choose consistent spacing, type and colors, give every button and field its
+states, make the result work on phones and in dark mode, check it in a real browser, and tell you
+in plain words what it changed.
+
+## What you get
+
+- **Consistent look.** One spacing scale, a few text sizes, one accent color, the same corners
+  everywhere. No design system yet? The agent sets up a small one for you.
+- **Controls that react.** Hover, pressed, focus, disabled and loading on every button and field.
+- **Every state.** Empty, loading, error and success screens, not only the happy path.
+- **Works on phones and in dark mode.** No sideways scroll, rows that restack, readable contrast.
+- **Checked, not guessed.** The agent opens your page in a browser, finds what is broken, fixes it,
+  and shows you the screenshots.
+
+## The skills
+
+| Skill | Use it for |
 |---|---|
-| `ui-quality` | Teaches the agent to build product UI that feels finished: app screens, forms, tables, dialogs and menus, motion, theming, accessibility and RTL. Checks the result in real browsers (Chrome, Edge, Firefox, Safari) and keeps the agent from finishing while checks still fail. |
-| `ui-style` | Gives product UI a deliberate visual style: tokens for light and dark, type, spacing, component looks and motion, with the accessibility rules each style puts at risk and the values that keep them safe. Available: minimal, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid), retro/Y2K. |
-| `ui-landing` | Plans and writes landing and marketing pages: which sections and in what order, the hero, proof, pricing, FAQ and selling copy, without the generated look and without invented proof. The look comes from `ui-style`, the checks from `ui-quality`. |
+| `ui-quality` | Any screen or component: settings pages, dashboards, forms, tables, dialogs, menus. Start here. |
+| `ui-style` | Giving the UI a look: minimal, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
+| `ui-landing` | Landing, product and pricing pages: which sections, in what order, and the words, without made-up proof. |
 
-More skills will join this repository.
-
-## Status
-
-**0.1.0, preview.** Usable, and still young:
-
-- The scripts are tested with fixture pages in Chrome, Edge, Firefox and Safari on macOS.
-  Windows and Linux are not tested yet.
-- The checks have been run on one real component library so far. Expect false positives on
-  your pages; please report them with the page and the selector, and waive them meanwhile
-  (see [the finish gate](#the-finish-gate)).
-- Focus rings (ACC-02) are not checked in Firefox, and reduced motion (MOT-13) is not checked
-  in Safari: neither browser lets a script do it. The report always lists what was not checked.
-- The Codex plugin manifests follow Codex's format but have not been tried in Codex yet.
-
-## Requirements
-
-- Node 22 or newer.
-- Chrome, Edge or Firefox for the checks. Safari is optional (macOS only): run
-  `safaridriver --enable` once, then turn on Develop > Allow Remote Automation in Safari.
-
-## What it does not do
-
-- **It does not choose a visual style or identity.** Colors, type, radius and the look of
-  components come from the project's design system. These skills work on top of it and check
-  that the result still holds in light, dark and a changed theme.
-- **It does not design landing pages or marketing sites.** Its technical rules (phones,
-  loading, accessibility, motion) still apply there, but composition, art direction and
-  selling copy are outside its scope.
-- **It does not replace a design system or a component library.** It asks the agent to reuse
-  and extend what the project already has.
-- **It does not build anything by itself.** The agent builds; the skills guide it, check the
-  result in real browsers and keep it from finishing while checks still fail.
+They work alone and better together: `ui-landing` and `ui-style` use `ui-quality` for the checks.
 
 ## Install
 
-With the skills CLI, for Claude Code, Codex, Cursor and other agents that read SKILL.md:
+```sh
+npx skills add hasral/skills
+```
+
+The CLI lists the skills and lets you pick. It works with Claude Code, Codex, Cursor and other
+agents that read SKILL.md. Other ways to install are under [Advanced](#advanced).
+
+You need Node 22 or newer, and Chrome, Edge or Firefox for the browser checks.
+
+## Use
+
+Ask your agent as you normally would. The skill loads when the request is about UI:
+
+- "Build a settings page with a profile form and a danger zone."
+- "This table looks messy on my phone, fix it."
+- "Make this dashboard look more professional."
+- "Restyle the app in neo-brutalism."
+- "Write a landing page for my habit tracker app."
+
+At the end the agent tells you what it improved, what it checked, and what is still open.
+
+## What it does not do
+
+- **It does not replace your design system.** If your project has one (Tailwind theme, shadcn/ui,
+  your own tokens), the skills use it. If not, they give you a small starter one.
+- **It does not build anything by itself.** Your agent builds; the skills guide it and check the
+  result.
+- **It does not invent content.** No fake customers, numbers or quotes; the agent marks
+  placeholders for you to fill in.
+
+## Status
+
+**0.2.0, preview.** Usable, and still young:
+
+- The scripts are tested with fixture pages in Chrome, Edge, Firefox and Safari on macOS.
+  Windows and Linux are not tested yet.
+- The checks have been run on one real component library so far. Expect some false alarms on your
+  pages; please report them with the page and the selector.
+- The Codex plugin manifests follow Codex's format but have not been tried in Codex yet.
+
+## Advanced
+
+Everything below is optional. The agent runs these on its own as the skills tell it to.
+
+### Other ways to install
+
+One skill at a time:
 
 ```sh
 npx skills add hasral/skills --skill ui-quality
 npx skills add hasral/skills --skill ui-style
 npx skills add hasral/skills --skill ui-landing
 ```
-
-Without `--skill`, the CLI lists the skills in this repository and lets you pick.
 
 Claude Code plugin (the skills show as `hasral:ui-quality`, `hasral:ui-style` and `hasral:ui-landing`):
 
@@ -70,23 +99,32 @@ codex plugin add hasral@hasral-skills
 
 Every method installs the same skill folders.
 
-## Use
+### Running the checks yourself
 
-The agent runs these as the skill tells it to; you can run them yourself too. `<skill>` is the
-installed `ui-quality` folder.
+`<skill>` is the installed `ui-quality` folder.
 
 ```sh
-node <skill>/scripts/audit.mjs http://localhost:3000/settings          # check the scripted rules
+# quick check: one browser, desktop and phone, light and dark
+node <skill>/scripts/audit.mjs http://localhost:3000/settings --browser chrome --width 1440,390 --look "dark:class=dark"
+
+# full check: every installed browser, four widths, extra theme looks
 node <skill>/scripts/audit.mjs http://localhost:3000 --browser all --look "dark:class=dark"
-node <skill>/scripts/shoot.mjs http://localhost:3000 --open            # open every menu and dialog
+
+# open every menu and dialog, record what moves
+node <skill>/scripts/shoot.mjs http://localhost:3000 --open
 node <skill>/scripts/shoot.mjs http://localhost:3000 --click "text=Save" --key Escape
 ```
 
-Results go to `.ui-quality/` in your project, which keeps itself out of git.
+Results go to `.ui-quality/` in your project, which keeps itself out of git. Safari is optional
+(macOS only): run `safaridriver --enable` once, then turn on Develop > Allow Remote Automation in
+Safari. Focus rings (ACC-02) are not checked in Firefox, and reduced motion (MOT-13) is not
+checked in Safari: neither browser lets a script do it. The report always lists what was not
+checked.
 
-## The finish gate
+### The finish gate
 
-The gate is a Stop hook in `SKILL.md`, so it comes with every install method. It does nothing
+For larger builds, the agent can arm a gate that keeps it from finishing while checks still
+fail. It is a Stop hook in `SKILL.md`, so it comes with every install method, and does nothing
 until it is armed in a project:
 
 ```sh
@@ -106,7 +144,24 @@ If a failing rule is wrong for your page, waive it in `.ui-quality/waivers.json`
 To turn the gate off at any time, run `node <skill>/scripts/gate.mjs --done "<why>"` or delete
 `.ui-quality/gate.json`.
 
-## Layout
+### Rule levels
+
+Every rules file in `ui-quality` starts with **Start here**: rules for every project. Its
+**For polished products** part holds the rules that matter for themeable products, component
+libraries and large data apps (theme customizers, morphing panels, URL state, RTL); the agent
+loads it only when the work needs it.
+
+### Rule format
+
+Every rule has an id (`LAY-01`), one imperative line, a short reason, and how it is checked:
+
+- `auto`: checked by `scripts/audit.mjs` (ids not scripted yet are listed in its report)
+- `look`: needs a screenshot or recorded frames reviewed by the agent
+- `code`: verified by reading the code
+
+The ids are stable: scripts, reports and docs refer to them.
+
+### Layout
 
 ```
 skills/ui-landing/
@@ -119,6 +174,8 @@ skills/ui-style/
 skills/ui-quality/
   SKILL.md                 short router: workflow + the core rules, points to references
   references/
+    basics.md              spacing, type, color, corners, states, alignment (always loaded)
+    starter-system.md      tokens for projects without a design system (CSS, Tailwind, shadcn/ui)
     layout-responsive.md   grids, phones, no sideways scroll
     states-loading.md      empty, loading, error, success, waits
     forms.md               fields, validation, submit
@@ -130,7 +187,7 @@ skills/ui-quality/
     i18n-rtl.md            translation, plurals, logical sides, mirroring
     copy.md                labels, messages, sample content
     data-viz.md            charts, numbers, readings
-    verification.md        the browser pass before handover
+    verification.md        the quick pass and the full pass before handover
   scripts/
     audit.mjs              checks the `auto` rules in real browsers
     shoot.mjs              records frames of interactions, opens and checks every popup
@@ -148,7 +205,7 @@ tests/
   check-manifests.mjs      keeps the plugin manifests in step (name, version, skill paths)
 ```
 
-## Development
+### Development
 
 ```sh
 node tests/check-fixtures.mjs                 # audit and shoot against the fixture pages
@@ -156,16 +213,6 @@ node tests/check-fixtures.mjs --only hero-   # only the fixtures whose name cont
 node tests/check-gate.mjs                     # the gate and the Stop hook command
 node tests/check-manifests.mjs                # plugin manifests agree, Node version guard
 ```
-
-## Rule format
-
-Every rule has an id (`LAY-01`), one imperative line, a short reason, and how it is checked:
-
-- `auto`: checked by `scripts/audit.mjs` (ids not scripted yet are listed in its report)
-- `look`: needs a screenshot or recorded frames reviewed by the agent
-- `code`: verified by reading the code
-
-The ids are stable: scripts, reports and docs refer to them.
 
 ## License
 

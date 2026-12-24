@@ -1,5 +1,9 @@
 # Internationalization and RTL
 
+Load this file only when the app ships more than one language or a right-to-left one (Arabic,
+Hebrew, Persian, Urdu). A single-language app needs only I18-06 (format dates, numbers and money
+with `Intl`) and I18-07 (`lang` on the root).
+
 | id | rule | why | check |
 |---|---|---|---|
 | I18-01 | Use logical properties and utilities (`margin-inline-start`, `ps-*`, `start-*`, `text-start`). No physical left/right in components. | RTL layouts mirror for free. | code |

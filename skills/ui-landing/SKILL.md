@@ -22,11 +22,13 @@ words; the look comes from the project's design system or from `ui-style`.
 2. **Choose the sections** from `references/sections.md` by the questions this visitor has. A
    short page with the right sections beats a long page with every section.
 3. **Write the copy** with `references/copy.md`, section by section, title first.
-4. **Apply the look.** With `ui-style` installed, follow the chosen style file, including
-   its "Display and hero" section. Otherwise follow the project's design system.
-5. **Check.** With `ui-quality` installed, run its audit (light and dark) and fix every
-   FAIL; run `shoot.mjs --open` if the page has menus or dialogs. Report which checks ran and
-   every placeholder still on the page.
+4. **Apply the look.** Follow the project's design system when it has one. Otherwise, with
+   `ui-style` installed, follow the chosen style file (minimal when the user has no preference),
+   including its "Display and hero" section; without it, use `ui-quality`'s starter system.
+5. **Check.** With `ui-quality` installed, follow its quick pass (one browser, desktop and phone,
+   light and dark) and fix every FAIL; run `shoot.mjs --open` if the page has menus or dialogs.
+   Report in plain words what you built, which checks ran, and every placeholder still on the
+   page that the user must replace with real content.
 
 ## Rules that hold on every landing page
 

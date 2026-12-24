@@ -1,6 +1,9 @@
 # Layout and responsive
 
-Check widths: 1440, 820, 390 and 320 (the WCAG 1.4.10 reflow width). A phone is the strictest judge; desktop screenshots hide most bugs.
+Check at least a desktop width (1440) and a phone width (390); the full pass adds 820 and 320
+(the WCAG 1.4.10 reflow width). A phone is the strictest judge; desktop screenshots hide most bugs.
+
+## Start here
 
 | id | rule | why | check |
 |---|---|---|---|
@@ -12,11 +15,18 @@ Check widths: 1440, 820, 390 and 320 (the WCAG 1.4.10 reflow width). A phone is 
 | LAY-06 | Buttons in a row of cards align at the bottom (card is a flex column, action gets `margin-top: auto`). | Uneven CTAs make equal options look unequal. | look |
 | LAY-07 | Card footers under a divider are tight: small buttons, about 12px padding. | A tall footer outweighs the content. | look |
 | LAY-08 | Concentric corners: outer radius = inner radius + padding (+ border). | Mismatched nested corners are the most visible sign of hand-tuned UI. | auto |
-| LAY-09 | Use media queries and intrinsic CSS for responsive layout; use JS measurement only when CSS truly cannot, and say why. | Measure-then-relayout visibly settles after a delay. | code |
 | LAY-10 | A fixed-height area keeps `overflow: hidden` or its own scroll; content must never spill out of it on phones. | Spilled content overlaps the next section. | auto |
 | LAY-11 | Interacting must never shift layout: no reflow on press, focus, hover, or when a hint or error appears (reserve its space or overlay it). | A shift under the pointer makes the first click miss. | look |
-| LAY-12 | A panel whose content changes holds a stable height while it plays (reserve the tallest state or animate the height). | Frames that grow and shrink pull the page around. | look |
 | LAY-13 | App screens start inside the task: the main content is above the fold, no hero banner on a tool. | People open a tool to work, not to be welcomed. | look |
-| LAY-14 | Sticky detail beside a list: the list scrolls, the detail of the picked row stays in view. | Picking a row and losing its detail breaks the flow. | look |
 | LAY-15 | Floating buttons at the foot of a scrolling area leave room so the last item clears them. | The last row hidden under a button is unreachable on phones. | auto |
+
+## For polished products
+
+Load this part for list-and-detail screens, fixed bars on phones, or panels whose content changes while they are open.
+
+| id | rule | why | check |
+|---|---|---|---|
+| LAY-09 | Use media queries and intrinsic CSS for responsive layout; use JS measurement only when CSS truly cannot, and say why. | Measure-then-relayout visibly settles after a delay. | code |
+| LAY-12 | A panel whose content changes holds a stable height while it plays (reserve the tallest state or animate the height). | Frames that grow and shrink pull the page around. | look |
+| LAY-14 | Sticky detail beside a list: the list scrolls, the detail of the picked row stays in view. | Picking a row and losing its detail breaks the flow. | look |
 | LAY-16 | Safe areas on phones: fixed bars respect `env(safe-area-inset-*)`, with `viewport-fit=cover` in the viewport meta tag (without it the insets are 0). | Notches and home indicators cover controls. | code |
