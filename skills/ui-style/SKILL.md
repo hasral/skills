@@ -1,9 +1,11 @@
 ---
 name: ui-style
 description: >-
-  Give a website or app a deliberate visual style while keeping it accessible: tokens, type, spacing,
-  component looks and motion for a named style. Available: minimal, ink (ink and one accent), blueprint (Swiss technical), neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid), retro/Y2K. Use when the user names one of
-  these styles, asks to restyle an app or component in one, or asks which style fits a product.
+  Give a website or app a deliberate visual style while keeping it accessible: tokens, type,
+  spacing, component looks and motion. Nine ready styles (minimal, ink, blueprint, neo-brutalism,
+  glassmorphism, neumorphism, claymorphism, editorial, retro/Y2K), or the style of a reference:
+  a site, a screenshot or a brand's look the user likes. Use when the user names a style, asks to
+  restyle an app or component, asks which style fits, or says "make it look like this".
 ---
 
 # ui-style
@@ -29,8 +31,10 @@ where the style tends to break accessibility and how to keep it from doing so.
 Previews of every style, as a landing hero and an app screen: https://github.com/hasral/skills#styles.
 When you propose a style, point the user there so they can see it.
 
-Use only the styles listed here. If the user asks for one that is not listed, say it is not
-available yet rather than improvising it.
+Use a style from this table, or a reference: when the user points at a site or a screenshot they
+like, or names a brand's look, follow `references/from-reference.md`. It measures the reference,
+keeps its character in the user's own tokens and applies the guardrails. Never improvise a named
+style that is in neither.
 
 ## Workflow
 
@@ -72,6 +76,7 @@ These hold in every style file, on top of its own rules.
 ## What this skill does not do
 
 - It does not decide structure, flows or content; it changes how the existing UI looks.
-- It does not copy a real product or brand. Styles are described by their principles.
+- It does not copy a real product or brand. Styles, and styles taken from a reference, are
+  described by their principles; logos, images, copy text and paid fonts are never taken (REF-01).
 - It does not lower accessibility for the sake of a look. Where a style and a rule conflict, the
   rule wins and the style file says how to keep the look anyway.

@@ -6,6 +6,18 @@ All notable changes to these skills. The format follows
 may be reworded, moved between "Start here" and "For polished products", or retired, and each
 of those is listed here.
 
+## 0.3.0 (2026-12-24)
+
+### Added
+
+- `ui-style` from a reference: `references/from-reference.md` (REF-01..07) takes the style of a
+  site, a screenshot or a brand's look into the user's own tokens, with the guardrails applied
+  and every change explained.
+- `ui-quality/scripts/extract.mjs`: measures a reference page in Chrome or Edge (colors by role,
+  type, corners, shadows, spacing, motion, column width, breakpoints, light and dark) and writes
+  a `tokens.css` proposal with contrast raised to AA and spacing snapped to 4px.
+- `tests/check-extract.mjs` and `tests/fixtures/reference-source.html`.
+
 ## 0.2.0 (2026-12-24)
 
 ### Added

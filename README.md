@@ -52,11 +52,14 @@ Start here. It works on landing pages, app screens and single components alike.
 
 ### `ui-style`: give it a look
 
-Nine ready styles, from calm to loud (see [Styles](#styles)).
+Nine ready styles, from calm to loud (see [Styles](#styles)), or the style of a reference you like.
 
 - Applies one style as tokens and component looks, in light and dark.
 - Keeps every style accessible: contrast, focus rings and phone layouts hold whatever the look.
 - Picks a fitting style for you when you do not name one, and shows you the previews.
+- Takes the style of a site or screenshot you like: it measures the colors, type, corners and
+  spacing, keeps the character in your own tokens, and fixes what fails the checks (it never
+  copies logos, images, text or paid fonts).
 
 ### `ui-landing`: plan and write a landing page
 
@@ -150,7 +153,7 @@ You need Node 22 or newer, and Chrome, Edge or Firefox for the browser checks.
 
 ## Status
 
-**0.2.0, preview.** Usable, and still young:
+**0.3.0, preview.** Usable, and still young:
 
 - The scripts are tested with fixture pages in Chrome, Edge, Firefox and Safari on macOS.
   Windows and Linux are not tested yet.

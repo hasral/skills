@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- A reference page with known values for tests/check-extract.mjs. Two guardrail traps:
+     secondary text at 2.6:1 and field borders at 1.2:1, which extract.mjs must raise. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference source</title>
+  <style>
+    :root { --bg: #f8fafc; --fg: #0f172a; --muted: #94a3b8; --line: #e2e8f0; --brand: #7c3aed; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b1120; --fg: #e2e8f0; --muted: #64748b; --line: #1e293b; --brand: #a78bfa; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 Georgia, serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 64px 24px; }
+    h1 { font-size: 56px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+    .card { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-top: 32px; }
+    @media (prefers-color-scheme: dark) { .card { background: #111827; } }
+    input { display: block; width: 100%; box-sizing: border-box; height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; font: inherit; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; background: var(--brand); color: #ffffff; border: 0; font: inherit; margin-top: 16px; transition: background-color 150ms ease-out; }
+    a { color: var(--brand); }
+    @media (width < 40rem) { main { padding: 32px 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bookkeeping for small studios</h1>
+    <p class="muted">Track invoices, expenses and taxes in one place, and see what you owe before the quarter ends.</p>
+    <p class="muted">Free for one user. Upgrade any time from your account settings.</p>
+    <div class="card">
+      <label for="email">Work email</label>
+      <input id="email" type="email" value="maya@hart.example">
+      <button class="btn" type="button">Start free</button>
+      <p class="muted">Read the <a href="#">pricing details</a> first.</p>
+    </div>
+  </main>
+</body>
+</html>

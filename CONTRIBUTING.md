@@ -33,7 +33,7 @@ skills/ui-landing/
   references/              sections.md (page shape, sections, hero, what to avoid), copy.md
 skills/ui-style/
   SKILL.md                 picks one style, maps its tokens onto the project, verifies
-  references/              one file per style (nine styles): tokens, type,
+  references/              one file per style (nine styles) and from-reference.md: tokens, type,
                            components, motion, rules, guardrails
 skills/ui-quality/
   SKILL.md                 short router: workflow + the core rules, points to references
@@ -59,6 +59,7 @@ skills/ui-quality/
     audit.mjs              checks the `auto` rules in real browsers
     shoot.mjs              records frames of interactions, opens and checks every popup
     gate.mjs               the finish gate: blocks finishing while the audit fails (rounds, waivers)
+    extract.mjs            measures a reference page and proposes tokens (ui-style from-reference)
     lib/                   drivers (CDP, WebDriver BiDi, safaridriver), checks, frames, PNG, server, report
 examples/landing/          before.html and after.html, the landing page in the first image
 examples/billing/          before.html and after.html, the billing page in the second image
@@ -75,6 +76,7 @@ tests/
   check-fixtures.mjs       regression test for audit and shoot
   check-gate.mjs           regression test for the gate and the Stop hook command
   check-manifests.mjs      keeps the plugin manifests in step (name, version, skill paths)
+  check-extract.mjs        regression test for extract.mjs (fixtures/reference-source.html)
 .github/                   issue forms and the pull request checklist
 README.md                  for people who use the skills
 CONTRIBUTING.md, CHANGELOG.md, CODE_OF_CONDUCT.md
@@ -203,6 +205,7 @@ agreed before the work starts.
 node tests/check-manifests.mjs                          # manifests agree, Node guard
 node tests/check-fixtures.mjs --only <name> --browser chrome   # the fixture your change touches
 node tests/check-gate.mjs                               # when you touch the gate or the hook
+node tests/check-extract.mjs                            # when you touch extract.mjs
 node tests/check-fixtures.mjs                           # everything, once, before you open the PR
 ```
 
