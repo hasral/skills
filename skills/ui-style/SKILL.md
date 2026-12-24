@@ -2,7 +2,7 @@
 name: ui-style
 description: >-
   Give a website or app a deliberate visual style while keeping it accessible: tokens, type, spacing,
-  component looks and motion for a named style. Available: minimal, ink (ink and one accent), neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid), retro/Y2K. Use when the user names one of
+  component looks and motion for a named style. Available: minimal, ink (ink and one accent), blueprint (Swiss technical), neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid), retro/Y2K. Use when the user names one of
   these styles, asks to restyle an app or component in one, or asks which style fits a product.
 ---
 
@@ -17,6 +17,7 @@ where the style tends to break accessibility and how to keep it from doing so.
 | Style | File | Fits |
 |---|---|---|
 | Minimal | `references/minimal.md` | tools, dashboards, documentation, content-first products |
+| Blueprint | `references/blueprint.md` | developer tools, SDKs and APIs, infrastructure, design systems, technical docs: a flush-left grotesk headline, square corners, solid blocks, one blue, annotated drawings |
 | Ink | `references/ink.md` | developer tools, SaaS and AI products, launch and pricing pages that should feel premium: near-black type, one blue accent, large tight headlines |
 | Neo-brutalism | `references/neo-brutalism.md` | products with a strong, friendly personality: creator tools, indie SaaS, education, community |
 | Glassmorphism (frost) | `references/glassmorphism.md` | overview screens and panels over an ambient backdrop or imagery: home screens, media, personal finance |

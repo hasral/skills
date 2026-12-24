@@ -39,7 +39,7 @@ Both pages are in [examples/billing](examples/billing).
 | Skill | Use it for |
 |---|---|
 | `ui-quality` | Any page or component: landing and pricing pages, settings, dashboards, forms, tables, dialogs, menus. Start here. |
-| `ui-style` | Giving the UI a look: minimal, ink, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
+| `ui-style` | Giving the UI a look: minimal, ink, blueprint, neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid) or retro/Y2K. |
 | `ui-landing` | Landing, product and pricing pages: which sections, in what order, and the words, without made-up proof. |
 
 They work alone and better together: `ui-landing` and `ui-style` use `ui-quality` for the checks.
@@ -63,33 +63,40 @@ like your product, then ask your agent for it.
 </tr>
 <tr>
 <td width="50%" valign="top">
+<a href="assets/styles/blueprint.png"><img src="assets/styles/blueprint.png" alt="Blueprint style: a landing page hero and a billing screen"></a>
+<br><b>Blueprint</b><br>Developer tools, SDKs and technical products: a flush-left grotesk headline, square corners, solid blocks and annotated drawings.<br><code>Restyle my app in blueprint.</code>
+</td>
+<td width="50%" valign="top">
 <a href="assets/styles/neo-brutalism.png"><img src="assets/styles/neo-brutalism.png" alt="Neo-brutalism style: a landing page hero and a billing screen"></a>
 <br><b>Neo-brutalism</b><br>Products with a loud, friendly personality: thick borders, hard shadows, bright fills.<br><code>Restyle my app in neo-brutalism.</code>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="assets/styles/glassmorphism.png"><img src="assets/styles/glassmorphism.png" alt="Glassmorphism style: a landing page hero and a billing screen"></a>
 <br><b>Glassmorphism</b><br>Overview screens over a colorful backdrop: frosted panels, soft depth.<br><code>Restyle my app in glassmorphism.</code>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="assets/styles/neumorphism.png"><img src="assets/styles/neumorphism.png" alt="Neumorphism style: a landing page hero and a billing screen"></a>
 <br><b>Neumorphism</b><br>Small control panels and device apps: shapes pressed out of one surface.<br><code>Restyle my app in neumorphism.</code>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="assets/styles/claymorphism.png"><img src="assets/styles/claymorphism.png" alt="Claymorphism style: a landing page hero and a billing screen"></a>
 <br><b>Claymorphism</b><br>Friendly consumer products: soft pastel clay, rounded and playful.<br><code>Restyle my app in claymorphism.</code>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="assets/styles/editorial.png"><img src="assets/styles/editorial.png" alt="Editorial style: a landing page hero and a billing screen"></a>
 <br><b>Editorial</b><br>Reports, publishing and portfolios: a Swiss grid and big serif headlines.<br><code>Restyle my app in editorial.</code>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="assets/styles/retro-y2k.png"><img src="assets/styles/retro-y2k.png" alt="Retro / Y2K style: a landing page hero and a billing screen"></a>
 <br><b>Retro / Y2K</b><br>Playful identities: bevelled windows, mono type, bold color.<br><code>Restyle my app in retro.</code>
 </td>
+<td width="50%"></td>
 </tr>
 </table>
 
@@ -238,7 +245,7 @@ skills/ui-landing/
   references/              sections.md (page shape, sections, hero, what to avoid), copy.md
 skills/ui-style/
   SKILL.md                 picks one style, maps its tokens onto the project, verifies
-  references/              one file per style (eight styles): tokens, type,
+  references/              one file per style (nine styles): tokens, type,
                            components, motion, rules, guardrails
 skills/ui-quality/
   SKILL.md                 short router: workflow + the core rules, points to references
