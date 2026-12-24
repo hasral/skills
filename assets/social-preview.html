@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- The repository's social preview, built in the blueprint style (skills/ui-style/references/blueprint.md).
+     Render at 1280x640 (2x: 2560x1280) and upload under Settings > General > Social preview. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>hasral/skills</title>
+  <style>
+    :root {
+      --background: #f7f7f5; --surface: #ffffff; --panel: #efefed; --foreground: #0a0a0a; --muted-foreground: #525252;
+      --line: #0a0a0a; --hairline: #d4d4d4; --grid-line: rgb(10 10 10 / 0.05);
+      --accent: #2563eb; --accent-foreground: #ffffff;
+      --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { width: 1280px; height: 640px; overflow: hidden; background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
+    main { display: grid; grid-template-columns: 600px 1fr; gap: 64px; height: 100%; padding: 72px 64px 56px; }
+    h1, p { margin: 0; }
+    .mono { font: 500 13px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+    .copy { display: flex; flex-direction: column; }
+    h1 { font-size: 168px; font-weight: 500; line-height: 0.85; letter-spacing: -0.055em; margin-left: -8px; }
+    .sub { margin-top: 20px; font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+    .deck { margin-top: 32px; font-size: 22px; line-height: 1.4; letter-spacing: -0.01em; color: var(--muted-foreground); max-width: 30ch; }
+    .foot { margin-top: auto; display: grid; gap: 16px; }
+    .cmd { display: inline-flex; align-items: center; gap: 12px; align-self: start; height: 52px; padding: 0 20px; background: var(--foreground); color: #ffffff; font: 500 18px/1 var(--font-mono); }
+    .cmd span { color: #a3a3a3; }
+    .skills { display: flex; gap: 8px; }
+    .skills .mono { border: 1px solid var(--line); padding: 8px 12px; color: var(--foreground); }
+
+    .drawing { position: relative; border: 1px solid var(--line); background-color: var(--surface);
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px; display: grid; place-items: center; }
+    .corner { position: absolute; left: 16px; top: 16px; }
+    .card { position: relative; width: 300px; padding: 24px; background: var(--surface); border: 1px solid var(--line); }
+    .card h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+    .price { margin-top: 12px; font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+    .price small { font-size: 15px; letter-spacing: 0; color: var(--muted-foreground); font-weight: 400; }
+    .note { margin-top: 8px; font-size: 15px; color: var(--muted-foreground); }
+    .btn { margin-top: 20px; height: 44px; display: flex; align-items: center; padding: 0 16px; background: var(--accent); color: var(--accent-foreground); font-weight: 500; }
+
+    /* annotations: every value is the card's real CSS; each callout has a leader to what it measures */
+    /* the card sits on the 32px grid: its edges are grid lines */
+    .drawing { display: block; }
+    .card { position: absolute; left: 32px; top: 128px; width: 256px; height: 256px; display: flex; flex-direction: column; }
+    .card .btn { margin-top: auto; }
+    .measure-top { position: absolute; left: -1px; right: -1px; top: -40px; height: 12px; display: flex; align-items: center; gap: 8px; border-inline: 1px solid var(--line); }
+    .measure-top::before, .measure-top::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .callout { position: absolute; left: calc(100% + 1px); display: flex; align-items: center; white-space: nowrap; transform: translateY(-50%); }
+    .callout::before { content: ""; width: 40px; height: 1px; background: var(--accent); }
+    .callout .num { margin-right: 8px; }
+    .num { display: inline-grid; place-items: center; width: 24px; height: 24px; background: var(--accent); color: var(--accent-foreground); font: 600 12px/1 var(--font-mono); }
+    .callout .mono { color: var(--accent); }
+    .lead { position: absolute; height: 1px; background: var(--accent); }
+    .card::after { content: ""; position: absolute; inset: 24px; border: 1px dashed var(--accent); pointer-events: none; }  /* the 24px padding */
+    .c1 { top: 24px; } .l1 { left: 232px; right: 0; top: 24px; }
+    .c2 { top: 126px; } .l2 { left: 232px; right: 0; top: 126px; }
+    .result { position: absolute; left: 16px; bottom: 16px; }
+    .c3 { bottom: 46px; transform: translateY(50%); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="copy">
+      <h1>Skills</h1>
+      <p class="sub">Checked before handover.</p>
+      <p class="deck">Agent skills for Claude Code, Codex and Cursor: one design system, every state, phones and dark mode.</p>
+      <div class="foot">
+        <p class="cmd"><span>$</span> npx skills add hasral/skills</p>
+        <div class="skills"><span class="mono">ui-quality</span><span class="mono">ui-style</span><span class="mono">ui-landing</span></div>
+      </div>
+    </div>
+    <div class="drawing" aria-hidden="true">
+      <p class="mono corner">hasral / skills</p>
+      <p class="mono result">Audit: 0 failing rules, 0 warnings</p>
+      <div class="card">
+        <div class="measure-top"><span class="mono">256</span></div>
+        <span class="lead l1"></span><span class="lead l2"></span>
+        <h2>Team</h2>
+        <p class="price">$12 <small>per seat per month</small></p>
+        <p class="note">Everything in Free, plus reminders.</p>
+        <div class="btn">Start with Team</div>
+        <div class="callout c1"><span class="num">1</span><span class="mono">Padding 24</span></div>
+        <div class="callout c2"><span class="num">2</span><span class="mono">Text 7.8:1</span></div>
+        <div class="callout c3"><span class="num">3</span><span class="mono">Target 44</span></div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
