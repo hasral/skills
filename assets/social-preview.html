@@ -17,15 +17,15 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body { width: 1280px; height: 640px; overflow: hidden; background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
-    main { display: grid; grid-template-columns: 600px 1fr; gap: 64px; height: 100%; padding: 72px 64px 56px; }
+    main { display: grid; grid-template-columns: 600px 1fr; gap: 64px; height: 100%; padding: 96px 64px; }  /* safe area: GitHub crops previews to about 2.6:1 */
     h1, p { margin: 0; }
     .mono { font: 500 13px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
     .copy { display: flex; flex-direction: column; }
-    h1 { font-size: 168px; font-weight: 500; line-height: 0.85; letter-spacing: -0.055em; margin-left: -8px; }
-    .sub { margin-top: 20px; font-size: 52px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
-    .deck { margin-top: 32px; font-size: 22px; line-height: 1.4; letter-spacing: -0.01em; color: var(--muted-foreground); max-width: 30ch; }
+    h1 { font-size: 136px; font-weight: 500; line-height: 0.85; letter-spacing: -0.055em; margin-left: -6px; }
+    .sub { margin-top: 16px; font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+    .deck { margin-top: 24px; font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; color: var(--muted-foreground); }
     .foot { margin-top: auto; display: grid; gap: 16px; }
-    .cmd { display: inline-flex; align-items: center; gap: 12px; align-self: start; height: 52px; padding: 0 20px; background: var(--foreground); color: #ffffff; font: 500 18px/1 var(--font-mono); }
+    .cmd { display: inline-flex; align-items: center; gap: 12px; align-self: start; height: 48px; padding: 0 20px; background: var(--foreground); color: #ffffff; font: 500 18px/1 var(--font-mono); }
     .cmd span { color: #a3a3a3; }
     .skills { display: flex; gap: 8px; }
     .skills .mono { border: 1px solid var(--line); padding: 8px 12px; color: var(--foreground); }
@@ -44,7 +44,7 @@
     /* annotations: every value is the card's real CSS; each callout has a leader to what it measures */
     /* the card sits on the 32px grid: its edges are grid lines */
     .drawing { display: block; }
-    .card { position: absolute; left: 32px; top: 128px; width: 256px; height: 256px; display: flex; flex-direction: column; }
+    .card { position: absolute; left: 32px; top: 96px; width: 256px; height: 256px; display: flex; flex-direction: column; }
     .card .btn { margin-top: auto; }
     .measure-top { position: absolute; left: -1px; right: -1px; top: -40px; height: 12px; display: flex; align-items: center; gap: 8px; border-inline: 1px solid var(--line); }
     .measure-top::before, .measure-top::after { content: ""; flex: 1; height: 1px; background: var(--line); }
