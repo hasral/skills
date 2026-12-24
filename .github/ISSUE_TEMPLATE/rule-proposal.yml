@@ -1,0 +1,23 @@
+name: Rule proposal
+description: A rule the skills should follow.
+labels: ["rule"]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: One imperative line with concrete values, written as a principle that covers every case, not a fix for one page.
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why a person would notice }
+    validations: { required: true }
+  - type: dropdown
+    id: check
+    attributes:
+      label: How it can be checked
+      options: ["auto (a script can test it)", "look (judged on screenshots)", "code (judged by reading the code)"]
+    validations: { required: true }
+  - type: textarea
+    id: example
+    attributes: { label: An example, description: A screenshot or HTML of the wrong and the right version. }

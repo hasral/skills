@@ -1,0 +1,24 @@
+name: Skill proposal
+description: A new skill for a job the current ones do not cover.
+labels: ["skill"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name, placeholder: "ui-email" }
+    validations: { required: true }
+  - type: textarea
+    id: job
+    attributes:
+      label: What the agent will do with it
+      description: The requests it answers, in the words a user would type.
+    validations: { required: true }
+  - type: textarea
+    id: who
+    attributes: { label: Who it is for }
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What it covers, what it leaves to ui-quality, ui-style or ui-landing, and whether it needs scripts.
+    validations: { required: true }

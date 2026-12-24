@@ -1,0 +1,21 @@
+name: Style proposal
+description: A visual style for ui-style.
+labels: ["style"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name, placeholder: "a generic name, not a brand" }
+    validations: { required: true }
+  - type: textarea
+    id: principles
+    attributes:
+      label: Its principles
+      description: Colors by role, type, corners, depth, components, motion. Describe the principles; do not name or copy a real product.
+    validations: { required: true }
+  - type: textarea
+    id: fits
+    attributes: { label: "What it fits, and what it does not" }
+    validations: { required: true }
+  - type: textarea
+    id: references
+    attributes: { label: References, description: Screenshots or links that show the idea (they stay inspiration only). }

@@ -298,6 +298,12 @@ node tests/check-gate.mjs                     # the gate and the Stop hook comma
 node tests/check-manifests.mjs                # plugin manifests agree, Node version guard
 ```
 
+## Contributing
+
+Bug reports, false alarms, new rules, new styles and new skills are all welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to write a rule, add a style or a skill, and test it,
+and [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

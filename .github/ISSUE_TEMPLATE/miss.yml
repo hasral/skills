@@ -1,0 +1,18 @@
+name: Something looks wrong
+description: The agent built something that looks or works wrong, and the skills let it through.
+labels: ["miss"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: A screenshot (desktop and phone if it matters) and one sentence on what is off.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: A page that shows it
+      description: A URL or a minimal HTML file.
+  - type: input
+    id: skills
+    attributes: { label: Skills and agent used, placeholder: "ui-quality, ui-style ink; Claude Code" }

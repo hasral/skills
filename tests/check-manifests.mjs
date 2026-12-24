@@ -50,5 +50,9 @@ for (const script of ["audit.mjs", "shoot.mjs", "gate.mjs"]) {
   check(/requireNode\(|nodeTooOld\(\)/.test(src), `${script} does not check the Node version`);
 }
 
+// The changelog has a heading for the version in the manifests.
+const changelog = existsSync(join(root, "CHANGELOG.md")) ? readFileSync(join(root, "CHANGELOG.md"), "utf8") : "";
+check(new RegExp("^## " + claude.version.replace(/\./g, "\\.") + "\\b", "m").test(changelog), `CHANGELOG.md has no "## ${claude.version}" heading`);
+
 if (errors.length) { for (const e of errors) console.log(`FAIL ${e}`); process.exit(1); }
 console.log(`manifests agree: ${claude.name} ${claude.version}, skills ${skillDirs.join(", ")}`);

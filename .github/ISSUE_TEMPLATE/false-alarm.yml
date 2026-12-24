@@ -1,0 +1,25 @@
+name: False alarm
+description: The audit flagged something that is fine.
+labels: ["false alarm"]
+body:
+  - type: input
+    id: rule
+    attributes: { label: Rule id, placeholder: "LAY-20" }
+    validations: { required: true }
+  - type: textarea
+    id: page
+    attributes:
+      label: The page
+      description: A URL, or a minimal HTML file that shows it (paste it or attach it).
+    validations: { required: true }
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: The entry from .ui-quality/audit/report.json (selector, note, browser and width).
+      render: json
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why it is fine }
+    validations: { required: true }
