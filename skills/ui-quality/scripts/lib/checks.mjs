@@ -1502,7 +1502,7 @@ export function pageAudit(opts) {
       if (offText.length) add("BAS-12", "warn", "Text almost lines up with the title or logo above it, a few pixels off: line it up exactly (first table cells, list items and wrapped nav rows start at the same edge).", offText);
 
       // BAS-12 (boxes): stacked bars and cards whose outer edges are a few pixels apart.
-      const boxes = all.filter((el) => visible(el) && !el.matches("input,select,textarea,button,a,label,img,svg") && surface(cs(el)) && el.getBoundingClientRect().width >= W * 0.4 && el.getBoundingClientRect().height >= 32)
+      const boxes = all.filter((el) => visible(el) && !el.matches("input,select,textarea,button,a,label,img,svg") && cs(el).display !== "inline" && surface(cs(el)) && el.getBoundingClientRect().width >= W * 0.4 && el.getBoundingClientRect().height >= 32)
         .map((el) => {
           let up = el.parentElement;
           while (up && up !== doc.body && !surface(cs(up))) up = up.parentElement;

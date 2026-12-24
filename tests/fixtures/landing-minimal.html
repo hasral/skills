@@ -76,6 +76,8 @@
       .plans { grid-template-columns: minmax(0, 1fr); }
       nav a { padding: 0 8px; }
     }
+    /* BAS-12: the wrapped nav row starts at the logo's edge */
+    @media (width < 40rem) { header nav { margin-inline-start: -8px; } }
     /* Hover and press, from the style file */
     .btn-primary:hover { background: color-mix(in oklab, var(--primary), var(--background) 12%); }
     .btn-secondary:hover, .btn-ghost:hover { background: var(--muted); }

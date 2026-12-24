@@ -6,7 +6,7 @@ All notable changes to these skills. The format follows
 may be reworded, moved between "Start here" and "For polished products", or retired, and each
 of those is listed here.
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-24)
 
 ### Added
 
