@@ -74,7 +74,7 @@ Map these onto the project's token names. Contrast ratios are against the backgr
 | Select | Same as input, plus `appearance: none`, 36px right padding, and the style's own chevron: 16px, 1.5px stroke, in `--muted-foreground`, 12px from the right edge so it lines up with the text padding. Draw it as a CSS mask on a wrapper (or an icon from the set) so it takes the token color in light and dark. |
 | Checkbox, radio, switch | `appearance: none`; 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` check or dot when on. |
 | Card | No shadow. A 1px `--border` hairline, or no border and a `--muted` fill. |
-| Table | No zebra stripes. Header row on `--muted` or plain with 500 weight; 1px `--border` row dividers; rows 44–48px (36px dense). |
+| Table | No zebra stripes. Header row on `--muted` or plain with 500 weight; 1px `--border` row dividers; rows 44–48px (36px dense). First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--background` surface with `--shadow-overlay`; the only components that get a shadow. |
 | Navigation | Text items; the current one in `--foreground` and 500 weight with `aria-current="page"`, the rest in `--muted-foreground`. |
 | Hover and press | Primary: fill moves 12% toward the background (`color-mix(in oklab, var(--primary), var(--background) 12%)`). Secondary and ghost: `--muted` fill. Navigation items: `--foreground` text. Press: `scale(0.98)` for 100ms. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |

@@ -17,14 +17,17 @@ lint passing is not done. There are two passes:
    Edge only):
 
    ```sh
-   node "<skill>/scripts/audit.mjs" http://localhost:3000/settings --look "dark:class=dark"
-   node "<skill>/scripts/audit.mjs" index.html --look "dark:scheme=dark"
+   node "<skill>/scripts/audit.mjs" http://localhost:3000/settings --full --look "dark:class=dark"
+   node "<skill>/scripts/audit.mjs" index.html --full --look "dark:scheme=dark"
    ```
 
    For a page without a dark mode, leave out `--look`. Only audit pages you trust: the page
    runs its own scripts.
 2. Read `.ui-quality/audit/report.json` and look at the screenshots. Fix every FAIL, judge each
-   WARN, run it again.
+   WARN, run it again. `--full` takes whole-page screenshots: look at every page from top to
+   bottom at both widths, not only the first screen. Most layout mistakes (a section on its own
+   width, a block pinned to one side, edges a few pixels apart, a shrunk screenshot on the phone)
+   sit below the fold.
 3. If the screen has menus, dialogs or popovers: `node "<skill>/scripts/shoot.mjs" <url> --open`
    and look at each `open.png`.
 4. Check the `basics.md` rules on the screenshots: one spacing scale, one text size per role, one accent,

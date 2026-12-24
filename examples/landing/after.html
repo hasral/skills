@@ -92,6 +92,7 @@
     .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
     .frame-bar span:last-child { margin-inline: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .frame img { display: block; width: 100%; height: auto; }
+    @media (width < 40rem) { .frame { max-width: 320px; margin-inline: auto; } }   /* MKT-13: the phone view, at a size people can read */
 
     section { padding-block: var(--section); }
     h2 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; max-width: 22ch; }
@@ -157,6 +158,8 @@
         <div class="frame">
           <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>app.northwind.example/billing</span></div>
           <picture>
+            <source media="(width < 40rem) and (prefers-color-scheme: dark)" srcset="product-phone-dark.png" width="390" height="650">
+            <source media="(width < 40rem)" srcset="product-phone.png" width="390" height="650">
             <source media="(prefers-color-scheme: dark)" srcset="product-dark-1040.png 1040w, product-dark.png 2080w" sizes="(width < 70rem) 100vw, 1040px">
             <img src="product.png" srcset="product-1040.png 1040w, product.png 2080w" sizes="(width < 70rem) 100vw, 1040px" width="2080" height="1300" fetchpriority="high" alt="The Northwind billing page: current plan, seats used, the next invoice and the invoice list">
           </picture>

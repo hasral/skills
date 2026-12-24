@@ -69,7 +69,7 @@ Map these onto the project's token names. Contrast ratios are against `--backgro
 | Input, textarea | `--background` fill with `--inset`, plus a 1px `--input-border`; `--radius-control`; 44px high (textarea 96px minimum). Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 40px right padding, a 16px chevron with a 1.5px stroke in `--muted-foreground`, 12px from the edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, `--inset` with a 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` mark when on. |
-| Table | On a raised card; no row shadows; 1px rows in a color 1.3:1 from the surface for rhythm only; header in `--muted-foreground` at 500. |
+| Table | On a raised card; no row shadows; 1px rows in a color 1.3:1 from the surface for rhythm only; header in `--muted-foreground` at 500. First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--background` with a larger `--raised` (12px offset, 28px blur) and a dim veil behind. |
 | Navigation | Items flat; the current one `--inset` with `aria-current="page"` and 600 weight. |
 | Hover and press | Buttons rise from `--raised-sm` to `--raised`; the press sinks to `--inset`. Navigation items: `--foreground` text. No color change: depth is the feedback. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |

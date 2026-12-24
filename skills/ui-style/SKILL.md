@@ -1,7 +1,7 @@
 ---
 name: ui-style
 description: >-
-  Give product UI a deliberate visual style while keeping it accessible: tokens, type, spacing,
+  Give a website or app a deliberate visual style while keeping it accessible: tokens, type, spacing,
   component looks and motion for a named style. Available: minimal, ink (ink and one accent), neo-brutalism, glassmorphism, neumorphism, claymorphism, editorial (Swiss grid), retro/Y2K. Use when the user names one of
   these styles, asks to restyle an app or component in one, or asks which style fits a product.
 ---

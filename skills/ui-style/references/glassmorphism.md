@@ -102,7 +102,7 @@ If you change the backdrop or lower the glass opacity, compute these again the s
 | Input | `--glass-strong` fill, 1px `--input-border`, `--radius-control` corners, 40px high. Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 36px right padding, a 16px chevron with a 1.5px stroke in `--muted-foreground`, 12px from the right edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, `--glass-strong` with a 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` check or dot when on. |
-| Table | On a `--glass-strong` panel; header 500 weight in `--muted-foreground`; 1px `--glass-edge` row dividers; numbers `tabular-nums`. |
+| Table | On a `--glass-strong` panel; header 500 weight in `--muted-foreground`; 1px `--glass-edge` row dividers; numbers `tabular-nums`. First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--glass-strong` with the blur and a deeper shadow; the veil behind a dialog is a plain dim (`rgb(15 23 42 / 0.3)`), not more blur. |
 | Navigation | Items on the bar; the current one on a `--glass-strong` pill with `aria-current="page"`. |
 | Hover and press | Primary: gains `--shadow`. Secondary: border to `--muted-foreground`. Navigation items: a `--glass` pill. Press: `scale(0.98)` for 100ms. Never animate the blur on hover (MOT-09). Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |

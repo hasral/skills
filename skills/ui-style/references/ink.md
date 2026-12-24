@@ -92,7 +92,7 @@ Inter is free (SIL Open Font License); without it the system stack works. Change
 | Checkbox, radio, switch | `appearance: none`; 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` check or dot when on. |
 | Card | `--surface` fill, 1px `--border`, `--radius-card`, no shadow at rest. |
 | Tabs (segmented) | Text items in `--muted-foreground`; the selected one in `--foreground` on a `--muted` pill (`--radius` × 1.4), with `aria-selected`. The pill glides between items over 250ms. |
-| Table | No zebra stripes; header row in `--muted-foreground` at 500, 14px; 1px `--border` row dividers; rows 48px. |
+| Table | No zebra stripes; header row in `--muted-foreground` at 500, 14px; 1px `--border` row dividers; rows 48px. First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--surface` with `--shadow-overlay` and `--radius-card`; the only parts with a shadow. |
 | Navigation | Text items in `--muted-foreground`, the current one in `--foreground` with `aria-current="page"`. On the right: one outline action ("Try the demo ↗"), icon buttons for GitHub and the theme, all 36px. |
 | Facts line | One line of small `--muted-foreground` text with real facts separated by ` · ` (license, stack, size): proof without claims. |

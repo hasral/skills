@@ -61,7 +61,9 @@
     figcaption.meta { margin-top: 12px; color: var(--on-desktop); font: 600 12px/1.4 var(--font-mono); }
     @media (width < 40rem) { header.site { margin: 8px; } main { padding: 20px 8px 40px; } .hero-inner { padding: 20px; } }
     /* LAY-19: header content in the same column as the content */
-    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1200px) / 2 + 4px)); } }
+    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1200px) / 2 + 16px)); } }
+    /* BAS-12: the wrapped nav row starts at the logo's edge */
+    @media (width < 40rem) { header nav { margin-inline-start: -12px; } }
     /* Hover and press, from the style file */
     .btn:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { outline: 1px dotted var(--foreground); outline-offset: -4px; }
   </style>

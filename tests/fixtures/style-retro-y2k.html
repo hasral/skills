@@ -61,7 +61,7 @@
     .hint { font-size: 14px; margin-top: 8px; }
     .panel { padding: 0; }
     .panel h2 { background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 12px 12px; }
-    .panel-body, .panel .table-box { margin: 16px; }
+    .panel-body, .panel .table-box { margin: 12px; }   /* BAS-12: in line with the titlebar text */
     .table-box { background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
     .btn { height: 40px; border-radius: var(--radius); font: 700 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
     .btn:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); padding-top: 2px; }
@@ -94,7 +94,7 @@
     textarea { padding: 12px; }   /* same side padding as the inputs */
     .btn { white-space: nowrap; }   /* STY-02: labels never wrap inside a button */
     /* LAY-19: header content in the same column as the content */
-    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1000px) / 2 + 4px)); } }
+    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1000px) / 2 + 16px)); } }
     /* Hover and press, from the style file */
     .btn:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { outline: 1px dotted var(--foreground); outline-offset: -4px; }
   </style>

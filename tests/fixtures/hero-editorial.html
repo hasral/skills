@@ -59,6 +59,16 @@
     @media (width < 40rem) { header.site { padding: 12px 16px; } main { padding: 32px 16px; } }
     /* LAY-19: header content in the same column as the content */
     @media (width >= 40rem) { header.site { padding-inline: max(40px, calc((100% - 1200px) / 2 + 40px)); } }
+    /* BAS-12: the wrapped nav row starts at the logo's edge */
+    @media (width < 40rem) { header nav { margin-inline-start: -12px; } }
+    /* MKT-12 and the style file: the title runs across the page, the deck and the visual share the row below */
+    @media (width >= 64rem) {
+      .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; grid-template-rows: auto auto auto auto 1fr; align-items: start; border-top: 2px solid var(--rule); padding-top: 16px; }
+      .hero-text, .hero-inner { display: contents; }
+      .display { grid-column: 1 / -1; max-width: 16ch; }
+      .deck, .cta, .hero-inner > .meta { grid-column: 1; }
+      .hero-visual { grid-column: 2; grid-row: 2 / span 4; }
+    }
     /* Hover and press, from the style file */
     .btn-primary:hover { background: var(--accent); color: var(--accent-foreground); }
     .btn-secondary:hover { text-decoration: underline; }

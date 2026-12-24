@@ -44,11 +44,12 @@ same way everywhere, check the result in a browser, and explain what you changed
    **For polished products** part says when to load it; skip it otherwise.
 5. **Build every state**, not only the happy path: empty, loading, error, success, disabled.
 6. **Check in a browser** with the quick pass in `references/verification.md` (`<skill>` is
-   this folder): run `node "<skill>/scripts/audit.mjs" <url or file>`, plus
+   this folder): run `node "<skill>/scripts/audit.mjs" <url or file> --full`, plus
    `--look "dark:class=dark"` (or the project's own dark switch, `scheme=dark` when it follows
-   the system setting) when there is a dark mode. Fix every FAIL and look at the screenshots
-   against `basics.md`. Add `--thorough` for the full pass when the user asks for a thorough
-   check or the work is a component for other people. Never report done from a typecheck alone.
+   the system setting) when there is a dark mode. Fix every FAIL, then look at the whole-page
+   screenshots, top to bottom at both widths, against `basics.md`. Add `--thorough` for the full
+   pass when the user asks for a thorough check or the work is a component for other people.
+   Never report done from a typecheck alone.
 7. **Hand over in plain words**, as `verification.md` describes: what you improved and why a
    person would notice, what you checked, what is still open.
 

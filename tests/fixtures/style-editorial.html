@@ -87,6 +87,8 @@
     }
     /* LAY-19: header content in the same column as the content */
     @media (width >= 40rem) { header.site { padding-inline: max(40px, calc((100% - 1000px) / 2 + 40px)); } }
+    /* BAS-12: an unboxed table's first and last columns line up with the title */
+    th:first-child, td:first-child { padding-inline-start: 0; } th:last-child, td:last-child { padding-inline-end: 0; }
     /* Hover and press, from the style file */
     .btn-primary:hover { background: var(--accent); color: var(--accent-foreground); }
     .btn-secondary:hover { text-decoration: underline; }

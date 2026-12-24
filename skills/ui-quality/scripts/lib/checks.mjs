@@ -14,6 +14,7 @@ export const SCRIPTED = [
   "CPY-11",
   "BAS-01", "BAS-04", "BAS-07", "BAS-10", "BAS-14", "FRM-17", "FRM-18", "LAY-17", "FRM-19", "FRM-20", "LAY-19", "FRM-21",
   "MKT-01", "MKT-02", "MKT-03", "MKT-04", "MKT-05", "MKT-06", "MKT-07", "CPY-12", "LAY-20", "MKT-11", "ICO-01", "ICO-02", "ICO-03", "LAY-21",
+  "BAS-12", "LAY-22", "MKT-12",
 ];
 
 // Emoji detector, passed into pageAudit and unit-tested in Node (never rendered in a fixture).
@@ -1224,7 +1225,11 @@ export function pageAudit(opts) {
               if (ownText(el) || el.matches("img,svg,picture,a,button,input")) { first = el; break; }
             }
             if (!first) continue;
-            const left = first.getBoundingClientRect().left;
+            // A bar with its own box (a fill or a border, narrower than the screen) lines up by its edge
+            // with the content's boxes; an open header lines up by its text.
+            const bb = bar.getBoundingClientRect();
+            const boxed = surface(cs(bar)) && bb.width < W - 8;
+            const left = boxed ? bb.left : first.getBoundingClientRect().left;
             if (Math.abs(left - contentLeft) > 8) {
               offEdge.push({ el: first, note: `starts at ${Math.round(left)}px, the content at ${Math.round(contentLeft)}px` });
             }
@@ -1456,6 +1461,89 @@ export function pageAudit(opts) {
         if (near) tiles.push({ el, note: `${Math.round(b.width)}px tile` });
       }
       if (tiles.length >= 2) add("ICO-03", "warn", "Icons sit in colored tiles or gradient squares beside titles: drop the tile and set a small line icon inline before the title, in the text color.", tiles);
+    }
+
+    /* ================================================== near-miss edges, one axis, hero lines */
+    {
+      const textLeft = (el) => {
+        for (const n of el.childNodes) {
+          if (n.nodeType === 3 && n.textContent.trim()) { const rg = doc.createRange(); rg.selectNodeContents(n); const b = rg.getBoundingClientRect(); if (b.width) return b.left; }
+          if (n.nodeType === 1 && visible(n)) { const v = textLeft(n); if (v !== null) return v; }
+        }
+        return null;
+      };
+      const near = (a, b2, max) => { const d = Math.abs(a - b2); return d > 1.5 && d <= max; };
+
+      // BAS-12 (text): a table's first column, list items or a nav row almost lined up with the title above.
+      const offText = [];
+      for (const h of doc.querySelectorAll("h1,h2,h3")) {
+        if (!visible(h) || offText.length >= 12) continue;
+        const box = h.parentElement;
+        if (!box || box === doc.body) continue;
+        const hl = textLeft(h);
+        if (hl === null) continue;
+        const bxr = box.getBoundingClientRect(), bxs = cs(box);
+        if (cs(h).textAlign === "center" || hl - (bxr.left + parseFloat(bxs.paddingLeft)) > 24) continue; // a centred title has no start edge to follow
+        for (const el of box.querySelectorAll("tr > :first-child, li, label, summary")) {
+          if (!visible(el) || el.contains(h)) continue;
+          const tl = textLeft(el);
+          if (tl !== null && near(tl, hl, 12)) { offText.push({ el, note: `text starts ${Math.round(tl - hl)}px from the title's edge` }); break; }
+        }
+      }
+      for (const bar of doc.querySelectorAll("header, [role='banner']")) {
+        const brand = [...bar.querySelectorAll("a,span,strong,b,div")].find((el) => ownText(el) && visible(el));
+        const firstLink = bar.querySelector("nav a");
+        if (!brand || !firstLink || !visible(firstLink)) continue;
+        const br = brand.getBoundingClientRect(), lr = firstLink.getBoundingClientRect();
+        if (lr.top < br.bottom - 2) continue; // same row
+        const a1 = textLeft(brand), a2 = surface(cs(firstLink)) ? lr.left : textLeft(firstLink); // a pill or tab lines up by its box
+        if (a1 !== null && a2 !== null && near(a1, a2, 16)) offText.push({ el: firstLink, note: `nav row starts ${Math.round(a2 - a1)}px from the logo's edge` });
+      }
+      if (offText.length) add("BAS-12", "warn", "Text almost lines up with the title or logo above it, a few pixels off: line it up exactly (first table cells, list items and wrapped nav rows start at the same edge).", offText);
+
+      // BAS-12 (boxes): stacked bars and cards whose outer edges are a few pixels apart.
+      const boxes = all.filter((el) => visible(el) && !el.matches("input,select,textarea,button,a,label,img,svg") && surface(cs(el)) && el.getBoundingClientRect().width >= W * 0.4 && el.getBoundingClientRect().height >= 32)
+        .map((el) => {
+          let up = el.parentElement;
+          while (up && up !== doc.body && !surface(cs(up))) up = up.parentElement;
+          return { el, b: el.getBoundingClientRect(), up };
+        }).slice(0, 80);
+      const offBox = [];
+      for (let i = 0; i < boxes.length && offBox.length < 8; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const A = boxes[i], C = boxes[j];
+          if (A.el.contains(C.el) || C.el.contains(A.el) || A.up !== C.up) continue; // compare boxes inside the same surface only
+          if (!(C.b.top >= A.b.bottom - 1 || A.b.top >= C.b.bottom - 1)) continue; // side by side, not stacked
+          if (near(A.b.left, C.b.left, 14) || near(A.b.right, C.b.right, 14)) { offBox.push({ el: C.el, note: `edges ${Math.round(Math.abs(A.b.left - C.b.left))}px / ${Math.round(Math.abs(A.b.right - C.b.right))}px from the box above` }); break; }
+        }
+      }
+      if (offBox.length) add("BAS-12", "warn", "Stacked bars or cards have edges a few pixels apart: give them the same outer edges.", offBox);
+
+      // LAY-22: section titles mixed between centred and start-aligned.
+      const centred = [], start = [];
+      for (const h of doc.querySelectorAll("main h2")) {
+        if (!visible(h) || h.closest("header,footer,nav,aside,[role='dialog']")) continue;
+        const sec = h.closest("section,article") || h.parentElement;
+        const sr = sec.getBoundingClientRect(), ss = cs(sec);
+        const left = sr.left + parseFloat(ss.paddingLeft), right = sr.right - parseFloat(ss.paddingRight);
+        const rg = doc.createRange(); rg.selectNodeContents(h); const tb = rg.getBoundingClientRect();
+        if (!tb.width || right - left < 400) continue;
+        const mid = (tb.left + tb.right) / 2;
+        if (Math.abs(mid - (left + right) / 2) < 12 && tb.left - left > 32) centred.push(h);
+        else if (tb.left - left < 24) start.push(h);
+      }
+      if (centred.length && start.length) add("LAY-22", "warn", `Section titles mix two axes (${centred.length} centred, ${start.length} start-aligned): align them all the same way.`,
+        [...centred.slice(0, 3).map((el) => ({ el, note: "centred" })), ...start.slice(0, 3).map((el) => ({ el, note: "start-aligned" }))]);
+
+      // MKT-12: a hero title on more than three lines at desktop width.
+      if (W >= 1200) {
+        const h1 = [...doc.querySelectorAll("h1")].find((el) => visible(el) && el.closest("section,header,[class*='hero'],main"));
+        if (h1) {
+          const lh = parseFloat(cs(h1).lineHeight) || parseFloat(cs(h1).fontSize) * 1.2;
+          const lines = Math.round(h1.getBoundingClientRect().height / lh);
+          if (lines > 3) add("MKT-12", "warn", `The hero title takes ${lines} lines on a desktop screen: widen its column or lower its size so it fits in three.`, [h1]);
+        }
+      }
     }
 
     /* ================================================== radius follows the theme (THM-02, THM-03) */

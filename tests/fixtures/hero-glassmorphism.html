@@ -57,7 +57,9 @@
     figcaption { margin-top: 12px; color: var(--foreground); }
     @media (width < 40rem) { :root { --blur: 12px; } header.site { margin: 8px 12px 0; } main { padding: 32px 12px; } .hero-text { padding: 20px; } }
     /* LAY-19: header content in the same column as the content */
-    @media (width >= 40rem) { header.site { margin-inline: max(24px, calc((100% - 1200px) / 2 + 8px)); } }
+    @media (width >= 40rem) { header.site { margin-inline: max(24px, calc((100% - 1200px) / 2 + 24px)); } }
+    /* BAS-12: the wrapped nav row starts at the logo's edge */
+    @media (width < 40rem) { header nav { margin-inline-start: -12px; } }
     /* Hover and press, from the style file */
     .btn-primary:hover { box-shadow: var(--shadow); }
     .btn-secondary:hover { border-color: var(--muted-foreground); }

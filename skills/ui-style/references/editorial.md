@@ -70,7 +70,7 @@ Map these onto the project's token names. Contrast ratios are against `--backgro
 | Input, textarea | Transparent, square, 1px `--input-border` all round, 44px high (textarea 96px minimum). Focus: no outline halo; the border turns 2px `--accent`. |
 | Select | Same as input, `appearance: none`, 36px right padding, a 12px chevron with a 1.5px stroke in `--foreground`, 12px from the edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio | `appearance: none`, square (checkbox) or round (radio), 1px `--input-border`; checked: `--foreground` fill with a `--background` mark. |
-| Table | No outer box; a 2px `--rule` above the header, hairlines between rows, uppercase 12px headers in `--muted-foreground`. |
+| Table | No outer box; a 2px `--rule` above the header, hairlines between rows, uppercase 12px headers in `--muted-foreground`. First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--background`, 2px `--rule` border, no shadow, square. |
 | Navigation | Text items; the current one underlined with a 2px `--accent` bar and `aria-current="page"`. |
 | Hover and press | Primary: `--accent` fill with `--accent-foreground` text. Secondary: label underlined. Navigation items: a 2px `--rule` bar under the item. Press: no movement, the hover colors stay (the style has no motion). Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |

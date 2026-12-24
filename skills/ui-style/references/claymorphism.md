@@ -80,7 +80,7 @@ Text on a clay fill is always dark (`#1e1b2e`) in both themes; the fills are lig
 | Input, textarea | `--surface` fill, 1px `--input-border`, `--radius-control`, 48px high (textarea 96px minimum), no clay shadow. Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 40px right padding, a 16px chevron with a 2px rounded stroke in `--muted-foreground`, 14px from the edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, rounded, `--surface` with a 1px `--input-border` when off; `--primary` with a `--primary-foreground` mark when on. |
-| Table | On a `--surface` card with `--clay`; rows separated by space or a soft 1px line; header in `--muted-foreground` at 600. |
+| Table | On a `--surface` card with `--clay`; rows separated by space or a soft 1px line; header in `--muted-foreground` at 600. First and last cells have no outer padding, so the text lines up with the title above (BAS-12). |
 | Dialog, menu, popover | `--surface` with `--clay` and a dim veil. |
 | Navigation | Pills; the current one in a clay fill with `aria-current="page"`. |
 | Hover and press | Buttons rise: `translateY(-1px)` with `--clay` instead of `--clay-sm`; the press then scales to 0.97. Navigation items: `--surface` fill. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
