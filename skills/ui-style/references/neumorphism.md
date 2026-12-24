@@ -66,12 +66,13 @@ Map these onto the project's token names. Contrast ratios are against `--backgro
 | Card | `--background` fill, `--raised`, `--radius` corners, no border. |
 | Primary button | `--primary` fill (the one non-surface color), `--primary-foreground` text, `--raised-sm`, `--radius-control`, 44px high. Press: `--inset` with no movement. |
 | Secondary button | `--background` fill, `--raised-sm`, 1px `--input-border` edge, press `--inset`. |
-| Input, textarea | `--background` fill with `--inset`, plus a 1px `--input-border`; `--radius-control`; 44px high (textarea 96px minimum). Focus: 2px `--ring` outline, 2px offset. |
+| Input, textarea | `--background` fill with `--inset`, plus a 1px `--input-border`; `--radius-control`; 44px high (textarea 96px minimum). Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 40px right padding, a 16px chevron with a 1.5px stroke in `--muted-foreground`, 12px from the edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, `--inset` with a 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` mark when on. |
 | Table | On a raised card; no row shadows; 1px rows in a color 1.3:1 from the surface for rhythm only; header in `--muted-foreground` at 500. |
 | Dialog, menu, popover | `--background` with a larger `--raised` (12px offset, 28px blur) and a dim veil behind. |
 | Navigation | Items flat; the current one `--inset` with `aria-current="page"` and 600 weight. |
+| Hover and press | Buttons rise from `--raised-sm` to `--raised`; the press sinks to `--inset`. Navigation items: `--foreground` text. No color change: depth is the feedback. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | `--inset` pill with the label in `--foreground`; a status dot plus the label. |
 
 ## Display and hero
@@ -103,7 +104,7 @@ Reduced motion: switch instantly.
 | NEU-03 | Controls are never shadow-only: inputs, selects, checkboxes and secondary buttons carry the 1px `--input-border` (3:1). | look |
 | NEU-04 | The primary action is filled with `--primary`; a raised grey button alone does not read as the main action. | look |
 | NEU-05 | Pressed and selected states use `--inset` plus a second cue (weight, color or a mark), never the shadow change alone. | look |
-| NEU-06 | Focus is a 2px `--ring` outline with 2px offset; shadows do not count as focus. | auto |
+| NEU-06 | Buttons show focus with a 2px `--ring` outline and 2px offset; fields turn their border `--ring` with a touching halo on top of `--inset` (FRM-20). Depth shadows alone do not count as focus. | auto |
 | NEU-07 | Text never lighter than `--muted-foreground`. | auto |
 | NEU-08 | On phones shadows shrink (`--raised-sm`), gaps stay at least 16px, nothing scrolls sideways at 320px. | auto |
 | NEU-09 | Native controls (select, checkbox, radio, date, file) are restyled with `appearance: none` and the style's chevron and marks. | look |

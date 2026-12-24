@@ -1,7 +1,8 @@
 # Layout and responsive
 
 Check at least a desktop width (1440) and a phone width (390); the full pass adds 820 and 320
-(the WCAG 1.4.10 reflow width). A phone is the strictest judge; desktop screenshots hide most bugs.
+(the WCAG 1.4.10 reflow width). Against the default breakpoints (LAY-17) these land in every
+range that matters: 320 and 390 below `sm`, 820 between `md` and `lg`, 1440 above `xl`. A phone is the strictest judge; desktop screenshots hide most bugs.
 
 ## Start here
 
@@ -19,6 +20,9 @@ Check at least a desktop width (1440) and a phone width (390); the full pass add
 | LAY-11 | Interacting must never shift layout: no reflow on press, focus, hover, or when a hint or error appears (reserve its space or overlay it). | A shift under the pointer makes the first click miss. | look |
 | LAY-13 | App screens start inside the task: the main content is above the fold, no hero banner on a tool. | People open a tool to work, not to be welcomed. | look |
 | LAY-15 | Floating buttons at the foot of a scrolling area leave room so the last item clears them. | The last row hidden under a button is unreachable on phones. | auto |
+| LAY-17 | Breakpoints come from one scale. Use the project's own (its Tailwind config, its `--breakpoint-*` variables); with none, use Tailwind's: 40rem (640px, `sm`), 48rem (768px, `md`), 64rem (1024px, `lg`), 80rem (1280px, `xl`), 96rem (1536px, `2xl`). Write them in rem, mobile-first (`@media (width >= 48rem)`), never ad hoc values like 600 or 900px. | One scale keeps every screen changing layout at the same widths; rem follows the person's text size. | auto |
+| LAY-18 | A component that can sit in places of different widths (a card in a sidebar or in the main area) adapts to its container, not to the screen: `container-type: inline-size` with `@container (width >= 28rem)`, or Tailwind's `@container` with `@sm:`, `@md:`. | A screen breakpoint cannot know a card is in a narrow sidebar on a wide screen. | look |
+| LAY-19 | When the content sits in a centred column, the header and footer content sit in the same column: the logo lines up with the page title, the last nav item or action with the content's end edge. Their background and border may still run the full width. | A logo at the screen edge above a centred column breaks the one edge the eye follows down the page. | auto |
 
 ## For polished products
 

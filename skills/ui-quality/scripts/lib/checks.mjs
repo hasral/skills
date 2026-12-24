@@ -12,6 +12,7 @@ export const SCRIPTED = [
   "I18-07", "CPY-03", "CPY-06", "MOT-13",
   "ACC-04", "VIZ-05", "FRM-11", "I18-03", "LAY-10", "LAY-15", "TBL-01", "THM-02", "THM-03",
   "CPY-11",
+  "BAS-01", "BAS-04", "BAS-07", "BAS-10", "BAS-14", "FRM-17", "FRM-18", "LAY-17", "FRM-19", "FRM-20", "LAY-19", "FRM-21",
 ];
 
 // Emoji detector, passed into pageAudit and unit-tested in Node (never rendered in a fixture).
@@ -39,6 +40,7 @@ export function settle(ms) {
 export function applyLook(pairs) {
   const root = document.documentElement;
   for (const [k, v] of pairs) {
+    if (k === "scheme") continue; // set by the driver as prefers-color-scheme
     if (k === "class") root.classList.add(...v.split(/\s+/).filter(Boolean));
     else if (k.startsWith("--")) root.style.setProperty(k, v);
     else root.setAttribute(k, v);
@@ -533,6 +535,8 @@ export function pageAudit(opts) {
       // Baseline with nothing focused: a wrapper lit by a sibling's focus must not hide a missing ring.
       const base = focusables.map(snap);
       const noRing = [];
+      const wrappedRing = [];
+      const gapRing = [];
       let unknown = 0;
       focusables.forEach((el, i) => {
         try { el.focus({ preventScroll: true, focusVisible: true }); } catch { el.focus({ preventScroll: true }); }
@@ -542,9 +546,43 @@ export function pageAudit(opts) {
         if (!fv) { unknown++; return; }
         // Focus moves straight on (no blur), as keyboard focus travels, so :focus-visible holds.
         if (base[i] === snap(el)) noRing.push(el);
+        // FRM-20: a ring with a gap around a field (on the field or on its box).
+        if (el.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),select,textarea')) {
+          for (const c of [el, el.parentElement]) {
+            if (!c) continue;
+            const s = cs(c);
+            if (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 && parseFloat(s.outlineOffset) > 0.5 &&
+              (c === el || ["Top", "Right", "Bottom", "Left"].some((x) => parseFloat(s[`border${x}Width`]) > 0))) {
+              gapRing.push({ el, note: `outline-offset ${s.outlineOffset}${c === el ? "" : " on its box"}` });
+              break;
+            }
+          }
+        }
+        // FRM-17: a ring on an input that has no box of its own, inside a wrapper that draws
+        // the field box (icons, a clear button or a key hint inside the field).
+        if (el.matches("input,textarea,select")) {
+          const s = cs(el);
+          const ring = (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0) || (s.boxShadow !== "none" && !base[i].startsWith(`${s.outlineStyle}|${s.outlineWidth}|${s.outlineColor}|${s.boxShadow}|`));
+          const ownBox = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s[`border${k}Width`]) > 0) || (parseColor(s.backgroundColor) || [0, 0, 0, 0])[3] > 0.05;
+          if (ring && !ownBox) {
+            const r = el.getBoundingClientRect();
+            for (let p = el.parentElement, k = 0; p && k < 3; p = p.parentElement, k++) {
+              const ps = cs(p);
+              if (!["Top", "Right", "Bottom", "Left"].some((x) => parseFloat(ps[`border${x}Width`]) > 0)) continue;
+              const pr = p.getBoundingClientRect();
+              const insets = [r.left - pr.left, r.top - pr.top, pr.right - r.right, pr.bottom - r.bottom];
+              // The input fills the wrapper top to bottom; icons, buttons or hints may sit beside it.
+              const fills = insets.every((d) => d >= -1) && insets[1] <= 6 && insets[3] <= 6 && insets[0] <= 64 && insets[2] <= 96 && r.width >= pr.width * 0.5;
+              if (fills) wrappedRing.push({ el, note: `the field box is ${sel(p).split(" > ").pop()}` });
+              break;
+            }
+          }
+        }
       });
       if (doc.activeElement && doc.activeElement.blur) doc.activeElement.blur();
       freeze.remove();
+      if (gapRing.length) add("FRM-20", "warn", "Fields show focus with a gap ring, which draws a second outline around the border: turn the border to the ring color with a touching halo instead.", gapRing);
+      if (wrappedRing.length) add("FRM-17", "fail", "The focus ring is drawn on the inner input, inside the box that looks like the field: put the ring on the wrapper (:focus-within) and remove it from the input.", wrappedRing);
       // Rings drawn on a child, an overlay, or by a script on real key presses are invisible to
       // this style check, so these are suspects: the runner confirms each with a real Tab and pixels.
       document.querySelectorAll("[data-ui-skill-focus]").forEach((e) => e.removeAttribute("data-ui-skill-focus"));
@@ -888,6 +926,290 @@ export function pageAudit(opts) {
       window.scrollTo(sx, sy);
       await tick();
       if (covering.length) add("LAY-15", "fail", "A floating control covers the last content at the bottom of the page: leave room below the content.", covering);
+    }
+
+    /* ================================================== basics (BAS-01, 04, 07, 10, 14) */
+    // Heuristics on what the eye notices first. All warn: each one is a lead to judge on the
+    // screenshot, not proof.
+    const basicEls = all.filter((el) => el.localName !== "svg" && visible(el) && !hiddenA11y(el)).slice(0, 4000);
+    const isControl = (el) => el.matches('button,select,textarea,[role="button"],input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]):not([type="file"])');
+    const isButtonLike = (el) => el.matches('button,[role="button"],input[type="submit"],input[type="button"],input[type="reset"],summary') ||
+      (el.localName === "a" && el.hasAttribute("href") && surface(cs(el)));
+
+    // BAS-01: padding and gap off the 4px scale. 1 and 2px stay allowed for hairline insets.
+    const offScale = [];
+    const offValues = new Set();
+    const onScale = (v) => v <= 2.01 || Math.abs(v - Math.round(v / 4) * 4) <= 0.51;
+    for (const el of basicEls) {
+      if (offScale.length >= 40) break;
+      const s = cs(el);
+      const props = ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft"];
+      if (/flex|grid/.test(s.display)) props.push("rowGap", "columnGap");
+      const bad = [];
+      for (const p of props) {
+        const v = parseFloat(s[p]);
+        if (v > 0 && !onScale(v)) bad.push(`${p.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())} ${+v.toFixed(1)}px`);
+      }
+      if (bad.length) {
+        offScale.push({ el, note: bad.slice(0, 3).join(", ") });
+        for (const b of bad) offValues.add(b.split(" ").pop());
+      }
+    }
+    if (offScale.length) add("BAS-01", "warn", `Spacing off the 4px scale (${[...offValues].slice(0, 6).join(", ")}): use 4, 8, 12, 16, 24, 32…`, offScale);
+
+    // BAS-04: how many text sizes carry visible text.
+    const sizes = new Map();
+    for (const el of basicEls) {
+      if (!ownText(el) || tiny(el)) continue;
+      const px = Math.round(parseFloat(cs(el).fontSize) * 2) / 2;
+      if (!sizes.has(px)) sizes.set(px, el);
+    }
+    if (sizes.size > 6) {
+      const list = [...sizes.entries()].sort((a, b) => a[0] - b[0]);
+      add("BAS-04", "warn", `${sizes.size} text sizes on the page (${list.map(([px]) => px + "px").join(", ")}): keep to one size per role (about five), show hierarchy with weight and color.`,
+        list.map(([px, el]) => ({ el, note: `${px}px` })));
+    }
+
+    // BAS-07: accent hues on interactive elements (fills and text). Red is left out: it is the
+    // destructive color, not a second accent.
+    const hueOf = ([r, g, b]) => {
+      const mx = Math.max(r, g, b) / 255, mn = Math.min(r, g, b) / 255, d = mx - mn, l = (mx + mn) / 2;
+      const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      if (sat < 0.3 || d < 0.12) return null;
+      let h;
+      const R = r / 255, G = g / 255, B = b / 255;
+      if (mx === R) h = ((G - B) / d) % 6; else if (mx === G) h = (B - R) / d + 2; else h = (R - G) / d + 4;
+      return (h * 60 + 360) % 360;
+    };
+    // Hues within 20° are one color. A light accent fill that cannot be read as text (under 3:1
+    // on white, like a yellow) may come with one separate text color for links: that pair counts as
+    // one accent, in light and dark alike.
+    const near = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b)) <= 20;
+    const fills = [], texts = [];
+    let lightFill = false;
+    for (const el of basicEls) {
+      if (!(isButtonLike(el) || el.matches("a[href]")) || disabled(el)) continue;
+      const s = cs(el);
+      for (const [str, list] of [[s.backgroundColor, fills], [s.color, texts]]) {
+        const c = parseColor(str);
+        if (!c || c[3] < 0.5) continue;
+        const h = hueOf(c);
+        if (h === null || h >= 345 || h < 15) continue;
+        if (list === fills && ratio(c, [255, 255, 255, 1]) < 3) lightFill = true;
+        if (!list.some((x) => near(x.h, h))) list.push({ h, el, note: `hue ${Math.round(h)}°` });
+      }
+    }
+    const extraTexts = texts.filter((t) => !fills.some((x) => near(x.h, t.h)));
+    const accents = [...fills, ...(lightFill ? extraTexts.slice(1) : extraTexts)];
+    if (accents.length > 1) add("BAS-07", "warn", `${accents.length} accent colors on buttons and links: use one accent for actions, links and selection.`, accents);
+
+    // BAS-10: buttons with no hover style anywhere in the stylesheets (nested rules and media
+    // queries included). Cross-origin sheets cannot be read; then the check is skipped.
+    const hoverSelectors = [];
+    let unreadable = 0;
+    const stripHover = (sel) => sel.replace(/:hover\b/g, "");
+    const walkHover = (rules, parents) => {
+      for (const rule of rules) {
+        let selfs = parents;
+        if (rule.selectorText !== undefined) {
+          const parts = splitSel(rule.selectorText);
+          selfs = parents.length
+            ? parents.flatMap((p) => parts.map((x) => (x.includes("&") ? x.replace(/&/g, `:is(${p})`) : `:is(${p}) ${x}`)))
+            : parts;
+          for (const x of selfs) if (x.includes(":hover")) hoverSelectors.push(stripHover(x));
+        }
+        if (rule.cssRules) walkHover(rule.cssRules, selfs);
+      }
+    };
+    function splitSel(text) {
+      const out = [];
+      let depth = 0, cur = "";
+      for (const ch of text) {
+        if (ch === "(") depth++;
+        if (ch === ")") depth--;
+        if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch;
+      }
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    }
+    for (const sheet of doc.styleSheets) { try { walkHover(sheet.cssRules, []); } catch { unreadable++; } }
+    if (unreadable) {
+      notes.push(`BAS-10 not checked: ${unreadable} stylesheet(s) from another origin cannot be read.`);
+    } else {
+      const matchesAny = (el) => hoverSelectors.some((x) => { try { return el.matches(x); } catch { return false; } });
+      const noHover = basicEls.filter((el) => isButtonLike(el) && !disabled(el) && !tiny(el) && !el.matches('[aria-current="page"],[aria-current="true"]') && !matchesAny(el)).slice(0, 30);
+      if (noHover.length) add("BAS-10", "warn", "Buttons with no hover style: give every button a hover and a pressed state.", noHover);
+    }
+
+    // BAS-14: controls side by side in one row with different heights.
+    const mixed = [];
+    const byParent = new Map();
+    for (const el of basicEls) {
+      if (!isControl(el) || tiny(el) || !el.parentElement) continue;
+      if (!byParent.has(el.parentElement)) byParent.set(el.parentElement, []);
+      byParent.get(el.parentElement).push(el);
+    }
+    for (const [, els] of byParent) {
+      if (els.length < 2) continue;
+      const rects = els.map((el) => ({ el, r: el.getBoundingClientRect() }));
+      for (let i = 0; i < rects.length; i++) {
+        for (let j = i + 1; j < rects.length; j++) {
+          const a = rects[i].r, b = rects[j].r;
+          const sameRow = Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) <= 4 && (a.right <= b.left + 1 || b.right <= a.left + 1);
+          if (sameRow && Math.abs(a.height - b.height) > 2) {
+            mixed.push({ el: rects[j].el, note: `${Math.round(b.height)}px beside ${Math.round(a.height)}px` });
+            i = rects.length; break;
+          }
+        }
+      }
+      if (mixed.length >= 20) break;
+    }
+    if (mixed.length) add("BAS-14", "warn", "Controls of different heights side by side: give a row of controls one height.", mixed);
+
+    // FRM-18: a form narrower than its column or card, with empty space beside its fields. A
+    // form centred in its column (a lone sign-in form) is left alone.
+    const narrowForms = [];
+    const COLUMN = "main,section,article,aside,[role='main'],[role='region'],dialog,[role='dialog']";
+    const scrollX0 = window.scrollX, scrollY0 = window.scrollY;
+    const seenForms = new Set();
+    const formFields = [...doc.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),select,textarea')]
+      .filter((el) => visible(el) && !hiddenA11y(el) && !tiny(el) && !el.closest("table,[role='grid'],[role='toolbar'],[role='search'],nav,header"));
+    for (const field of formFields.slice(0, 60)) {
+      // Real forms only: a form or fieldset with two fields or more. A lone search box may keep its own width.
+      const form = field.closest("form,fieldset");
+      if (!form || seenForms.has(form)) continue;
+      seenForms.add(form);
+      if (form.matches("[role=search]") || formFields.filter((x) => form.contains(x)).length < 2) continue;
+      let column = null;
+      for (let p = form.parentElement; p && p !== doc.body; p = p.parentElement) {
+        if (p.matches(COLUMN) || surface(cs(p))) { column = p; break; }
+      }
+      if (!column) continue;
+      const cr = column.getBoundingClientRect(), csx = cs(column);
+      const left = cr.left + parseFloat(csx.borderLeftWidth) + parseFloat(csx.paddingLeft);
+      const right = cr.right - parseFloat(csx.borderRightWidth) - parseFloat(csx.paddingRight);
+      const fr = form.getBoundingClientRect();
+      const gapR = right - fr.right, gapL = fr.left - left;
+      if (gapR <= 48 || Math.abs(gapR - gapL) <= 16) continue; // fills the column, or sits centred in it
+      field.scrollIntoView({ block: "center", inline: "nearest" });
+      const r = field.getBoundingClientRect();
+      const x = Math.min(right - 8, r.right + (right - r.right) / 2), y = r.top + r.height / 2;
+      // Skip fixed and sticky layers (a save bar at the bottom): look at what lies under them.
+      const floats = (el) => { for (let e = el; e && e !== doc.body; e = e.parentElement) { if (/fixed|sticky/.test(cs(e).position)) return true; } return false; };
+      const hit = doc.elementsFromPoint(x, y).find((el) => !floats(el));
+      if (hit && (hit === column || hit.contains(field))) {
+        narrowForms.push({ el: form, note: `${Math.round(gapR)}px empty beside the fields inside ${sel(column).split(" > ").pop()}` });
+      }
+    }
+    window.scrollTo(scrollX0, scrollY0);
+    if (narrowForms.length) add("FRM-18", "warn", "The form is narrower than its column or card and leaves empty space beside the fields: let the form fill the column, and narrow the column or card instead.", narrowForms);
+
+    // LAY-17: media query widths off the project's breakpoint scale. Known scales (Tailwind,
+    // Bootstrap) and a scale the page declares as --breakpoint-* custom properties pass.
+    // Cross-origin sheets cannot be read and are skipped; height, print and prefers-* are ignored.
+    {
+      const toPx = (n, unit) => (unit === "px" ? +n : +n * 16);
+      const scale = [640, 768, 1024, 1280, 1536, 576, 992, 1200, 1400];
+      const declared = [];
+      const readVar = (name, value) => {
+        if (!/^--breakpoint/.test(name)) return;
+        const m = String(value).trim().match(/^([\d.]+)(px|rem|em)$/);
+        if (m) declared.push(toPx(m[1], m[2]));
+      };
+      const widths = new Map();
+      const walkMedia = (rules, where) => {
+        for (const rule of rules) {
+          if (rule.style && /(^|,)\s*(:root|html)(?=[\s,.:[]|$)/.test(rule.selectorText || "")) {
+            for (const name of rule.style) readVar(name, rule.style.getPropertyValue(name));
+          }
+          if (typeof CSSMediaRule !== "undefined" && rule instanceof CSSMediaRule) {
+            const text = rule.media.mediaText;
+            if (!/\bprint\b/.test(text)) {
+              const re = /(?:(?:min|max)-width\s*:\s*([\d.]+)(px|rem|em))|(?:\bwidth\s*[<>]=?\s*([\d.]+)(px|rem|em))|(?:([\d.]+)(px|rem|em)\s*[<>]=?\s*width\b)/g;
+              let m;
+              while ((m = re.exec(text))) {
+                const px = toPx(m[1] || m[3] || m[5], m[2] || m[4] || m[6]);
+                const key = Math.round(px);
+                if (!widths.has(key)) widths.set(key, `@media ${text}${where}`);
+              }
+            }
+          }
+          if (rule.cssRules) walkMedia(rule.cssRules, where);
+        }
+      };
+      for (const sheet of doc.styleSheets) {
+        try { walkMedia(sheet.cssRules, sheet.href ? ` (${sheet.href.split("/").pop()})` : ""); } catch {}
+      }
+      for (const name of root.style) readVar(name, root.style.getPropertyValue(name));
+      const allowed = declared.length ? declared : scale;
+      // 639.98px, 767px and 768px are the same breakpoint written as max- or min-width.
+      const off = [...widths.entries()].filter(([px]) => !allowed.some((s) => Math.abs(px - s) <= 1.5));
+      if (off.length) {
+        add("LAY-17", "warn", `Breakpoints off the ${declared.length ? "declared --breakpoint-*" : "standard"} scale (${off.map(([px]) => px + "px").join(", ")}): use 40, 48, 64, 80, 96rem (Tailwind's sm–2xl) or the project's own scale.`,
+          off.slice(0, 10).map(([, note]) => ({ el: root, note })));
+      }
+    }
+
+    // FRM-21: field text that starts at another distance from its visible box than the other fields.
+    {
+      const insets = [];
+      for (const el of doc.querySelectorAll('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]),select,textarea')) {
+        if (!visible(el) || hiddenA11y(el) || tiny(el)) continue;
+        const s = cs(el);
+        const own = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(s[`border${k}Width`]) > 0);
+        let box = el;
+        if (!own && el.parentElement && parseFloat(cs(el.parentElement).borderLeftWidth) > 0) box = el.parentElement;
+        if (!own && box === el) continue;
+        const textStart = el.getBoundingClientRect().left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft);
+        insets.push({ el, inset: Math.round(textStart - box.getBoundingClientRect().left) });
+      }
+      if (insets.length >= 2) {
+        const counts = new Map();
+        for (const x of insets) counts.set(x.inset, (counts.get(x.inset) || 0) + 1);
+        const common = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+        const odd = insets.filter((x) => Math.abs(x.inset - common) > 2).map((x) => ({ el: x.el, note: `text starts ${x.inset}px in, the other fields ${common}px` }));
+        if (odd.length && counts.get(common) > 1) add("FRM-21", "warn", "Field text starts at a different distance from its box than the other fields (often doubled padding on a wrapped field): give the padding to the wrapper or to the input, not both.", odd);
+      }
+    }
+
+    // FRM-19: a styled select that keeps the browser's arrow.
+    const nativeArrow = [];
+    for (const el of doc.querySelectorAll("select:not([multiple]):not([size])")) {
+      if (!visible(el) || hiddenA11y(el) || el.size > 1) continue;
+      const s = cs(el);
+      const appearance = s.appearance || s.webkitAppearance || "";
+      if (appearance === "none") continue;
+      const styled = parseFloat(s.borderTopLeftRadius) > 0 || parseFloat(s.paddingLeft) >= 8 || s.borderTopStyle !== "solid" || parseFloat(s.borderTopWidth) !== 1;
+      if (styled) nativeArrow.push({ el, note: `appearance: ${appearance || "auto"}` });
+    }
+    if (nativeArrow.length) add("FRM-19", "warn", "A styled select keeps the browser's arrow, which ignores the padding and sits against the edge: use appearance: none and draw the chevron at the same distance as the text padding.", nativeArrow);
+
+    // LAY-19: a centred content column with header (or footer) content at another left edge.
+    // Only when <main> sits centred with room on both sides: app shells with a sidebar are left alone.
+    {
+      const mainEl = doc.querySelector("main,[role='main']");
+      if (mainEl && visible(mainEl)) {
+        const mr = mainEl.getBoundingClientRect(), ms = cs(mainEl);
+        const contentLeft = mr.left + parseFloat(ms.borderLeftWidth) + parseFloat(ms.paddingLeft);
+        const gapL = mr.left, gapR = W - mr.right;
+        if (gapL > 48 && Math.abs(gapL - gapR) <= 16) {
+          const offEdge = [];
+          for (const bar of doc.querySelectorAll("body > header, body > footer, [role='banner'], [role='contentinfo']")) {
+            if (!visible(bar) || mainEl.contains(bar) || bar.contains(mainEl)) continue;
+            let first = null;
+            for (const el of bar.querySelectorAll("*")) {
+              if (!visible(el) || tiny(el)) continue;
+              if (ownText(el) || el.matches("img,svg,picture,a,button,input")) { first = el; break; }
+            }
+            if (!first) continue;
+            const left = first.getBoundingClientRect().left;
+            if (Math.abs(left - contentLeft) > 8) {
+              offEdge.push({ el: first, note: `starts at ${Math.round(left)}px, the content at ${Math.round(contentLeft)}px` });
+            }
+          }
+          if (offEdge.length) add("LAY-19", "warn", "Header or footer content does not line up with the centred content column: put it in the same column (the background may stay full width).", offEdge);
+        }
+      }
     }
 
     /* ================================================== radius follows the theme (THM-02, THM-03) */

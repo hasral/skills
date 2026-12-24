@@ -70,13 +70,14 @@ Map these onto the project's token names. Contrast ratios are against the backgr
 | Primary button | `--primary` fill, `--primary-foreground` text, 40px high (36px dense), `--radius` corners, no shadow, no gradient. One per view. |
 | Secondary button | Transparent with a 1px `--input-border` border, or a ghost button (no border) with `--muted` on hover. |
 | Link | `--accent` text, underline on hover and always inside paragraphs. |
-| Input | `--background` fill, 1px `--input-border`, `--radius` corners, 40px high, 12px side padding. Focus: a 2px `--ring` outline with 2px offset. |
+| Input | `--background` fill, 1px `--input-border`, `--radius` corners, 40px high, 12px side padding. Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, plus `appearance: none`, 36px right padding, and the style's own chevron: 16px, 1.5px stroke, in `--muted-foreground`, 12px from the right edge so it lines up with the text padding. Draw it as a CSS mask on a wrapper (or an icon from the set) so it takes the token color in light and dark. |
 | Checkbox, radio, switch | `appearance: none`; 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` check or dot when on. |
 | Card | No shadow. A 1px `--border` hairline, or no border and a `--muted` fill. |
 | Table | No zebra stripes. Header row on `--muted` or plain with 500 weight; 1px `--border` row dividers; rows 44–48px (36px dense). |
 | Dialog, menu, popover | `--background` surface with `--shadow-overlay`; the only components that get a shadow. |
 | Navigation | Text items; the current one in `--foreground` and 500 weight with `aria-current="page"`, the rest in `--muted-foreground`. |
+| Hover and press | Primary: fill moves 12% toward the background (`color-mix(in oklab, var(--primary), var(--background) 12%)`). Secondary and ghost: `--muted` fill. Navigation items: `--foreground` text. Press: `scale(0.98)` for 100ms. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | `--muted` fill, `--foreground` text, 12–13px, small radius. Status colors only where the status matters. |
 | Icons | One outline set, 1.5px stroke, 16px in UI, `currentColor`. |
 

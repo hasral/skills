@@ -14,7 +14,7 @@
     h1, p, figure, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
     nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
     main { max-width: 1200px; margin: 0 auto; }
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
@@ -27,7 +27,7 @@
     .num { font-variant-numeric: tabular-nums; }
     .titlebar, .sticker, .blob { display: none; }
     figure { position: relative; }
-    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+    @media (width < 64rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
     :root { --background: #f6f1ea; --foreground: #1e1b2e; --muted-foreground: #5a5470; --surface: #ffffff; --clay-lilac: #d9ccff; --clay-peach: #ffd3b5; --clay-mint: #c6f0dc; --on-clay-muted: #4a4460;
       --clay: inset -6px -6px 12px rgb(30 27 46 / 0.08), inset 6px 6px 12px rgb(255 255 255 / 0.7), 0 12px 24px rgb(30 27 46 / 0.12);
@@ -41,10 +41,10 @@
     :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
     header.site { padding: 16px 40px; } .brand { font-weight: 700; } nav a { color: var(--muted-foreground); font-weight: 600; }
     main { padding: 88px 40px; }
-    .kicker, .meta { color: var(--muted-foreground); font-size: 15px; font-weight: 600; }
+    .kicker, .meta { color: var(--muted-foreground); font-size: 14px; font-weight: 600; }
     .display { font-size: clamp(2.5rem, 4.5vw + 1rem, 4.75rem); font-weight: 800; line-height: 1.05; margin: 12px 0 20px; }
     .deck { font-size: 19px; color: var(--muted-foreground); max-width: 44ch; margin-bottom: 28px; }
-    .cta { margin-bottom: 14px; }
+    .cta { margin-bottom: 16px; }
     .btn { height: 52px; border-radius: 999px; font: 700 16px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: var(--clay-sm); transition: transform 100ms ease-out; }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: var(--primary-foreground); }
@@ -54,14 +54,19 @@
     .b2 { width: 90px; height: 90px; background: var(--clay-peach); bottom: 24px; inset-inline-start: -10px; }
     .shot { position: relative; background: var(--clay-lilac); color: #1e1b2e; box-shadow: var(--clay); border-radius: var(--radius); padding: 28px; display: grid; gap: 12px; margin: 0 24px; }
     .shot-inner { display: grid; gap: 12px; }
-    .shot-title, .shot-status { font-size: 15px; font-weight: 600; color: var(--on-clay-muted); }
+    .shot-title, .shot-status { font-size: 14px; font-weight: 600; color: var(--on-clay-muted); }
     .shot-amount { font-size: 36px; font-weight: 800; }
-    .shot-rows li { padding: 10px 14px; background: rgb(255 255 255 / 0.6); border-radius: 14px; margin-top: 6px; }
-    .badge { background: var(--clay-mint); padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #1e1b2e; }
+    .shot-rows li { padding: 12px 16px; background: rgb(255 255 255 / 0.6); border-radius: 14px; margin-top: 8px; }
+    .badge { background: var(--clay-mint); padding: 4px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #1e1b2e; }
     .dark .shot-rows li { background: rgb(255 255 255 / 0.45); }
-    figcaption { position: relative; margin-top: 18px; text-align: center; }
+    figcaption { position: relative; margin-top: 20px; text-align: center; }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
-    @media (max-width: 600px) { header.site { padding: 12px 16px; } main { padding: 40px 16px; } .shot { margin: 0 8px; padding: 20px; } .b1 { width: 90px; height: 90px; } }
+    @media (width < 40rem) { header.site { padding: 12px 16px; } main { padding: 40px 16px; } .shot { margin: 0 8px; padding: 20px; } .b1 { width: 90px; height: 90px; } }
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { padding-inline: max(40px, calc((100% - 1200px) / 2 + 40px)); } }
+    /* Hover and press, from the style file */
+    .btn:hover:not(:active) { transform: translateY(-1px); box-shadow: var(--clay); }
+    nav a:hover:not([aria-current="page"]) { background: var(--surface); }
   </style>
 </head>
 <body>

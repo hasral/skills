@@ -4,10 +4,11 @@
 //   Safari         -> safaridriver (classic WebDriver over HTTP), macOS only
 //
 // driver = {
-//   name, label, caps: { reducedMotion, fullPage, headless },
+//   name, label, caps: { reducedMotion, fullPage, headless, colorScheme },
 //   setViewport(w, h) -> { width, height }   actual CSS viewport reached
 //   navigate(url), evaluate(expression) -> value, screenshot({ full }) -> Buffer, close()
 //   pointer(x, y, { click }), press(key), type(text)   real input, viewport coordinates
+//   setColorScheme("dark" | "light" | "")   prefers-color-scheme, only where caps.colorScheme
 // }
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -249,7 +250,10 @@ async function launchChromium(name, bin, { reducedMotion = false, headed = false
     return {
       name,
       label: name === "chrome" ? "Chrome" : "Edge",
-      caps: { reducedMotion: true, fullPage: true, headless: !headed },
+      caps: { reducedMotion: true, fullPage: true, headless: !headed, colorScheme: true },
+      async setColorScheme(scheme) {
+        await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: scheme || "" }] });
+      },
       async setViewport(width, height) {
         const mobile = width < 600;
         await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
@@ -360,7 +364,7 @@ async function launchFirefox(bin, { reducedMotion = false, headed = false } = {}
     return {
       name: "firefox",
       label: "Firefox",
-      caps: { reducedMotion: true, fullPage: true, headless: !headed },
+      caps: { reducedMotion: true, fullPage: true, headless: !headed, colorScheme: false },
       async setViewport(width, height) {
         await bidi("browsingContext.setViewport", { context, viewport: { width, height }, devicePixelRatio: 1 });
         return { width, height };
@@ -457,7 +461,7 @@ async function launchSafari(bin) {
     return {
       name: "safari",
       label: "Safari",
-      caps: { reducedMotion: false, fullPage: false, headless: false },
+      caps: { reducedMotion: false, fullPage: false, headless: false, colorScheme: false },
       async setViewport(width, height) {
         await wd("POST", s("/window/rect"), { x: 0, y: 0, width, height });
         for (let i = 0; i < 2; i++) {

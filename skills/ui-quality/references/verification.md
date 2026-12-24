@@ -10,21 +10,24 @@ lint passing is not done. There are two passes:
 
 ## Quick pass
 
-1. Run the audit in one browser at a desktop and a phone width, in light and dark. Use the
-   switch the project uses for dark mode (`class=dark`, `data-theme=dark`…):
+1. Run the audit. By default it is the quick pass: one browser (Chrome, else Edge, else
+   Firefox), 1440 and 390 wide, and only the "Start here" rules. Add a dark look with the switch
+   the project uses: a class or attribute (`class=dark`, `data-theme=dark`), or
+   `scheme=dark` when the page follows the system setting (`prefers-color-scheme`; Chrome and
+   Edge only):
 
    ```sh
-   node "<skill>/scripts/audit.mjs" http://localhost:3000/settings \
-     --browser chrome --width 1440,390 --look "dark:class=dark"
+   node "<skill>/scripts/audit.mjs" http://localhost:3000/settings --look "dark:class=dark"
+   node "<skill>/scripts/audit.mjs" index.html --look "dark:scheme=dark"
    ```
 
-   Without Chrome, use `--browser edge` or `--browser firefox`. For a page without a dark
-   mode, leave out `--look`. Only audit pages you trust: the page runs its own scripts.
+   For a page without a dark mode, leave out `--look`. Only audit pages you trust: the page
+   runs its own scripts.
 2. Read `.ui-quality/audit/report.json` and look at the screenshots. Fix every FAIL, judge each
    WARN, run it again.
 3. If the screen has menus, dialogs or popovers: `node "<skill>/scripts/shoot.mjs" <url> --open`
    and look at each `open.png`.
-4. Check the `basics.md` rules on the screenshots: one spacing scale, few text sizes, one accent,
+4. Check the `basics.md` rules on the screenshots: one spacing scale, one text size per role, one accent,
    aligned edges, every state there.
 5. Tab through the screen once: every control is reachable and shows a focus ring.
 6. Slow the network once (DevTools, "Slow 4G") and click the main actions: each one shows that
@@ -32,7 +35,7 @@ lint passing is not done. There are two passes:
 
 ## Reporting
 
-Write the handover for the person who asked, in plain words. They may be new to UI work.
+Write the handover for the person who asked, in plain words that anyone can follow.
 
 - **What I improved**: each change in one line, with the reason a person would notice ("the
   Save button had too little contrast to read in dark mode; it now uses the primary color").
@@ -48,18 +51,19 @@ in every theme look.
 
 ### The full audit
 
-`scripts/audit.mjs` checks the rules tagged `auto` in Chrome, Edge, Firefox and Safari at
-1440, 820, 390 and 320, and saves a screenshot per run. Node 22+, no install.
+With `--thorough`, `scripts/audit.mjs` checks every rule tagged `auto`, the "For polished
+products" ones included, in every installed browser except Safari, at 1440, 820, 390 and 320,
+and saves a screenshot per run. Node 22+, no install.
 
 ```sh
-node "<skill>/scripts/audit.mjs" http://localhost:3000/settings
-node "<skill>/scripts/audit.mjs" index.html --browser all
-node "<skill>/scripts/audit.mjs" http://localhost:3000 \
+node "<skill>/scripts/audit.mjs" http://localhost:3000/settings --thorough
+node "<skill>/scripts/audit.mjs" index.html --thorough --browser all
+node "<skill>/scripts/audit.mjs" http://localhost:3000 --thorough \
   --look "dark:class=dark" --look "square:--radius=0px,data-primary=green"
 ```
 
-- Default browsers: every installed one except Safari (Safari opens a window and needs a
-  one-time `safaridriver --enable`). Use `--browser all` for all four.
+- Safari opens a window and needs a one-time `safaridriver --enable`. Use `--browser all`
+  for all four. `--browser` and `--width` override the defaults in either pass.
 - `--look` sets classes, attributes and CSS variables on `<html>`, so VER-03 runs with the
   project's own theme switches.
 - Read `.ui-quality/audit/report.json` and look at the screenshots. Fix every FAIL; judge each WARN.

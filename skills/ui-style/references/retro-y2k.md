@@ -56,7 +56,7 @@ Map these onto the project's token names. Contrast ratios are against the surfac
 
 - Body in `--font-sans` at 15–16px; titles, title bars, labels and numbers in `--font-mono`.
   Pixel fonts are fine for large display text only, never for body or form labels.
-- Title bars 13–14px at 700 in `--titlebar-foreground`, with at least 10px of padding so the text clears the window edge.
+- Title bars 13–14px at 700 in `--titlebar-foreground`, with at least 12px of padding so the text clears the window edge.
 
 ## Space and layout
 
@@ -77,6 +77,7 @@ Map these onto the project's token names. Contrast ratios are against the surfac
 | Table | On `--field` inside a window, sunken bevel around it, header row as raised bevel buttons in `--font-mono`. |
 | Dialog | A window with its title bar and a close button with an accessible name. |
 | Navigation | A row of raised bevel tabs; the current one sunken with `aria-current="page"`. |
+| Hover and press | Buttons and tabs: a 1px dotted `--foreground` outline inside the face (`outline-offset: -4px`), the classic hover. The press flips the bevel to sunken as described above. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | Monospace uppercase label in a small sunken box; `--accent` for the status that needs attention, with its word. |
 
 ## Display and hero

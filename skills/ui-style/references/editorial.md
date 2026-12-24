@@ -73,6 +73,7 @@ Map these onto the project's token names. Contrast ratios are against `--backgro
 | Table | No outer box; a 2px `--rule` above the header, hairlines between rows, uppercase 12px headers in `--muted-foreground`. |
 | Dialog, menu, popover | `--background`, 2px `--rule` border, no shadow, square. |
 | Navigation | Text items; the current one underlined with a 2px `--accent` bar and `aria-current="page"`. |
+| Hover and press | Primary: `--accent` fill with `--accent-foreground` text. Secondary: label underlined. Navigation items: a 2px `--rule` bar under the item. Press: no movement, the hover colors stay (the style has no motion). Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | Uppercase 11–12px label in a 1px `--input-border` box; `--accent` only for the status that needs attention, always with its word. |
 
 ## Display and hero

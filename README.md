@@ -1,11 +1,18 @@
 # skills
 
-Skills that help your coding agent build UI that looks finished, by Hasral.
+Agent skills that make coding agents ship UI that looks professional: one design system, every state, phones and dark mode, and a browser check before handover.
 
-You do not need to be a designer. You ask your agent for a screen or a component as usual; these
-skills make it choose consistent spacing, type and colors, give every button and field its
-states, make the result work on phones and in dark mode, check it in a real browser, and tell you
-in plain words what it changed.
+You ask your agent for a screen or a component as usual; these skills make it choose consistent
+spacing, type and colors, give every button and field its states, make the result work on phones
+and in dark mode, check it in a real browser, and tell you in plain words what it changed.
+
+![A billing page before and after: on the left an agent's first pass with a cramped layout, a table that runs off the phone screen and faint text in dark mode; on the right the same page with the skills, in the neo-brutalism style, every card and table fitting the phone.](assets/before-after.png)
+
+One billing page, desktop and phone (dark mode). **Before:** a first pass without the skills,
+written the way coding agents usually write one. The audit finds 6 failing rules and 10
+warnings: the page scrolls sideways on a phone, text is too faint in dark mode, fields have no
+labels. **After:** the same page with `ui-quality` and `ui-style` (neo-brutalism): 0 and 0.
+Both pages are in [examples/billing](examples/billing).
 
 ## What you get
 
@@ -104,11 +111,14 @@ Every method installs the same skill folders.
 `<skill>` is the installed `ui-quality` folder.
 
 ```sh
-# quick check: one browser, desktop and phone, light and dark
-node <skill>/scripts/audit.mjs http://localhost:3000/settings --browser chrome --width 1440,390 --look "dark:class=dark"
+# quick check (the default): one browser, desktop and phone, light and dark
+node <skill>/scripts/audit.mjs http://localhost:3000/settings --look "dark:class=dark"
 
-# full check: every installed browser, four widths, extra theme looks
-node <skill>/scripts/audit.mjs http://localhost:3000 --browser all --look "dark:class=dark"
+# dark mode that follows the system setting (prefers-color-scheme)
+node <skill>/scripts/audit.mjs http://localhost:3000/settings --look "dark:scheme=dark"
+
+# full check: every installed browser, four widths, the advanced rules too
+node <skill>/scripts/audit.mjs http://localhost:3000 --thorough --look "dark:class=dark"
 
 # open every menu and dialog, record what moves
 node <skill>/scripts/shoot.mjs http://localhost:3000 --open
@@ -193,6 +203,8 @@ skills/ui-quality/
     shoot.mjs              records frames of interactions, opens and checks every popup
     gate.mjs               the finish gate: blocks finishing while the audit fails (rounds, waivers)
     lib/                   drivers (CDP, WebDriver BiDi, safaridriver), checks, frames, PNG, server, report
+examples/billing/          before.html and after.html, the pages in the image above
+assets/                    images for this README
 .claude-plugin/              Claude Code plugin + marketplace manifests
 .codex-plugin/               Codex plugin manifest
 .agents/plugins/             Codex marketplace manifest

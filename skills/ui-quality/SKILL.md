@@ -18,8 +18,8 @@ hooks:
 
 # ui-quality
 
-Make the UI look finished, whoever asks. Many users are new to UI work: they cannot name what
-is wrong, only that it looks off. Your job is to make the right choices for them, apply them the
+Make the UI look finished, whoever asks. Many users cannot name what is wrong, only that it
+looks off or not professional yet. Your job is to make the right choices for them, apply them the
 same way everywhere, check the result in a browser, and explain what you changed in plain words.
 
 ## Workflow
@@ -43,19 +43,18 @@ same way everywhere, check the result in a browser, and explain what you changed
    **For polished products** part says when to load it; skip it otherwise.
 5. **Build every state**, not only the happy path: empty, loading, error, success, disabled.
 6. **Check in a browser** with the quick pass in `references/verification.md` (`<skill>` is
-   this folder): run
-   `node "<skill>/scripts/audit.mjs" <url or file> --browser chrome --width 1440,390`, plus
-   `--look "dark:class=dark"` (or the project's own dark switch) when there is a dark mode. Fix
-   every FAIL and look at the screenshots against `basics.md`. Use the full pass when the user
-   asks for a thorough check or the work is a component for other people. Never report done
-   from a typecheck alone.
+   this folder): run `node "<skill>/scripts/audit.mjs" <url or file>`, plus
+   `--look "dark:class=dark"` (or the project's own dark switch, `scheme=dark` when it follows
+   the system setting) when there is a dark mode. Fix every FAIL and look at the screenshots
+   against `basics.md`. Add `--thorough` for the full pass when the user asks for a thorough
+   check or the work is a component for other people. Never report done from a typecheck alone.
 7. **Hand over in plain words**, as `verification.md` describes: what you improved and why a
    person would notice, what you checked, what is still open.
 
 ## Core rules (always on)
 
 - Spacing from one 4px-based scale; larger gaps between groups than inside them.
-- At most four text sizes on a screen; hierarchy by weight and color first.
+- One text size per role (about five on a screen); hierarchy by weight and color first.
 - One accent color, for the primary action, links, selection and focus. One filled primary
   button per area.
 - One corner radius for controls, one for cards. Colors and corners come from tokens only.
@@ -63,6 +62,8 @@ same way everywhere, check the result in a browser, and explain what you changed
 - Text contrast at least 4.5:1, in light and in dark.
 - No sideways scroll on phones (390px, and 320px in the full pass); rows restack instead of
   overflowing.
+- Breakpoints from one scale, mobile-first in rem: the project's, or Tailwind's `sm`–`2xl`.
+  Components that move between wide and narrow places use container queries.
 - Nothing sits blank and nothing pops in. Empty states say what the place is for and offer the
   first action.
 - Motion is short and eased (about 150–300 ms); animate only what changed.

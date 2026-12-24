@@ -149,5 +149,41 @@
     p.append(div);
     document.querySelector(".page").append(p);
   </script>
+  <!-- BAS-04: seven text sizes. BAS-14: a 32px button beside a 44px input in one row. -->
+  <section class="bas-sizes">
+    <p style="font-size:11px">Updated 2 min ago</p><p style="font-size:13px">Billing contact</p>
+    <p style="font-size:15px">Invoices are sent on the 1st.</p><p style="font-size:17px">Plan details</p>
+    <p style="font-size:19px">Team plan</p><p style="font-size:23px">Billing</p><p style="font-size:29px">Settings</p>
+  </section>
+  <div class="bas-row" style="display:flex;gap:8px;align-items:center">
+    <input aria-label="Coupon code" style="height:44px">
+    <button type="button" style="height:32px">Apply</button>
+  </div>
+  <!-- FRM-17: the ring lands on the inner input, not on the box that looks like the field. -->
+  <label for="bas-find">Search invoices</label>
+  <div class="bas-search" style="display:flex;align-items:center;height:40px;border:1px solid #bbb;border-radius:8px">
+    <input id="bas-find" type="text" style="flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0 12px;font:inherit">
+    <kbd style="margin-inline-end:4px">/</kbd>
+  </div>
+  <!-- FRM-18: a form capped at 320px inside a 720px section, empty space beside the fields. -->
+  <section style="max-width:720px;padding:16px">
+    <h2>Billing details</h2>
+    <form style="display:grid;gap:16px;max-width:320px">
+      <label for="bas-email">Billing email</label>
+      <input id="bas-email" type="email" autocomplete="email" style="height:40px">
+      <label for="bas-po">Purchase order</label>
+      <input id="bas-po" type="text" style="height:40px">
+    </form>
+  </section>
+  <!-- LAY-17: a breakpoint off every known scale. -->
+  <style>@media (max-width: 700px) { .bas-row { flex-wrap: wrap; } }</style>
+  <!-- FRM-19: a styled select that keeps the browser arrow. -->
+  <label for="bas-country">Country</label>
+  <select id="bas-country" style="height:40px;padding:0 12px;border:1px solid #8f8f8f;border-radius:8px"><option>Australia</option></select>
+  <!-- FRM-20: a gap ring around a bordered field. -->
+  <style>#bas-po:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }</style>
+  <!-- FRM-21: a wrapped search field with doubled padding. -->
+  <label for="bas-q">Search</label>
+  <div style="display:flex;height:40px;padding:0 12px;border:1px solid #8f8f8f;border-radius:8px"><input id="bas-q" type="text" style="flex:1;min-width:0;padding:0 12px;border:0;background:transparent"></div>
 </body>
 </html>

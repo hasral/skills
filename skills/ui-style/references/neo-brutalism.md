@@ -81,6 +81,7 @@ Map these onto the project's token names. Contrast ratios are against the backgr
 | Table | `--surface` with a full `--border-width` outer border; header row on `--primary` or `--muted` at 700; 2px row dividers; numbers in `tabular-nums`. |
 | Dialog, menu, popover | `--surface`, `--border-width` border, `--shadow` (6px offset for dialogs). No blur behind; a flat dim veil (`rgb(0 0 0 / 0.4)`). |
 | Navigation | Bordered pills or tabs; the current one in `--primary` fill with `aria-current="page"`. |
+| Hover and press | Buttons lift on hover: `translate(-1px, -1px)` with the shadow growing to `--shadow`; the press then sinks as described above. Navigation items: `--muted` fill. Links: underline thickens to 3px. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | `--border-width` border, a fill from the palette with dark text, 12–13px at 700, uppercase allowed for one-word labels. |
 | Icons | Bold outline set, 2px stroke, `currentColor`. |
 
@@ -92,7 +93,7 @@ its largest type and its opening look in this style.
 - **Display type:** 800, `letter-spacing: -0.03em`, line height 1.0;
   `font-size: clamp(2.75rem, 5vw + 1rem, 5.5rem)` (44px on phones, 88px wide);
   `text-wrap: balance`. One phrase may sit in a highlight block: `--primary` fill behind dark
-  text, 0 6px padding, `box-decoration-break: clone` so it wraps cleanly.
+  text, 0 8px padding, `box-decoration-break: clone` so it wraps cleanly.
 - **Deck:** 18–20px regular in `--foreground`, at most 44ch.
 - **Layout:** title and actions on the left; on the right a bordered card with `--shadow`
   holding a real product view, slightly overlapping a second colored block. Stacks on phones.

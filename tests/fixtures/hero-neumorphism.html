@@ -14,7 +14,7 @@
     h1, p, figure, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
     nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
     main { max-width: 1200px; margin: 0 auto; }
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
@@ -27,7 +27,7 @@
     .num { font-variant-numeric: tabular-nums; }
     .titlebar, .sticker, .blob { display: none; }
     figure { position: relative; }
-    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+    @media (width < 64rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
     :root { --background: #e8ecf2; --foreground: #1f2937; --muted-foreground: #4b5563; --shadow-dark: rgb(163 177 198 / 0.65); --shadow-light: rgb(255 255 255 / 0.9);
       --raised: 10px 10px 24px var(--shadow-dark), -10px -10px 24px var(--shadow-light); --raised-sm: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light);
@@ -42,17 +42,22 @@
     .kicker, .meta { color: var(--muted-foreground); font-size: 14px; }
     .display { font-size: clamp(2.25rem, 3.5vw + 1rem, 4rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 12px 0 20px; }
     .deck { font-size: 18px; color: var(--muted-foreground); max-width: 44ch; margin-bottom: 28px; }
-    .cta { margin-bottom: 14px; }
-    .btn { height: 48px; border-radius: var(--radius-control); font: 500 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: var(--raised-sm); }
+    .cta { margin-bottom: 16px; }
+    .btn { height: 48px; border-radius: var(--radius-control); font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; box-shadow: var(--raised-sm); }
     .btn-primary { background: var(--primary); color: var(--primary-foreground); }
     .btn-secondary { background: var(--background); color: var(--foreground); border: 1px solid var(--input-border); }
     .shot { background: var(--background); box-shadow: var(--raised); border-radius: var(--radius); padding: 16px; }
     .shot-inner { box-shadow: var(--inset); border-radius: calc(var(--radius) - 16px); padding: 20px; display: grid; gap: 12px; }
     .shot-title, .shot-status { color: var(--muted-foreground); font-size: 14px; }
     .shot-amount { font-size: 34px; font-weight: 600; }
-    .badge { box-shadow: var(--raised-sm); padding: 2px 10px; border-radius: 999px; font-size: 13px; }
+    .badge { box-shadow: var(--raised-sm); padding: 2px 12px; border-radius: 999px; font-size: 13px; }
     figcaption { margin-top: 16px; }
-    @media (max-width: 600px) { header.site { padding: 12px 16px; } main { padding: 40px 16px; } .shot { box-shadow: var(--raised-sm); } }
+    @media (width < 40rem) { header.site { padding: 12px 16px; } main { padding: 40px 16px; } .shot { box-shadow: var(--raised-sm); } }
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { padding-inline: max(40px, calc((100% - 1200px) / 2 + 40px)); } }
+    /* Hover and press, from the style file */
+    .btn:hover:not(:active) { box-shadow: var(--raised); }
+    nav a:hover { color: var(--foreground); }
   </style>
 </head>
 <body>

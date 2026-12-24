@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Regression test for audit.mjs and shoot.mjs: clean.html must have no findings, bugs.html
-// must trip every rule planted in it, overlays.html must catch the broken overlays and
+// must trip every rule planted in it (both in the thorough pass), the quick pass must leave out
+// the advanced rules, overlays.html must catch the broken overlays and
 // motion and stay silent on the good ones. Usage: node tests/check-fixtures.mjs [--browser list]
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -27,6 +28,7 @@ const EXPECTED_IN_BUGS = [
   "I18-07", "CPY-03", "MOT-13",
   "ACC-04", "VIZ-05", "FRM-11", "I18-03", "LAY-10", "LAY-15", "TBL-01", "THM-02", "THM-03",
   "CPY-11",
+  "BAS-01", "BAS-04", "BAS-07", "BAS-10", "BAS-14", "FRM-17", "FRM-18", "LAY-17", "FRM-19", "FRM-20", "FRM-21",
 ];
 // Checked only where the browser allows it (see the report's "Not checked").
 const WHERE_SUPPORTED = { "ACC-02": ["chrome", "edge", "safari"] };
@@ -54,7 +56,7 @@ if (badMatch.length || badPass.length) {
   console.log(`CPY-06 pattern: missed ${badMatch.length}, wrongly flagged ${badPass.map((t) => t.codePointAt(0).toString(16)).join(", ")}`);
 } else console.log("CPY-06 pattern: emoji caught, plain symbols (check mark, copyright, dash) pass");
 if (!wanted("clean.html") && !wanted("bugs.html") && !wanted("overlays.html")) console.log(`--only ${only}: core fixtures skipped`);
-const clean = wanted("clean.html") ? run("clean.html") : null;
+const clean = wanted("clean.html") ? run("clean.html", audit, ["--no-shots", "--thorough"]) : null;
 if (clean) {
 if (clean.findings.length) {
   failed = true;
@@ -65,7 +67,7 @@ if (clean.notChecked.length) console.log("clean.html not checked:\n  " + clean.n
 }
 
 if (wanted("bugs.html")) {
-const bugs = run("bugs.html");
+const bugs = run("bugs.html", audit, ["--no-shots", "--thorough"]);
 const found = new Set(bugs.findings.map((f) => f.id));
 const expected = [...EXPECTED_IN_BUGS];
 for (const [id, list] of Object.entries(WHERE_SUPPORTED)) {
@@ -75,6 +77,16 @@ const missing = expected.filter((id) => !found.has(id));
 if (missing.length) { failed = true; console.log(`bugs.html: missed ${missing.join(", ")}`); }
 else console.log(`bugs.html: all ${expected.length} planted rules found in ${bugs.browsers.join(", ")}`);
 if (bugs.notChecked.length) console.log("bugs.html not checked:\n  " + bugs.notChecked.join("\n  "));
+
+// The quick pass (the default) leaves out the "For polished products" rules and says so.
+const quick = run("bugs.html");
+const advancedSeen = quick.findings.filter((f) => ["THM-02", "THM-03", "ACC-04", "FRM-11"].includes(f.id)).map((f) => f.id);
+const basicsSeen = ["BAS-01", "LAY-02", "ACC-05"].filter((id) => quick.findings.some((f) => f.id === id));
+const said = quick.notes.some((n) => n.startsWith("Quick pass:"));
+if (advancedSeen.length || basicsSeen.length < 3 || !said || quick.pass !== "quick") {
+  failed = true;
+  console.log(`bugs.html quick pass: advanced shown ${advancedSeen.join(", ") || "none"}, basics found ${basicsSeen.join(", ")}, note ${said}`);
+} else console.log(`bugs.html quick pass: advanced rules left out and noted, basics still found (${quick.browsers.join(", ")}, ${quick.widths.join(", ")})`);
 }
 
 // shoot.mjs: broken overlays and motion must be caught, the good ones must stay silent.

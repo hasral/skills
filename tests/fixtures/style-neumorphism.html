@@ -14,8 +14,8 @@
     main { max-width: 1000px; margin: 0 auto; display: grid; }
     main > * { min-width: 0; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; text-decoration: none; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; text-decoration: none; }
     h1, h2, p { margin: 0; }
     .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; cursor: pointer; }
@@ -24,15 +24,15 @@
     table { width: 100%; border-collapse: collapse; }
     th { text-align: start; }
     .num { text-align: end; font-variant-numeric: tabular-nums; }
-    form { display: grid; gap: 16px; max-width: 520px; }
-    label { display: block; margin-bottom: 6px; }
+    form { display: grid; gap: 16px; }
+    label { display: block; margin-bottom: 8px; }
     input, select, textarea { width: 100%; font: inherit; color: var(--foreground); }
-    textarea { min-height: 96px; padding: 10px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
+    textarea { min-height: 96px; padding: 12px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
     select { appearance: none; -webkit-appearance: none; }
     .select { position: relative; }
     .select::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
-    .actions { display: flex; justify-content: flex-end; gap: 10px; }
-    @media (max-width: 600px) {
+    .actions { display: flex; justify-content: flex-end; gap: 12px; }
+    @media (width < 40rem) {
       .stats { grid-template-columns: 1fr; }
       .secondary { display: none; }
       .actions .btn { flex: 1 1 0; }
@@ -47,6 +47,7 @@
       --input-border: #6b7480; --primary: #8ea2ff; --primary-foreground: #11151c; --ring: #8ea2ff; --destructive: #f97066; --row: #2f343d; }
     body { background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-sans); }
     :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    input:not([type=checkbox]):not([type=radio]):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--ring); box-shadow: var(--inset), 0 0 0 3px color-mix(in oklab, var(--ring), transparent 65%); }
     header.site { padding: 16px 32px; }
     .brand { font-weight: 600; }
     nav a { color: var(--muted-foreground); border-radius: var(--radius-control); }
@@ -56,8 +57,8 @@
     h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
     h2 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
     .lead, .hint, .stat-label { color: var(--muted-foreground); }
-    .hint { font-size: 14px; margin-top: 6px; }
-    .btn { height: 44px; border-radius: var(--radius-control); font: 500 15px/1 var(--font-sans); transition: box-shadow 160ms ease-out; }
+    .hint { font-size: 14px; margin-top: 8px; }
+    .btn { height: 44px; border-radius: var(--radius-control); font: 500 14px/1 var(--font-sans); transition: box-shadow 160ms ease-out; }
     .btn-primary { background: var(--primary); color: var(--primary-foreground); border: 0; box-shadow: var(--raised-sm); }
     .btn-secondary { background: var(--background); color: var(--foreground); border: 1px solid var(--input-border); box-shadow: var(--raised-sm); }
     .btn:active { box-shadow: var(--inset); }
@@ -65,27 +66,31 @@
     .card, .panel { background: var(--background); box-shadow: var(--raised); border-radius: var(--radius); padding: 24px; }
     .stat-label { font-size: 14px; }
     .stat-value { font-size: 26px; font-weight: 600; margin-top: 4px; }
-    th { font-weight: 500; color: var(--muted-foreground); padding: 10px 12px; border-bottom: 1px solid var(--row); }
+    th { font-weight: 500; color: var(--muted-foreground); padding: 12px 12px; border-bottom: 1px solid var(--row); }
     td { padding: 12px; border-bottom: 1px solid var(--row); height: 48px; }
     tr:last-child td { border-bottom: 0; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; box-shadow: var(--inset); font-size: 13px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 2px 12px; border-radius: 999px; box-shadow: var(--inset); font-size: 13px; }
     .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #15803d; }
     .dark .badge::before { background: #4ade80; }
     .badge.due::before { background: var(--destructive); }
-    label { font-weight: 500; font-size: 15px; }
+    label { font-weight: 500; font-size: 14px; }
     input, select { height: 44px; padding: 0 12px; }
     input, select, textarea { background: var(--background); box-shadow: var(--inset); border: 1px solid var(--input-border); border-radius: var(--radius-control); }
     select { padding-inline-end: 40px; }
     .select::after { inset-inline-end: 12px; width: 16px; height: 16px; background: var(--muted-foreground); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
     @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
-    @media (max-width: 600px) {
+    @media (width < 40rem) {
       header.site { padding: 12px 16px; }
       main { padding: 20px 16px; gap: 20px; }
       .stats { gap: 16px; }
       .card, .panel { box-shadow: var(--raised-sm); padding: 16px; }
-      th, td { padding: 10px 8px; }
+      th, td { padding: 12px 8px; }
     }
-    .panel form { max-width: none; }   /* STY-01: a form fills its card */
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { padding-inline: max(32px, calc((100% - 1000px) / 2 + 32px)); } }
+    /* Hover and press, from the style file */
+    .btn:hover:not(:active) { box-shadow: var(--raised); }
+    nav a:hover { color: var(--foreground); }
   </style>
 </head>
 <body>

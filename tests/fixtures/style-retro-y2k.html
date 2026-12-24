@@ -14,8 +14,8 @@
     main { max-width: 1000px; margin: 0 auto; display: grid; }
     main > * { min-width: 0; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
-    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; text-decoration: none; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; text-decoration: none; }
     h1, h2, p { margin: 0; }
     .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; cursor: pointer; }
@@ -24,15 +24,15 @@
     table { width: 100%; border-collapse: collapse; }
     th { text-align: start; }
     .num { text-align: end; font-variant-numeric: tabular-nums; }
-    form { display: grid; gap: 16px; max-width: 520px; }
-    label { display: block; margin-bottom: 6px; }
+    form { display: grid; gap: 16px; }
+    label { display: block; margin-bottom: 8px; }
     input, select, textarea { width: 100%; font: inherit; color: var(--foreground); }
-    textarea { min-height: 96px; padding: 10px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
+    textarea { min-height: 96px; padding: 12px 12px; resize: none; field-sizing: content; max-height: 240px; overflow-y: auto; }
     select { appearance: none; -webkit-appearance: none; }
     .select { position: relative; }
     .select::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; }
-    .actions { display: flex; justify-content: flex-end; gap: 10px; }
-    @media (max-width: 600px) {
+    .actions { display: flex; justify-content: flex-end; gap: 12px; }
+    @media (width < 40rem) {
       .stats { grid-template-columns: 1fr; }
       .secondary { display: none; }
       .actions { flex-wrap: wrap; } .actions .btn { flex: 1 1 auto; }
@@ -48,20 +48,20 @@
     :focus-visible { outline: 1px dotted var(--ring); outline-offset: -6px; box-shadow: 0 0 0 2px var(--ring); }
     .raised { }
     header.site, .card, .panel, .panel-head { background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
-    header.site { margin: 16px; padding: 10px 12px; }
-    .brand { font: 700 15px/1 var(--font-mono); }
+    header.site { margin: 16px; padding: 12px 12px; }
+    .brand { font: 700 14px/1 var(--font-mono); }
     nav a { color: var(--foreground); font: 600 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); background: var(--window); }
     nav a[aria-current="page"] { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); background: var(--field); }
     main { padding: 8px 16px 40px; gap: 20px; }
     .panel-head { padding: 20px; }
     .kicker { font: 600 12px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
-    h1 { font: 700 32px/1.1 var(--font-mono); margin-top: 6px; }
+    h1 { font: 700 32px/1.1 var(--font-mono); margin-top: 8px; }
     .lead, .hint { color: var(--muted-foreground); }
-    .lead { margin-top: 6px; }
-    .hint { font-size: 14px; margin-top: 6px; }
+    .lead { margin-top: 8px; }
+    .hint { font-size: 14px; margin-top: 8px; }
     .panel { padding: 0; }
-    .panel h2 { background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 10px 12px; }
-    .panel-body, .panel .table-box { margin: 14px; }
+    .panel h2 { background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 12px 12px; }
+    .panel-body, .panel .table-box { margin: 16px; }
     .table-box { background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
     .btn { height: 40px; border-radius: var(--radius); font: 700 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
     .btn:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); padding-top: 2px; }
@@ -71,29 +71,32 @@
     .card { padding: 16px; }
     .stat-label { font: 600 12px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
     .stat-value { font: 700 26px/1.2 var(--font-mono); margin-top: 8px; }
-    th { font: 700 13px/1 var(--font-mono); padding: 8px 10px; background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
-    td { padding: 10px; height: 44px; border-bottom: 1px solid var(--bevel-light); }
+    th { font: 700 13px/1 var(--font-mono); padding: 8px 12px; background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    td { padding: 12px; height: 44px; border-bottom: 1px solid var(--bevel-light); }
     .dark td { border-bottom-color: #3a3a55; }
-    .badge { display: inline-block; padding: 2px 6px; font: 700 12px/1.3 var(--font-mono); text-transform: uppercase; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
+    .badge { display: inline-block; padding: 2px 8px; font: 700 12px/1.3 var(--font-mono); text-transform: uppercase; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
     .badge.due { background: var(--accent); color: var(--accent-foreground); }
     label { font: 700 13px/1.2 var(--font-mono); }
-    input, select { height: 40px; padding: 0 10px; }
+    input, select { height: 40px; padding: 0 12px; }
     input, select, textarea { background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); border-radius: 0; }
     select { padding-inline-end: 40px; }
     .select::after { inset-inline-end: 2px; width: 30px; height: 36px; background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
     .select::before { content: ""; position: absolute; inset-inline-end: 9px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; z-index: 1; pointer-events: none; background: var(--foreground); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
     @media (prefers-reduced-motion: reduce) { .btn:active { padding-top: 0; } }
-    @media (max-width: 600px) {
+    @media (width < 40rem) {
       header.site { margin: 8px; }
       main { padding: 4px 8px 24px; gap: 12px; }
       h1 { font-size: 26px; }
       .stats { gap: 12px; }
-      .panel-body, .panel .table-box { margin: 10px; }
-      th, td { padding: 8px 10px; }
+      .panel-body, .panel .table-box { margin: 12px; }
+      th, td { padding: 8px 12px; }
     }
-    .panel form { max-width: none; }   /* STY-01: a form fills its card */
-    textarea { padding: 10px; }   /* same side padding as the inputs */
+    textarea { padding: 12px; }   /* same side padding as the inputs */
     .btn { white-space: nowrap; }   /* STY-02: labels never wrap inside a button */
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1000px) / 2 + 4px)); } }
+    /* Hover and press, from the style file */
+    .btn:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { outline: 1px dotted var(--foreground); outline-offset: -4px; }
   </style>
 </head>
 <body>

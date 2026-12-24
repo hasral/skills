@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing settings · Northwind</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f5fb; color: #1f2937; }
+    .top { background: linear-gradient(90deg, #6d28d9, #4f46e5); color: #fff; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .top .logo { font-weight: 800; font-size: 21px; }
+    .top a { color: #e0e7ff; margin-left: 22px; text-decoration: none; font-size: 15px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 34px 26px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; color: #7c3aed; font-weight: 700; }
+    h1 { font-size: 38px; margin: 6px 0 6px; }
+    .sub { color: #6b7280; font-size: 17px; margin-bottom: 30px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 30px; }
+    .stat { background: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.18); }
+    .stat .label { color: #9ca3af; font-size: 13px; }
+    .stat .value { font-size: 30px; font-weight: 800; margin-top: 6px; }
+    .stat .delta { color: #10b981; font-size: 12.5px; margin-top: 4px; }
+    .card { background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.12); margin-bottom: 26px; }
+    .card h2 { font-size: 22px; margin: 0 0 18px; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .search { border: 1px solid #d1d5db; border-radius: 10px; display: flex; align-items: center; padding: 0 10px; height: 42px; }
+    .search input { border: 0; height: 38px; font-size: 15px; }
+    .search input:focus { outline: 2px solid #4f46e5; }
+    .btn { background: linear-gradient(90deg, #7c3aed, #4f46e5); color: #fff; border: 0; border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 15px; cursor: pointer; }
+    .btn:hover { opacity: 0.9; }
+    .btn-light { background: #ecfeff; color: #0891b2; border: 0; border-radius: 999px; padding: 9px 18px; font-size: 14px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; color: #9ca3af; font-size: 12px; text-transform: uppercase; padding: 10px; }
+    td { padding: 14px 10px; border-top: 1px solid #f1f1f5; font-size: 15px; white-space: nowrap; }
+    .paid { background: #d1fae5; color: #059669; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    .due { background: #fef3c7; color: #d97706; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    td a { color: #0891b2; }
+    form { max-width: 460px; display: grid; gap: 14px; }
+    label { font-size: 14px; font-weight: 600; }
+    input, select { height: 42px; border: 1px solid #d1d5db; border-radius: 10px; padding: 0 12px; font-size: 15px; }
+    .actions { display: flex; gap: 10px; margin-top: 6px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b0f1a; color: #e5e7eb; }
+      .stat, .card { background: #111827; box-shadow: none; }
+      .sub, .stat .label, th { color: #4b5563; }
+      td { border-top-color: #1f2937; }
+      input, select, .search { background: #111827; border-color: #374151; color: #e5e7eb; }
+      .search input { background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span class="logo">Northwind</span>
+    <nav><a href="#">Dashboard</a><a href="#">Projects</a><a href="#">Billing</a><a href="#">Team</a></nav>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">Settings</div>
+    <h1>Billing &amp; Plans</h1>
+    <p class="sub">Manage your subscription, invoices and payment details all in one place.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="label">Current plan</div><div class="value">Team</div><div class="delta">Renews Jan 1, 2027</div></div>
+      <div class="stat"><div class="label">This month</div><div class="value">$1,250.00</div><div class="delta">+8% vs last month</div></div>
+      <div class="stat"><div class="label">Seats used</div><div class="value">12 / 40</div><div class="delta">28 seats free</div></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <h2>Invoices</h2>
+        <div class="search"><input placeholder="Search invoices..."></div>
+      </div>
+      <table>
+        <tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr>
+        <tr><td>INV-1042</td><td>Maya Hart Studio</td><td>Dec 1, 2026</td><td>$1,250.00</td><td><span class="paid">Paid</span></td><td><a href="#">Download</a></td></tr>
+        <tr><td>INV-1043</td><td>Northwind Supply</td><td>Nov 1, 2026</td><td>$98.10</td><td><span class="due">Due</span></td><td><a href="#">Download</a></td></tr>
+        <tr><td>INV-1044</td><td>Juniper &amp; Co.</td><td>Oct 1, 2026</td><td>$12,400.00</td><td><span class="paid">Paid</span></td><td><a href="#">Download</a></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Billing details</h2>
+      <form>
+        <label>Billing email</label>
+        <input type="email" value="billing@northwind.example">
+        <label>Country</label>
+        <select><option>Australia</option><option>Indonesia</option></select>
+        <div class="actions"><button type="button" class="btn-light">Cancel</button><button type="button" class="btn">Save changes</button></div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

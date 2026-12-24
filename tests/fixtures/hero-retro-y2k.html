@@ -14,7 +14,7 @@
     h1, p, figure, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
     nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
     main { max-width: 1200px; margin: 0 auto; }
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
@@ -27,7 +27,7 @@
     .num { font-variant-numeric: tabular-nums; }
     .titlebar, .sticker, .blob { display: none; }
     figure { position: relative; }
-    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+    @media (width < 64rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
     :root { --desktop: #008080; --on-desktop: #ffffff; --window: #e9e9ef; --field: #ffffff; --foreground: #111111; --muted-foreground: #3f3f46; --bevel-light: #ffffff; --bevel-dark: #6e6e7a;
       --titlebar: linear-gradient(90deg, #1e3cb4, #6a3cc8); --titlebar-foreground: #ffffff; --accent: #c2006e; --accent-foreground: #ffffff; --ring: #111111;
@@ -37,29 +37,33 @@
     body { background: var(--desktop); color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     :focus-visible { outline: 1px dotted var(--ring); outline-offset: -6px; box-shadow: 0 0 0 2px var(--ring); }
     header.site, .hero-text, .shot { background: var(--window); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
-    header.site { margin: 16px; padding: 10px 12px; } .brand { font: 700 15px/1 var(--font-mono); }
+    header.site { margin: 16px; padding: 12px 12px; } .brand { font: 700 14px/1 var(--font-mono); }
     nav a { color: var(--foreground); font: 700 14px/1 var(--font-mono); }
     main { padding: 40px 16px 64px; }
-    .titlebar { display: block; background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 10px 12px; }
+    .titlebar { display: block; background: var(--titlebar); color: var(--titlebar-foreground); font: 700 14px/1 var(--font-mono); padding: 12px 12px; }
     .hero-inner { padding: 28px; }
     .kicker { font: 700 13px/1 var(--font-mono); text-transform: uppercase; color: var(--muted-foreground); }
-    .display { font: 700 clamp(2.25rem, 4vw + 1rem, 4.5rem)/1.05 var(--font-mono); margin: 14px 0 18px; }
-    .hl { background: var(--accent); color: var(--accent-foreground); padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .display { font: 700 clamp(2.25rem, 4vw + 1rem, 4.5rem)/1.05 var(--font-mono); margin: 16px 0 20px; }
+    .hl { background: var(--accent); color: var(--accent-foreground); padding: 0 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .deck { font-size: 18px; color: var(--muted-foreground); margin-bottom: 24px; }
-    .meta { font: 600 13px/1.4 var(--font-mono); color: var(--muted-foreground); margin-top: 14px; }
-    .btn { height: 44px; font: 700 15px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
+    .meta { font: 600 12px/1.4 var(--font-mono); color: var(--muted-foreground); margin-top: 16px; }
+    .btn { height: 44px; font: 700 14px/1 var(--font-mono); border: 2px solid; border-color: var(--bevel-light) var(--bevel-dark) var(--bevel-dark) var(--bevel-light); }
     .btn:active { border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); }
     .btn-primary { background: var(--accent); color: var(--accent-foreground); }
     .btn-secondary { background: var(--window); color: var(--foreground); }
-    .shot-inner { margin: 14px; padding: 16px; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); display: grid; gap: 10px; }
-    .shot-title, .shot-status { font: 600 13px/1.4 var(--font-mono); color: var(--muted-foreground); }
+    .shot-inner { margin: 16px; padding: 16px; background: var(--field); border: 2px solid; border-color: var(--bevel-dark) var(--bevel-light) var(--bevel-light) var(--bevel-dark); display: grid; gap: 12px; }
+    .shot-title, .shot-status { font: 600 12px/1.4 var(--font-mono); color: var(--muted-foreground); }
     .shot-amount { font: 700 34px/1 var(--font-mono); }
-    .shot-rows li { padding: 6px 0; border-top: 1px dashed var(--bevel-dark); }
+    .shot-rows li { padding: 8px 0; border-top: 1px dashed var(--bevel-dark); }
     .dark .shot-rows li { border-top-color: var(--bevel-light); }
-    .badge { background: var(--accent); color: var(--accent-foreground); padding: 0 6px; font: 700 12px/1.6 var(--font-mono); text-transform: uppercase; }
-    .sticker { display: block; position: absolute; top: -16px; inset-inline-end: -6px; background: #ffe600; color: #111111; padding: 6px 10px; font: 700 13px/1 var(--font-mono); transform: rotate(8deg); border: 2px solid #111111; }
-    figcaption.meta { margin-top: 10px; color: var(--on-desktop); font: 600 13px/1.4 var(--font-mono); }
-    @media (max-width: 600px) { header.site { margin: 8px; } main { padding: 20px 8px 40px; } .hero-inner { padding: 18px; } }
+    .badge { background: var(--accent); color: var(--accent-foreground); padding: 0 8px; font: 700 12px/1.6 var(--font-mono); text-transform: uppercase; }
+    .sticker { display: block; position: absolute; top: -16px; inset-inline-end: -6px; background: #ffe600; color: #111111; padding: 8px 12px; font: 700 13px/1 var(--font-mono); transform: rotate(8deg); border: 2px solid #111111; }
+    figcaption.meta { margin-top: 12px; color: var(--on-desktop); font: 600 12px/1.4 var(--font-mono); }
+    @media (width < 40rem) { header.site { margin: 8px; } main { padding: 20px 8px 40px; } .hero-inner { padding: 20px; } }
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { margin-inline: max(16px, calc((100% - 1200px) / 2 + 4px)); } }
+    /* Hover and press, from the style file */
+    .btn:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { outline: 1px dotted var(--foreground); outline-offset: -4px; }
   </style>
 </head>
 <body>

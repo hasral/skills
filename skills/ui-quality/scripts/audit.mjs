@@ -17,16 +17,23 @@ import { groupFindings, printReport } from "./lib/report.mjs";
 
 const HELP = `Usage: node audit.mjs <url | file.html | folder> [options]
 
-Checks the scripted rules (layout, forms, tables, accessibility, copy, reduced motion)
+Checks the scripted rules (basics, layout, forms, tables, accessibility, copy, reduced motion)
 at several widths, in several browsers and theme looks.
 
+By default it runs a quick pass: one browser (Chrome, else Edge, else Firefox), at 1440 and
+390, reporting the "Start here" rules. --thorough runs the full pass.
+
 Options
-  -b, --browser <list>   chrome, edge, firefox, safari or all
-                         (default: every installed browser except Safari)
-  -w, --width <list>     viewport widths (default: 1440,820,390,320; 320 is the WCAG reflow width)
+      --thorough         every installed browser except Safari, widths 1440,820,390,320, and
+                         the "For polished products" rules too
+  -b, --browser <list>   chrome, edge, firefox, safari or all (overrides the default choice)
+  -w, --width <list>     viewport widths (default: 1440,390; with --thorough 1440,820,390,320;
+                         320 is the WCAG reflow width)
       --height <px>      viewport height (default: 900, phones 844)
   -l, --look <spec>      a theme look, repeatable. name:class=dark,data-radius=0,--radius=0rem
                          sets classes, attributes and CSS variables on <html>.
+                         scheme=dark (or light) sets prefers-color-scheme instead, for pages
+                         that follow the system setting (Chrome and Edge only).
                          The default look (no change) always runs first.
   -o, --out <dir>        where screenshots and report.json go (default: .ui-quality/audit)
       --full             full-page screenshots (Chrome, Edge, Firefox)
@@ -65,20 +72,33 @@ function parseLook(spec) {
     return [kv.slice(0, j).trim(), kv.slice(j + 1).trim()];
   });
   if (!/^[\w-]+$/.test(name)) throw new Error(`Look name "${name}": use letters, digits, - or _`);
+  for (const [k, v] of pairs) {
+    if (k === "scheme" && !["dark", "light"].includes(v)) throw new Error(`Look "${name}": scheme must be dark or light`);
+  }
   return { name, pairs };
 }
 
-async function autoRules() {
+// Reads the rule tables in references/*.md: the ids tagged `auto`, and every id listed under
+// "For polished products" (a whole file is advanced when its intro says it loads only for
+// translated apps, as i18n-rtl.md does: those ids are listed under ADVANCED_FILES).
+const ADVANCED_FILES = ["i18n-rtl.md"];
+const ALWAYS_BASIC = ["I18-06", "I18-07"]; // i18n-rtl.md names these for single-language apps too
+async function readRules() {
   const dir = fileURLToPath(new URL("../references/", import.meta.url));
-  const ids = [];
+  const auto = [], advanced = new Set();
   for (const f of await readdir(dir).catch(() => [])) {
     if (!f.endsWith(".md")) continue;
+    let polished = ADVANCED_FILES.includes(f);
     for (const line of (await readFile(join(dir, f), "utf8")).split("\n")) {
-      const m = line.match(/^\|\s*([A-Z0-9]+-\d+)\s*\|.*\|\s*auto\s*\|\s*$/);
-      if (m) ids.push(m[1]);
+      if (/^##\s+For polished products/.test(line)) polished = true;
+      else if (/^##\s/.test(line) && !ADVANCED_FILES.includes(f)) polished = false;
+      const m = line.match(/^\|\s*([A-Z0-9]+-\d+)\s*\|/);
+      if (!m) continue;
+      if (/\|\s*auto\s*\|\s*$/.test(line)) auto.push(m[1]);
+      if (polished && !ALWAYS_BASIC.includes(m[1])) advanced.add(m[1]);
     }
   }
-  return ids;
+  return { auto, advanced };
 }
 
 const call = (fn, arg) => `(${fn.toString()})(${JSON.stringify(arg)})`;
@@ -91,7 +111,8 @@ async function main() {
       allowPositionals: true,
       options: {
         browser: { type: "string", short: "b" },
-        width: { type: "string", short: "w", default: "1440,820,390,320" },
+        width: { type: "string", short: "w" },
+        thorough: { type: "boolean", default: false },
         height: { type: "string" },
         look: { type: "string", short: "l", multiple: true, default: [] },
         out: { type: "string", short: "o", default: ".ui-quality/audit" },
@@ -111,7 +132,8 @@ async function main() {
   const o = args.values;
   if (o.help || !args.positionals.length) { console.log(HELP); return o.help ? 0 : 2; }
 
-  const widths = o.width.split(",").map((w) => parseInt(w, 10)).filter((w) => w >= 200 && w <= 4000);
+  const thorough = o.thorough;
+  const widths = (o.width || (thorough ? "1440,820,390,320" : "1440,390")).split(",").map((w) => parseInt(w, 10)).filter((w) => w >= 200 && w <= 4000);
   if (!widths.length) { console.error("No valid --width (200–4000)."); return 2; }
   const wait = Math.max(0, parseInt(o.wait, 10) || 0);
   let looks;
@@ -120,9 +142,12 @@ async function main() {
 
   const notChecked = [];
   let browsers;
-  if (!o.browser) {
+  if (!o.browser && thorough) {
     browsers = BROWSERS.filter((b) => b !== "safari" && findBrowser(b));
     if (process.platform === "darwin") notChecked.push("safari: not requested (add --browser safari or all)");
+  } else if (!o.browser) {
+    browsers = BROWSERS.filter((b) => b !== "safari" && findBrowser(b)).slice(0, 1);
+    if (browsers.length) notChecked.push("other browsers: quick pass uses one browser (add --thorough or --browser all)");
   } else {
     const list = o.browser === "all" ? BROWSERS : o.browser.split(",").map((b) => b.trim().toLowerCase());
     const bad = list.filter((b) => !BROWSERS.includes(b));
@@ -131,6 +156,7 @@ async function main() {
   }
   if (!browsers.length) { console.error("No supported browser found. Set CHROME_PATH, EDGE_PATH or FIREFOX_PATH."); return 2; }
 
+  const rules = await readRules();
   const outDir = resolve(o.out);
   const shots = !o["no-shots"];
   if (insideWorkDir(outDir)) await ensureWorkDir(process.cwd());
@@ -140,6 +166,7 @@ async function main() {
   if (!served) return 2;
 
   const runs = [];
+  const hiddenAdvanced = new Set();
   const notes = new Set();
   const ran = [];
   const open = new Set();
@@ -164,6 +191,12 @@ async function main() {
           continue;
         }
         for (const look of looks) {
+          const scheme = look.pairs.find(([k]) => k === "scheme")?.[1] || "";
+          if (scheme && !driver.caps.colorScheme) {
+            notChecked.push(`${name} ${width} ${look.name}: prefers-color-scheme cannot be set from a script in this browser`);
+            continue;
+          }
+          if (driver.caps.colorScheme) await driver.setColorScheme(scheme);
           await driver.navigate(served.url);
           await driver.evaluate(call(settle, wait));
           if (look.pairs.length) {
@@ -190,13 +223,18 @@ async function main() {
             }
           }
           delete result.focusSuspects;
-          if (result.composites?.length) {
+          if (result.composites?.length && (thorough || !rules.advanced.has("ACC-04"))) {
             const k = await checkComposites(driver, result.composites);
             if (k.stuck.length) result.findings.push({ id: "ACC-04", level: "fail", message: "Arrow keys do not move between the items of this widget (use roving focus or aria-activedescendant).", count: k.stuck.length, nodes: k.stuck });
             if (k.noHomeEnd.length) result.findings.push({ id: "ACC-04", level: "warn", message: "Home and End do not reach the first and last items.", count: k.noHomeEnd.length, nodes: k.noHomeEnd });
             if (k.unchecked.length) result.findings.push({ id: "ACC-04", level: "warn", message: "Arrow keys could not be checked on this widget: check it by hand.", count: k.unchecked.length, nodes: k.unchecked });
           }
           delete result.composites;
+          if (!thorough) {
+            for (const x of result.findings) if (rules.advanced.has(x.id)) hiddenAdvanced.add(x.id);
+            result.findings = result.findings.filter((x) => !rules.advanced.has(x.id));
+            result.notes = result.notes.filter((n) => ![...rules.advanced].some((id) => n.startsWith(id)));
+          }
           for (const n of result.notes) notes.add(`${name} ${width}: ${n}`);
           runs.push({ browser: name, width, look: look.name, phase: "main", ...result, screenshot: shot });
           log(`  ${width} ${look.name}: ${result.findings.length} finding(s)`);
@@ -235,11 +273,13 @@ async function main() {
   await served.close();
 
   const groups = groupFindings(runs);
-  const pending = (await autoRules()).filter((id) => !SCRIPTED.includes(id) && !SHOOT_COVERED.includes(id));
+  const pending = rules.auto.filter((id) => !SCRIPTED.includes(id) && !SHOOT_COVERED.includes(id) && (thorough || !rules.advanced.has(id)));
+  if (hiddenAdvanced.size) notes.add(`Quick pass: findings for ${[...hiddenAdvanced].sort().join(", ")} ("For polished products" rules) are left out; run with --thorough to see them.`);
   const report = {
     target: args.positionals[0],
     url: served.url,
     date: new Date().toISOString(),
+    pass: thorough ? "thorough" : "quick",
     browsers: ran,
     widths,
     looks: looks.map((l) => l.name),

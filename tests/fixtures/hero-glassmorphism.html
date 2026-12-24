@@ -14,7 +14,7 @@
     h1, p, figure, ul { margin: 0; }
     ul { padding: 0; list-style: none; }
     header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
     nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; text-decoration: none; }
     main { max-width: 1200px; margin: 0 auto; }
     .hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
@@ -27,7 +27,7 @@
     .num { font-variant-numeric: tabular-nums; }
     .titlebar, .sticker, .blob { display: none; }
     figure { position: relative; }
-    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+    @media (width < 64rem) { .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 
     :root { --backdrop: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 50%, #a5f3fc 100%); --glass: rgb(255 255 255 / 0.72); --glass-strong: rgb(255 255 255 / 0.86);
       --glass-edge: rgb(255 255 255 / 0.65); --blur: 16px; --glass-filter: blur(var(--blur)) saturate(1.4); --shadow: 0 8px 32px rgb(15 23 42 / 0.12);
@@ -39,23 +39,30 @@
     body { min-height: 100vh; background: var(--backdrop); color: var(--foreground); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
     .glass, header.site, .hero-text, .shot { background: var(--glass); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); border-radius: var(--radius); }
-    header.site { margin: 12px 24px 0; padding: 10px 16px; } .brand { font-weight: 600; } nav a { color: var(--muted-foreground); }
+    header.site { margin: 12px 24px 0; padding: 12px 16px; } .brand { font-weight: 600; } nav a { color: var(--muted-foreground); }
     main { padding: 72px 24px; }
     .hero-text { padding: 40px; }
     .kicker, .meta { color: var(--muted-foreground); font-size: 14px; }
     .display { font-size: clamp(2.5rem, 4.5vw + 1rem, 5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; margin: 12px 0 20px; }
     .deck { font-size: 19px; color: var(--muted-foreground); margin-bottom: 28px; }
-    .cta { margin-bottom: 14px; }
-    .btn { height: 44px; border-radius: var(--radius-control); font: 500 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .cta { margin-bottom: 16px; }
+    .btn { height: 44px; border-radius: var(--radius-control); font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     .btn-primary { background: var(--primary); color: var(--primary-foreground); }
     .btn-secondary { background: var(--glass-strong); color: var(--foreground); border: 1px solid var(--input-border); }
     .shot { background: var(--glass-strong); padding: 24px; display: grid; gap: 12px; }
     .shot-title, .shot-status { color: var(--muted-foreground); font-size: 14px; }
     .shot-amount { font-size: 32px; font-weight: 600; }
-    .shot-rows li { padding: 10px 0; border-top: 1px solid var(--glass-edge); }
-    .badge { background: var(--glass); border: 1px solid var(--glass-edge); padding: 2px 10px; border-radius: 999px; font-size: 13px; }
-    figcaption { margin-top: 10px; color: var(--foreground); }
-    @media (max-width: 600px) { :root { --blur: 12px; } header.site { margin: 8px 12px 0; } main { padding: 32px 12px; } .hero-text { padding: 20px; } }
+    .shot-rows li { padding: 12px 0; border-top: 1px solid var(--glass-edge); }
+    .badge { background: var(--glass); border: 1px solid var(--glass-edge); padding: 2px 12px; border-radius: 999px; font-size: 13px; }
+    figcaption { margin-top: 12px; color: var(--foreground); }
+    @media (width < 40rem) { :root { --blur: 12px; } header.site { margin: 8px 12px 0; } main { padding: 32px 12px; } .hero-text { padding: 20px; } }
+    /* LAY-19: header content in the same column as the content */
+    @media (width >= 40rem) { header.site { margin-inline: max(24px, calc((100% - 1200px) / 2 + 8px)); } }
+    /* Hover and press, from the style file */
+    .btn-primary:hover { box-shadow: var(--shadow); }
+    .btn-secondary:hover { border-color: var(--muted-foreground); }
+    nav a:hover:not([aria-current="page"]) { background: var(--glass); }
+    .btn:active { transform: scale(0.98); }
   </style>
 </head>
 <body>

@@ -99,12 +99,13 @@ If you change the backdrop or lower the glass opacity, compute these again the s
 | Header, toolbar | A sticky `--glass` bar over the content, same edge and blur. |
 | Primary button | `--primary` fill (solid, not glass), `--primary-foreground` text, `--radius-control` corners, 40px high. |
 | Secondary button | `--glass-strong` fill, 1px `--input-border` border. |
-| Input | `--glass-strong` fill, 1px `--input-border`, `--radius-control` corners, 40px high. Focus: 2px `--ring` outline, 2px offset. |
+| Input | `--glass-strong` fill, 1px `--input-border`, `--radius-control` corners, 40px high. Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 36px right padding, a 16px chevron with a 1.5px stroke in `--muted-foreground`, 12px from the right edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, `--glass-strong` with a 1px `--input-border` when off; `--primary` fill with a `--primary-foreground` check or dot when on. |
 | Table | On a `--glass-strong` panel; header 500 weight in `--muted-foreground`; 1px `--glass-edge` row dividers; numbers `tabular-nums`. |
 | Dialog, menu, popover | `--glass-strong` with the blur and a deeper shadow; the veil behind a dialog is a plain dim (`rgb(15 23 42 / 0.3)`), not more blur. |
 | Navigation | Items on the bar; the current one on a `--glass-strong` pill with `aria-current="page"`. |
+| Hover and press | Primary: gains `--shadow`. Secondary: border to `--muted-foreground`. Navigation items: a `--glass` pill. Press: `scale(0.98)` for 100ms. Never animate the blur on hover (MOT-09). Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | `--glass-strong` fill, 1px `--glass-edge`, text in `--foreground`; a status dot plus the label, with lighter dot colors in dark so they stay visible. |
 | Icons | Outline set, 1.5px stroke, `currentColor`. |
 
@@ -142,7 +143,7 @@ Animate opacity and transform only; the blur stays still. Reduced motion: fade o
 | GL-04 | Without `backdrop-filter`, or with `prefers-reduced-transparency`, surfaces turn nearly solid (see the token fallbacks). | code |
 | GL-05 | Never animate `backdrop-filter` or blur; at most two or three blurred layers on screen at once. | code |
 | GL-06 | Every panel has the 1px `--glass-edge` and the soft shadow, so its edge is visible; control boundaries use `--input-border`. | look |
-| GL-07 | Focus is a 2px `--ring` outline with 2px offset, never only a glow. | auto |
+| GL-07 | Buttons and links show focus with a 2px `--ring` outline and 2px offset; fields turn their border `--ring` with a touching halo (FRM-20). Never only a glow. | auto |
 | GL-08 | Photos behind text get a scrim or the strong glass, chosen from the darkest or lightest part of the photo. | look |
 | GL-09 | On phones the blur drops to 12px, panels stack, and nothing scrolls sideways at 320px. | auto |
 | GL-10 | Native controls (select, checkbox, radio, date, file) are restyled with `appearance: none` and the style's chevron, check and dot. | look |

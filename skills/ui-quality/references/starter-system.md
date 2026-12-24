@@ -70,6 +70,28 @@ color sits on and pass WCAG AA.
 }
 ```
 
+## Breakpoints
+
+Use Tailwind's scale, in rem and mobile-first (LAY-17). CSS variables cannot be used inside a
+media query, so write the values in the queries and declare them once on `:root` as the
+project's scale:
+
+```css
+:root {
+  --breakpoint-sm: 40rem;   /* 640px */
+  --breakpoint-md: 48rem;   /* 768px */
+  --breakpoint-lg: 64rem;   /* 1024px */
+  --breakpoint-xl: 80rem;   /* 1280px */
+  --breakpoint-2xl: 96rem;  /* 1536px */
+}
+
+.grid { display: grid; gap: 16px; }
+@media (width >= 48rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width >= 64rem) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+```
+
+For components that sit in places of different widths, use container queries (LAY-18).
+
 Change only `--primary` (and its dark value) to brand the product. Check the new color against
 white or black text for 4.5:1 before using it (ACC-05).
 
@@ -82,13 +104,31 @@ white or black text for 4.5:1 before using it (ACC-05).
 | Secondary button | Transparent, 1px `--input-border`, `--foreground` text; hover `--muted` fill. |
 | Quiet button | No border, `--muted-foreground` text; hover `--muted` fill and `--foreground` text. |
 | Input, select | `--background` fill, 1px `--input-border`, `--control` high, 12px side padding, `--radius`. |
-| Focus (every control) | `outline: 2px solid var(--ring); outline-offset: 2px` on `:focus-visible`. |
+| Select chevron | `appearance: none` and 36px end padding on the select; a 16px chevron in `--muted-foreground`, 12px from the end edge, drawn on a wrapper so it follows light and dark (FRM-19). See the snippet below. |
+| Focus: buttons, links, checkboxes | `outline: 2px solid var(--ring); outline-offset: 2px` on `:focus-visible`. |
+| Focus: fields | No gap (FRM-20): `outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring), transparent 65%)`. A field whose box is a wrapper gets this on the wrapper with `:focus-within`, and the input inside draws nothing (`outline: none; box-shadow: none`), or the two rings stack (FRM-17). Write the field rule with `:where()` so the wrapper rule can override it. |
 | Card | `--background`, 1px `--border`, `--radius-card`, 24px padding (16px on phones), no shadow. |
 | Menu, popover, dialog | `--background`, `--shadow-overlay`, `--radius-card`; the only parts with a shadow. |
 | Label | `--text-ui`, 500 weight, 8px above its field. |
 | Hint, meta | `--text-meta` or `--text-ui`, `--muted-foreground`. |
 | Page title | `--text-title`, 600 weight, line height 1.2. |
 | Transitions | `transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease)`. |
+
+## Select
+
+```css
+.select { position: relative; }
+.select select { appearance: none; width: 100%; padding-inline: 12px 36px; }
+.select::after {
+  content: ""; position: absolute; inset-inline-end: 12px; top: 50%; width: 16px; height: 16px;
+  translate: 0 -50%; pointer-events: none; background: var(--muted-foreground);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+```
+
+```html
+<div class="select"><select id="country">…</select></div>
+```
 
 ## With Tailwind v4
 
@@ -128,6 +168,8 @@ Then, in components, use only:
 - space: `1`, `2`, `3`, `4`, `6`, `8`, `12`, `16` (Tailwind's spacing is already 4px based).
 - corners: `rounded-md` for controls, `rounded-xl` for cards and overlays.
 - heights: `h-8`, `h-9`, `h-10` for controls.
+- breakpoints: Tailwind's default `sm`, `md`, `lg`, `xl`, `2xl`; never arbitrary ones like
+  `min-[900px]:`. Container queries with `@container` and `@sm:`, `@md:`.
 
 ## With shadcn/ui
 

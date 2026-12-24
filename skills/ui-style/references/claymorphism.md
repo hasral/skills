@@ -77,12 +77,13 @@ Text on a clay fill is always dark (`#1e1b2e`) in both themes; the fills are lig
 | Card | A clay fill (`--clay-lilac`, `--clay-peach` or `--clay-mint`) with `--clay`, `--radius` corners, dark text. |
 | Primary button | `--primary` fill, `--primary-foreground` text at 600, `--clay-sm`, `--radius-control`, 48px high. Press: scale to 0.97 for 100ms. |
 | Secondary button | `--surface` fill, `--clay-sm`, 1px `--input-border`. |
-| Input, textarea | `--surface` fill, 1px `--input-border`, `--radius-control`, 48px high (textarea 96px minimum), no clay shadow. Focus: 2px `--ring` outline, 2px offset. |
+| Input, textarea | `--surface` fill, 1px `--input-border`, `--radius-control`, 48px high (textarea 96px minimum), no clay shadow. Focus: the border turns `--ring` with a 3px `--ring` halo at 35%, no gap (FRM-20). |
 | Select | Same as input, `appearance: none`, 40px right padding, a 16px chevron with a 2px rounded stroke in `--muted-foreground`, 14px from the edge, drawn as a CSS mask on a wrapper. |
 | Checkbox, radio, switch | `appearance: none`, rounded, `--surface` with a 1px `--input-border` when off; `--primary` with a `--primary-foreground` mark when on. |
 | Table | On a `--surface` card with `--clay`; rows separated by space or a soft 1px line; header in `--muted-foreground` at 600. |
 | Dialog, menu, popover | `--surface` with `--clay` and a dim veil. |
 | Navigation | Pills; the current one in a clay fill with `aria-current="page"`. |
+| Hover and press | Buttons rise: `translateY(-1px)` with `--clay` instead of `--clay-sm`; the press then scales to 0.97. Navigation items: `--surface` fill. Hover keeps the text contrast of the rest state (ACC-05). Touch screens get the press only. |
 | Badge | A clay fill pill with dark text and a status dot. |
 
 ## Display and hero
@@ -115,7 +116,7 @@ Bouncy feelings without bounce: presses scale to 0.97, panels rise 12px and fade
 | CLAY-02 | Text on clay fills is dark in both themes; the fills stay light in dark mode. | auto |
 | CLAY-03 | Controls carry the 1px `--input-border` (3:1); the clay shading is not an edge. | look |
 | CLAY-04 | One primary button per view in `--primary`; clay fills are for grouping, not for actions. | look |
-| CLAY-05 | Focus is a 2px `--ring` outline with 2px offset. | auto |
+| CLAY-05 | Buttons and links show focus with a 2px `--ring` outline and 2px offset; fields turn their border `--ring` with a touching halo (FRM-20). | auto |
 | CLAY-06 | Status colors come with a label; three clay fills at most on one screen. | look |
 | CLAY-07 | On phones radii and shadows shrink a step, cards stack, nothing scrolls sideways at 320px. | auto |
 | CLAY-08 | Native controls are restyled with `appearance: none` and the style's chevron and marks. | look |
