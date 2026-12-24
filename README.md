@@ -6,6 +6,16 @@ You ask your agent for a screen or a component as usual; these skills make it ch
 spacing, type and colors, give every button and field its states, make the result work on phones
 and in dark mode, check it in a real browser, and tell you in plain words what it changed.
 
+![A landing page before and after: on the left a first pass with gradient blobs, a label above the title, made-up numbers and a title that runs off the phone screen; on the right the same product in the minimal style with a blue accent, a plain title, the real product screen and a page that fits the phone.](assets/before-after-landing.png)
+
+A landing page, desktop and phone (dark mode). **Before:** a first pass without the skills,
+written the way coding agents usually write one. The audit finds 3 failing rules and 12
+warnings: the title runs off the phone screen, text is too faint, the hero image loads last and
+the sections have five different spacings. It also claims "10,000+ teams" and quotes a customer
+who does not exist. **After:** `ui-landing` for the sections and the words (no made-up proof),
+`ui-style` minimal with a blue accent, checked by `ui-quality`: 0 and 0. Both pages are in
+[examples/landing](examples/landing).
+
 ![A billing page before and after: on the left an agent's first pass with a cramped layout, a table that runs off the phone screen and faint text in dark mode; on the right the same page with the skills, in the neo-brutalism style, every card and table fitting the phone.](assets/before-after.png)
 
 One billing page, desktop and phone (dark mode). **Before:** a first pass without the skills,
@@ -205,7 +215,8 @@ skills/ui-quality/
     shoot.mjs              records frames of interactions, opens and checks every popup
     gate.mjs               the finish gate: blocks finishing while the audit fails (rounds, waivers)
     lib/                   drivers (CDP, WebDriver BiDi, safaridriver), checks, frames, PNG, server, report
-examples/billing/          before.html and after.html, the pages in the image above
+examples/landing/          before.html and after.html, the landing page in the first image
+examples/billing/          before.html and after.html, the billing page in the second image
 assets/                    images for this README
 .claude-plugin/              Claude Code plugin + marketplace manifests
 .codex-plugin/               Codex plugin manifest

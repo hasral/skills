@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind · Supercharge your billing</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #ffffff; color: #111827; text-align: center; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo { font-weight: 800; font-size: 22px; background: linear-gradient(90deg, #7c3aed, #ec4899); -webkit-background-clip: text; color: transparent; }
+    nav a { color: #4b5563; text-decoration: none; margin: 0 12px; font-size: 15px; }
+    .hero { position: relative; padding: 110px 24px 70px; overflow: hidden; }
+    .blob { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(90px); opacity: 0.45; z-index: -1; }
+    .b1 { background: #a855f7; top: -120px; left: -80px; } .b2 { background: #ec4899; top: 40px; right: -120px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #f3e8ff; color: #7c3aed; font-size: 13px; font-weight: 600; margin-bottom: 22px; }
+    h1 { font-size: 68px; line-height: 1.05; margin: 0 auto 22px; max-width: 900px; font-weight: 800; }
+    h1 span { background: linear-gradient(90deg, #7c3aed, #ec4899); -webkit-background-clip: text; color: transparent; }
+    .lead { font-size: 21px; color: #9ca3af; max-width: 640px; margin: 0 auto 34px; }
+    .btn { display: inline-block; padding: 15px 30px; border-radius: 999px; font-weight: 700; text-decoration: none; margin: 6px; font-size: 16px; }
+    .btn-a { background: linear-gradient(90deg, #7c3aed, #ec4899); color: #fff; box-shadow: 0 10px 30px rgba(168,85,247,0.4); }
+    .btn-b { background: #fff; color: #7c3aed; border: 2px solid #e9d5ff; }
+    .shot { margin: 60px auto 0; max-width: 1000px; border-radius: 22px; box-shadow: 0 30px 80px rgba(124,58,237,0.25); }
+    .shot img { width: 100%; border-radius: 22px; display: block; }
+    .trust { padding: 50px 24px; color: #9ca3af; font-size: 14px; }
+    .trust b { color: #111827; font-size: 34px; display: block; margin-bottom: 6px; }
+    .features { padding: 90px 24px; background: #faf5ff; }
+    .features h2, .testimonial h2, .cta h2 { font-size: 42px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1100px; margin: 40px auto 0; }
+    .card { background: #fff; padding: 34px 26px; border-radius: 20px; box-shadow: 0 10px 30px rgba(124,58,237,0.1); }
+    .icon { width: 54px; height: 54px; border-radius: 16px; margin: 0 auto 18px; background: linear-gradient(135deg, #a855f7, #ec4899); }
+    .card h3 { margin: 0 0 10px; font-size: 20px; }
+    .card p { color: #9ca3af; margin: 0; font-size: 15px; }
+    .testimonial { padding: 120px 24px; }
+    blockquote { font-size: 24px; max-width: 760px; margin: 24px auto; font-style: italic; color: #374151; }
+    .cta { padding: 70px 24px 110px; }
+    footer { padding: 30px; color: #9ca3af; font-size: 13px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b0b12; color: #f3f4f6; }
+      header { background: rgba(11,11,18,0.8); }
+      .features { background: #120d1f; }
+      .card { background: #1a1427; }
+      .lead, .card p, .trust { color: #4b5563; }
+      .trust b, blockquote { color: #e5e7eb; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">Northwind</span>
+    <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#customers">Customers</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#login">Log in</a></nav>
+  </header>
+  <section class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="pill">Introducing Northwind AI</div>
+    <h1>Supercharge your <span>billing workflow</span></h1>
+    <p class="lead">Unlock the future of invoicing with our powerful, AI-driven platform that helps teams of all sizes streamline, automate and scale their revenue operations effortlessly.</p>
+    <a class="btn btn-a" href="#">Get started for free</a><a class="btn btn-b" href="#">Book a demo</a>
+    <div class="shot"><img src="product.png" alt="" loading="lazy"></div>
+  </section>
+  <section class="trust"><b>10,000+ teams</b>trust Northwind to get paid 99% faster</section>
+  <section class="features" id="features">
+    <h2>Features</h2>
+    <p class="lead">Everything you need to supercharge your billing.</p>
+    <div class="grid">
+      <div class="card"><div class="icon"></div><h3>Smart invoicing</h3><p>Powerful tools that save you time.</p></div>
+      <div class="card"><div class="icon"></div><h3>Seamless payments</h3><p>Get paid faster than ever before.</p></div>
+      <div class="card"><div class="icon"></div><h3>Deep insights</h3><p>Analytics that unlock growth.</p></div>
+    </div>
+  </section>
+  <section class="testimonial">
+    <h2>Loved by teams everywhere</h2>
+    <blockquote>"Northwind completely transformed how we handle billing. We can't imagine going back!"</blockquote>
+    <p>Sarah Johnson, CEO at TechCorp</p>
+  </section>
+  <section class="cta" id="pricing">
+    <h2>Ready to get started?</h2>
+    <p class="lead">Join thousands of teams already using Northwind.</p>
+    <a class="btn btn-a" href="#">Start your free trial</a>
+  </section>
+  <footer>© 2026 Northwind. All rights reserved.</footer>
+</body>
+</html>
